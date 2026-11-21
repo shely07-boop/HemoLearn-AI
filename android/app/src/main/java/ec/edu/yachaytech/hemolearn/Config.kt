@@ -4,7 +4,7 @@ package ec.edu.yachaytech.hemolearn
 
 object Config {
     /** Precio del plan Pro, tal como se muestra en la tienda. */
-    const val PRECIO_PRO = "1,99 USD"
+    const val PRECIO_PRO = "1 USD"
 
     /** Los códigos de canje no caducan, así que el Pro es un pago único. */
     const val DETALLE_PRECIO = "pago único"

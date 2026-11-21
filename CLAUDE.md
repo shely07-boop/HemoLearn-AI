@@ -79,7 +79,7 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
   en `MainActivity`; comentarios cortos en español.
 - **Versiones** (en `android/gradle/libs.versions.toml`): Gradle 9.6.0, AGP 9.5.1, Kotlin 2.3.21, KSP 2.3.14,
   Room 2.8.5, Compose BOM 2026.09.00. Las BOM más nuevas (Compose 1.13) exigen el SDK 37.1, que no está instalado.
-- **Ajustes de negocio** (precio 1,99 USD pago único, enlace del formulario `PEGAR_ENLACE_FORMULARIO`, días de prueba,
+- **Ajustes de negocio** (precio 1 USD pago único, enlace del formulario `PEGAR_ENLACE_FORMULARIO`, días de prueba,
   límites): solo en `Config.kt`. La app no debe mostrar teléfono, cuenta bancaria ni datos personales de la autora.
 - **Códigos Pro (PROVISIONAL):** códigos de canje `HEMO-XXXX-XXXX` (sin O/0/I/1). La app guarda solo su hash
   PBKDF2-SHA256 (sal `HemoLearnAI-canje-v1`, 100 000 iteraciones; iguales en `datos/CodigosCanje.kt` y en el script)
