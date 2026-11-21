@@ -12,10 +12,23 @@ con **MobileNetV2** exportado a ONNX para ejecutarse en el teléfono con ONNX Ru
 |---|---|
 | Datos descargados y organizados en `data/` | ✅ Hecho |
 | Notebook ajustado: solo MobileNetV2, umbral 0,65 calibrado | ✅ Hecho (pendiente de ejecutar) |
-| Prueba rápida (`MODO_RAPIDO = True`) | ⏳ Pendiente de volver a correr tras el ajuste |
-| **Entrenamiento completo (`MODO_RAPIDO = False`)** | ⏳ **Pendiente** |
-| Revisar resultados y `outputs/model.onnx` | ⏳ Pendiente |
+| Prueba rápida (`MODO_RAPIDO = True`) | ✅ Corre sin errores (≈1 min) |
+| **Entrenamiento completo (`MODO_RAPIDO = False`)** | ✅ Hecho (17,7 min en RTX 4050; 17 épocas) |
+| `outputs/model.onnx`, `labels.json`, `preprocessing.json` | ✅ Generados y en el repo |
 | App Android (Kotlin + Compose + Room) e integración del ONNX | ⏳ No iniciada |
+
+### Resultados (MobileNetV2, `outputs/`)
+
+| Conjunto | Accuracy | F1 macro | A revisión manual (p_max < 0,65) | Accuracy de las aceptadas |
+|---|---:|---:|---:|---:|
+| PBC test (mismo centro) | 98,6 % | 98,3 % | 0,6 % | 99,0 % |
+| Raabin TestA (otro centro) | 80,2 % | 52,4 % | 20,7 % | 88,8 % |
+| Raabin Test-B (solo Linf y Neut) | 15,4 % | 26,5 % (2 clases) | 28,6 % | 8,9 % |
+
+El modelo es excelente con imágenes como las de PBC, pero **generaliza mal a otros centros**. En TestA falla sobre
+todo con eosinófilos (F1 15 %) y basófilos (35 %). En Test-B, cuyas imágenes son recortes mucho más cerrados (la célula
+llena el encuadre), clasifica el 83 % como monocitos, y además con confianza alta, así que el umbral no lo frena.
+ONNX coincide con PyTorch (diferencia máxima 2,4e-5; misma clase en 50/50).
 
 ## Contenido del repositorio
 
@@ -95,6 +108,7 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
 
 ## Próximos pasos
 
-1. Correr la prueba rápida y luego el entrenamiento completo.
-2. Revisar métricas por clase, la caída de PBC a Raabin y qué porcentaje va a revisión manual con 0,65.
-3. Crear la app Android (Kotlin + Compose + Room) e integrar `outputs/model.onnx` con ONNX Runtime para Android.
+1. Crear la app Android (Kotlin + Compose + Room) e integrar `outputs/model.onnx` con ONNX Runtime para Android,
+   usándolo con imágenes del banco de estudio (tipo PBC), donde el modelo es fiable.
+2. Antes de aceptar fotos propias (cámara/galería): recorte que normalice el tamaño de la célula y control de calidad.
+3. Mejorar la generalización entre centros (más aumento de color y escala, o entrenar con datos de varios centros).

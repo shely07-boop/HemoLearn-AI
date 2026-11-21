@@ -1,0 +1,1116 @@
+{
+  "modo_rapido": false,
+  "fecha": "2026-11-21T14:48:22",
+  "entorno": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "timm": "1.0.31",
+    "onnxruntime": "1.32.0",
+    "dispositivo": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "datos": {
+    "pbc": "data/PBC_dataset_normal_DIB",
+    "raabin_principal": "data/Raabin/TestA",
+    "raabin_secundario": "data/Raabin/Test-B",
+    "conteos": {
+      "train": {
+        "basophil": 852,
+        "eosinophil": 2182,
+        "lymphocyte": 850,
+        "monocyte": 994,
+        "neutrophil": 2330,
+        "total": 7208
+      },
+      "val": {
+        "basophil": 183,
+        "eosinophil": 467,
+        "lymphocyte": 182,
+        "monocyte": 213,
+        "neutrophil": 500,
+        "total": 1545
+      },
+      "test": {
+        "basophil": 183,
+        "eosinophil": 468,
+        "lymphocyte": 182,
+        "monocyte": 213,
+        "neutrophil": 499,
+        "total": 1545
+      },
+      "raabin_testA": {
+        "basophil": 89,
+        "eosinophil": 322,
+        "lymphocyte": 1034,
+        "monocyte": 234,
+        "neutrophil": 2660,
+        "total": 4339
+      },
+      "raabin_testB": {
+        "basophil": 0,
+        "eosinophil": 0,
+        "lymphocyte": 148,
+        "monocyte": 0,
+        "neutrophil": 1971,
+        "total": 2119
+      },
+      "total": {
+        "basophil": 1307,
+        "eosinophil": 3439,
+        "lymphocyte": 2396,
+        "monocyte": 1654,
+        "neutrophil": 7960,
+        "total": 16756
+      }
+    }
+  },
+  "configuracion": {
+    "semilla": 42,
+    "epocas_etapa1": 5,
+    "epocas_etapa2": 12,
+    "paciencia": 4,
+    "lr_etapa1": 0.001,
+    "lr_etapa2": 0.0001,
+    "batch_inicial": 64,
+    "pesos_clase": {
+      "basophil": 1.692018747329712,
+      "eosinophil": 0.6606782674789429,
+      "lymphocyte": 1.6959999799728394,
+      "monocyte": 1.4503017663955688,
+      "neutrophil": 0.6187124252319336
+    }
+  },
+  "labels": [
+    "basophil",
+    "eosinophil",
+    "lymphocyte",
+    "monocyte",
+    "neutrophil"
+  ],
+  "modelo": {
+    "nombre": "MobileNetV2",
+    "timm": "mobilenetv2_100.ra_in1k",
+    "entrenamiento": {
+      "tiempo_entrenamiento_s": 1060.3889830112457,
+      "batch_final": 64,
+      "mejor_epoca": 17,
+      "mejor_etapa": 2,
+      "f1_val_mejor": 0.994973783975785
+    },
+    "historial": [
+      {
+        "etapa": 1,
+        "epoca": 1,
+        "loss_train": 1.1554692419996273,
+        "acc_val": 0.6893203883495146,
+        "f1_val": 0.682693077377446,
+        "lr": 0.001,
+        "batch": 64,
+        "segundos": 65.70063328742981
+      },
+      {
+        "etapa": 1,
+        "epoca": 2,
+        "loss_train": 0.8033343625650818,
+        "acc_val": 0.7728155339805826,
+        "f1_val": 0.7689191956500117,
+        "lr": 0.001,
+        "batch": 64,
+        "segundos": 59.76292371749878
+      },
+      {
+        "etapa": 1,
+        "epoca": 3,
+        "loss_train": 0.6712327379233035,
+        "acc_val": 0.7851132686084142,
+        "f1_val": 0.7765643219110617,
+        "lr": 0.001,
+        "batch": 64,
+        "segundos": 60.363555669784546
+      },
+      {
+        "etapa": 1,
+        "epoca": 4,
+        "loss_train": 0.5862376020433635,
+        "acc_val": 0.8077669902912621,
+        "f1_val": 0.8080338680480514,
+        "lr": 0.001,
+        "batch": 64,
+        "segundos": 62.340452671051025
+      },
+      {
+        "etapa": 1,
+        "epoca": 5,
+        "loss_train": 0.5393367730883197,
+        "acc_val": 0.83042071197411,
+        "f1_val": 0.8234409561979442,
+        "lr": 0.001,
+        "batch": 64,
+        "segundos": 63.418341398239136
+      },
+      {
+        "etapa": 2,
+        "epoca": 6,
+        "loss_train": 0.33279725345271277,
+        "acc_val": 0.9676375404530745,
+        "f1_val": 0.9605974726798969,
+        "lr": 0.0001,
+        "batch": 64,
+        "segundos": 66.44872212409973
+      },
+      {
+        "etapa": 2,
+        "epoca": 7,
+        "loss_train": 0.0865745955249181,
+        "acc_val": 0.9818770226537217,
+        "f1_val": 0.9804048348321791,
+        "lr": 9.829629131445342e-05,
+        "batch": 64,
+        "segundos": 63.18089056015015
+      },
+      {
+        "etapa": 2,
+        "epoca": 8,
+        "loss_train": 0.05784413767988886,
+        "acc_val": 0.9889967637540453,
+        "f1_val": 0.9881897642655002,
+        "lr": 9.330127018922195e-05,
+        "batch": 64,
+        "segundos": 62.343907594680786
+      },
+      {
+        "etapa": 2,
+        "epoca": 9,
+        "loss_train": 0.03952711924639728,
+        "acc_val": 0.9896440129449838,
+        "f1_val": 0.9866407649454285,
+        "lr": 8.535533905932738e-05,
+        "batch": 64,
+        "segundos": 62.39797830581665
+      },
+      {
+        "etapa": 2,
+        "epoca": 10,
+        "loss_train": 0.03242530358581081,
+        "acc_val": 0.9935275080906149,
+        "f1_val": 0.9921920058289615,
+        "lr": 7.500000000000001e-05,
+        "batch": 64,
+        "segundos": 61.77221465110779
+      },
+      {
+        "etapa": 2,
+        "epoca": 11,
+        "loss_train": 0.02744926810812424,
+        "acc_val": 0.9909385113268608,
+        "f1_val": 0.9880666230278493,
+        "lr": 6.294095225512605e-05,
+        "batch": 64,
+        "segundos": 61.99406456947327
+      },
+      {
+        "etapa": 2,
+        "epoca": 12,
+        "loss_train": 0.022347993895485915,
+        "acc_val": 0.9941747572815534,
+        "f1_val": 0.9931288520909829,
+        "lr": 5.000000000000001e-05,
+        "batch": 64,
+        "segundos": 61.15765166282654
+      },
+      {
+        "etapa": 2,
+        "epoca": 13,
+        "loss_train": 0.01910771076442399,
+        "acc_val": 0.9948220064724919,
+        "f1_val": 0.9945589344618455,
+        "lr": 3.705904774487398e-05,
+        "batch": 64,
+        "segundos": 60.83494973182678
+      },
+      {
+        "etapa": 2,
+        "epoca": 14,
+        "loss_train": 0.019015253409738142,
+        "acc_val": 0.9948220064724919,
+        "f1_val": 0.9938779100166727,
+        "lr": 2.5000000000000018e-05,
+        "batch": 64,
+        "segundos": 62.69773554801941
+      },
+      {
+        "etapa": 2,
+        "epoca": 15,
+        "loss_train": 0.016752389917815812,
+        "acc_val": 0.9941747572815534,
+        "f1_val": 0.9932062534979543,
+        "lr": 1.4644660940672632e-05,
+        "batch": 64,
+        "segundos": 62.602731704711914
+      },
+      {
+        "etapa": 2,
+        "epoca": 16,
+        "loss_train": 0.016392251999157746,
+        "acc_val": 0.9948220064724919,
+        "f1_val": 0.9943020029293098,
+        "lr": 6.698729810778067e-06,
+        "batch": 64,
+        "segundos": 61.85142374038696
+      },
+      {
+        "etapa": 2,
+        "epoca": 17,
+        "loss_train": 0.017098581520209998,
+        "acc_val": 0.9954692556634305,
+        "f1_val": 0.994973783975785,
+        "lr": 1.7037086855465907e-06,
+        "batch": 64,
+        "segundos": 61.26842904090881
+      }
+    ],
+    "eficiencia": {
+      "parametros": 2230277,
+      "tamano_mb": 8.72846508026123,
+      "ms_gpu": 4.9780339997960255,
+      "ms_cpu": 13.231282999622636
+    },
+    "metricas": {
+      "val_pbc": {
+        "n": 1545,
+        "accuracy": 0.9954692556634305,
+        "clases_presentes": [
+          "basophil",
+          "eosinophil",
+          "lymphocyte",
+          "monocyte",
+          "neutrophil"
+        ],
+        "por_clase": {
+          "basophil": {
+            "precision": 0.994535519125683,
+            "recall": 0.994535519125683,
+            "f1": 0.994535519125683,
+            "soporte": 183,
+            "auc_ovr": 0.9999839515980197
+          },
+          "eosinophil": {
+            "precision": 0.9978586723768736,
+            "recall": 0.9978586723768736,
+            "f1": 0.9978586723768736,
+            "soporte": 467,
+            "auc_ovr": 0.9993504507117232
+          },
+          "lymphocyte": {
+            "precision": 0.9945054945054945,
+            "recall": 0.9945054945054945,
+            "f1": 0.9945054945054945,
+            "soporte": 182,
+            "auc_ovr": 0.9999596881475091
+          },
+          "monocyte": {
+            "precision": 0.9906542056074766,
+            "recall": 0.9953051643192489,
+            "f1": 0.9929742388758782,
+            "soporte": 213,
+            "auc_ovr": 0.9997990948695175
+          },
+          "neutrophil": {
+            "precision": 0.9959919839679359,
+            "recall": 0.994,
+            "f1": 0.994994994994995,
+            "soporte": 500,
+            "auc_ovr": 0.9986143540669856
+          }
+        },
+        "matriz_confusion": [
+          [
+            182,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            466,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            181,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            212,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            497
+          ]
+        ],
+        "predicciones_por_clase": {
+          "basophil": 183,
+          "eosinophil": 467,
+          "lymphocyte": 182,
+          "monocyte": 214,
+          "neutrophil": 499
+        },
+        "pares_mas_confundidos": [
+          {
+            "real": "lymphocyte",
+            "predicha": "basophil",
+            "n": 1,
+            "pct_de_la_clase_real": 0.5494505494505495
+          },
+          {
+            "real": "basophil",
+            "predicha": "lymphocyte",
+            "n": 1,
+            "pct_de_la_clase_real": 0.546448087431694
+          },
+          {
+            "real": "monocyte",
+            "predicha": "neutrophil",
+            "n": 1,
+            "pct_de_la_clase_real": 0.4694835680751174
+          },
+          {
+            "real": "neutrophil",
+            "predicha": "monocyte",
+            "n": 2,
+            "pct_de_la_clase_real": 0.4
+          },
+          {
+            "real": "eosinophil",
+            "predicha": "neutrophil",
+            "n": 1,
+            "pct_de_la_clase_real": 0.21413276231263384
+          }
+        ],
+        "f1_macro": 0.994973783975785,
+        "f1_ponderado": 0.9954699096298121,
+        "auc_ovr_macro": 0.9995415078787511
+      },
+      "test_pbc": {
+        "n": 1545,
+        "accuracy": 0.9857605177993527,
+        "clases_presentes": [
+          "basophil",
+          "eosinophil",
+          "lymphocyte",
+          "monocyte",
+          "neutrophil"
+        ],
+        "por_clase": {
+          "basophil": {
+            "precision": 0.9782608695652174,
+            "recall": 0.9836065573770492,
+            "f1": 0.9809264305177112,
+            "soporte": 183,
+            "auc_ovr": 0.9998836490856423
+          },
+          "eosinophil": {
+            "precision": 0.9936034115138592,
+            "recall": 0.9957264957264957,
+            "f1": 0.9946638207043756,
+            "soporte": 468,
+            "auc_ovr": 0.9999761921767493
+          },
+          "lymphocyte": {
+            "precision": 0.9781420765027322,
+            "recall": 0.9835164835164835,
+            "f1": 0.9808219178082191,
+            "soporte": 182,
+            "auc_ovr": 0.9998710020720292
+          },
+          "monocyte": {
+            "precision": 0.9585253456221198,
+            "recall": 0.9765258215962441,
+            "f1": 0.9674418604651163,
+            "soporte": 213,
+            "auc_ovr": 0.9984491533787307
+          },
+          "neutrophil": {
+            "precision": 0.9959349593495935,
+            "recall": 0.9819639278557114,
+            "f1": 0.9889001009081736,
+            "soporte": 499,
+            "auc_ovr": 0.9998103281132054
+          }
+        },
+        "matriz_confusion": [
+          [
+            180,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            466,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            179,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            208,
+            2
+          ],
+          [
+            0,
+            3,
+            1,
+            5,
+            490
+          ]
+        ],
+        "predicciones_por_clase": {
+          "basophil": 184,
+          "eosinophil": 469,
+          "lymphocyte": 183,
+          "monocyte": 217,
+          "neutrophil": 492
+        },
+        "pares_mas_confundidos": [
+          {
+            "real": "lymphocyte",
+            "predicha": "basophil",
+            "n": 2,
+            "pct_de_la_clase_real": 1.098901098901099
+          },
+          {
+            "real": "basophil",
+            "predicha": "monocyte",
+            "n": 2,
+            "pct_de_la_clase_real": 1.092896174863388
+          },
+          {
+            "real": "neutrophil",
+            "predicha": "monocyte",
+            "n": 5,
+            "pct_de_la_clase_real": 1.002004008016032
+          },
+          {
+            "real": "monocyte",
+            "predicha": "lymphocyte",
+            "n": 2,
+            "pct_de_la_clase_real": 0.9389671361502347
+          },
+          {
+            "real": "monocyte",
+            "predicha": "neutrophil",
+            "n": 2,
+            "pct_de_la_clase_real": 0.9389671361502347
+          }
+        ],
+        "f1_macro": 0.9825508260807192,
+        "f1_ponderado": 0.9857916249499892,
+        "auc_ovr_macro": 0.9995980649652714
+      },
+      "raabin_testA": {
+        "n": 4339,
+        "accuracy": 0.8020281170776676,
+        "clases_presentes": [
+          "basophil",
+          "eosinophil",
+          "lymphocyte",
+          "monocyte",
+          "neutrophil"
+        ],
+        "por_clase": {
+          "basophil": {
+            "precision": 0.37662337662337664,
+            "recall": 0.3258426966292135,
+            "f1": 0.3493975903614458,
+            "soporte": 89,
+            "auc_ovr": 0.9270138797091871
+          },
+          "eosinophil": {
+            "precision": 0.34065934065934067,
+            "recall": 0.09627329192546584,
+            "f1": 0.15012106537530268,
+            "soporte": 322,
+            "auc_ovr": 0.7810068080224265
+          },
+          "lymphocyte": {
+            "precision": 0.7595762021189894,
+            "recall": 0.9013539651837524,
+            "f1": 0.8244139761167625,
+            "soporte": 1034,
+            "auc_ovr": 0.9694601404003664
+          },
+          "monocyte": {
+            "precision": 0.4748603351955307,
+            "recall": 0.36324786324786323,
+            "f1": 0.4116222760290557,
+            "soporte": 234,
+            "auc_ovr": 0.9063524782160591
+          },
+          "neutrophil": {
+            "precision": 0.8690777576853527,
+            "recall": 0.9033834586466165,
+            "f1": 0.8858986175115208,
+            "soporte": 2660,
+            "auc_ovr": 0.9324181507968852
+          }
+        },
+        "matriz_confusion": [
+          [
+            29,
+            11,
+            7,
+            42,
+            0
+          ],
+          [
+            1,
+            31,
+            41,
+            30,
+            219
+          ],
+          [
+            5,
+            4,
+            932,
+            3,
+            90
+          ],
+          [
+            23,
+            13,
+            60,
+            85,
+            53
+          ],
+          [
+            19,
+            32,
+            187,
+            19,
+            2403
+          ]
+        ],
+        "predicciones_por_clase": {
+          "basophil": 77,
+          "eosinophil": 91,
+          "lymphocyte": 1227,
+          "monocyte": 179,
+          "neutrophil": 2765
+        },
+        "pares_mas_confundidos": [
+          {
+            "real": "eosinophil",
+            "predicha": "neutrophil",
+            "n": 219,
+            "pct_de_la_clase_real": 68.01242236024845
+          },
+          {
+            "real": "basophil",
+            "predicha": "monocyte",
+            "n": 42,
+            "pct_de_la_clase_real": 47.19101123595506
+          },
+          {
+            "real": "monocyte",
+            "predicha": "lymphocyte",
+            "n": 60,
+            "pct_de_la_clase_real": 25.641025641025642
+          },
+          {
+            "real": "monocyte",
+            "predicha": "neutrophil",
+            "n": 53,
+            "pct_de_la_clase_real": 22.64957264957265
+          },
+          {
+            "real": "eosinophil",
+            "predicha": "lymphocyte",
+            "n": 41,
+            "pct_de_la_clase_real": 12.732919254658386
+          }
+        ],
+        "f1_macro": 0.5242907050788175,
+        "f1_ponderado": 0.7800620776836121,
+        "auc_ovr_macro": 0.9032502914289848
+      },
+      "raabin_testB": {
+        "n": 2119,
+        "accuracy": 0.15431807456347332,
+        "clases_presentes": [
+          "lymphocyte",
+          "neutrophil"
+        ],
+        "por_clase": {
+          "lymphocyte": {
+            "precision": 0.5416666666666666,
+            "recall": 0.17567567567567569,
+            "f1": 0.2653061224489796,
+            "soporte": 148,
+            "auc_ovr": 0.8350919412563248
+          },
+          "neutrophil": {
+            "precision": 0.9741100323624595,
+            "recall": 0.15271435819381024,
+            "f1": 0.26403508771929823,
+            "soporte": 1971,
+            "auc_ovr": 0.6259410095026533
+          }
+        },
+        "matriz_confusion": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            0,
+            26,
+            96,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            22,
+            1641,
+            301
+          ]
+        ],
+        "predicciones_por_clase": {
+          "basophil": 24,
+          "eosinophil": 1,
+          "lymphocyte": 48,
+          "monocyte": 1737,
+          "neutrophil": 309
+        },
+        "pares_mas_confundidos": [
+          {
+            "real": "neutrophil",
+            "predicha": "monocyte",
+            "n": 1641,
+            "pct_de_la_clase_real": 83.25722983257229
+          },
+          {
+            "real": "lymphocyte",
+            "predicha": "monocyte",
+            "n": 96,
+            "pct_de_la_clase_real": 64.86486486486487
+          },
+          {
+            "real": "lymphocyte",
+            "predicha": "basophil",
+            "n": 18,
+            "pct_de_la_clase_real": 12.162162162162161
+          },
+          {
+            "real": "lymphocyte",
+            "predicha": "neutrophil",
+            "n": 8,
+            "pct_de_la_clase_real": 5.405405405405405
+          },
+          {
+            "real": "neutrophil",
+            "predicha": "lymphocyte",
+            "n": 22,
+            "pct_de_la_clase_real": 1.1161846778285134
+          }
+        ],
+        "f1_macro_clases_presentes": 0.2646706050841389,
+        "pct_predicho_en_clases_ausentes": 83.1524303916942
+      }
+    }
+  },
+  "calibracion": {
+    "temperatura": 0.9801267430382578,
+    "por_conjunto": {
+      "val_pbc": {
+        "nll_antes": 0.027399295356641526,
+        "nll_despues": 0.027386372702867937,
+        "ece_antes": 0.004143284121974611,
+        "ece_despues": 0.003827522249460842
+      },
+      "test_pbc": {
+        "nll_antes": 0.04025897819208096,
+        "nll_despues": 0.04046571202613012,
+        "ece_antes": 0.004948184752518297,
+        "ece_despues": 0.005256006819516377
+      },
+      "raabin_testA": {
+        "nll_antes": 0.5880755755236262,
+        "nll_despues": 0.589681436809861,
+        "ece_antes": 0.016927679986971315,
+        "ece_despues": 0.021056229666410443
+      },
+      "raabin_testB": {
+        "nll_antes": 2.411123432237999,
+        "nll_despues": 2.446428642201202,
+        "ece_antes": 0.6021559412475652,
+        "ece_despues": 0.6073665678820526
+      }
+    }
+  },
+  "umbral": {
+    "umbral_revision_manual": 0.65,
+    "aplicado_sobre": "softmax(logits / T)",
+    "resultado_por_conjunto": {
+      "val_pbc": {
+        "umbral": 0.65,
+        "cobertura (%)": 99.6116504854369,
+        "accuracy cubierta (%)": 99.61013645224172
+      },
+      "test_pbc": {
+        "umbral": 0.65,
+        "cobertura (%)": 99.41747572815534,
+        "accuracy cubierta (%)": 99.0234375
+      },
+      "raabin_testA": {
+        "umbral": 0.65,
+        "cobertura (%)": 79.28094030882691,
+        "accuracy cubierta (%)": 88.80813953488372
+      },
+      "raabin_testB": {
+        "umbral": 0.65,
+        "cobertura (%)": 71.40160453043889,
+        "accuracy cubierta (%)": 8.922670191672175
+      }
+    },
+    "tablas": {
+      "val_pbc": [
+        {
+          "umbral": 0.5,
+          "cobertura (%)": 99.93527508090615,
+          "accuracy cubierta (%)": 99.54663212435233
+        },
+        {
+          "umbral": 0.55,
+          "cobertura (%)": 99.8705501618123,
+          "accuracy cubierta (%)": 99.54633830200908
+        },
+        {
+          "umbral": 0.6,
+          "cobertura (%)": 99.7411003236246,
+          "accuracy cubierta (%)": 99.54574951330305
+        },
+        {
+          "umbral": 0.65,
+          "cobertura (%)": 99.6116504854369,
+          "accuracy cubierta (%)": 99.61013645224172
+        },
+        {
+          "umbral": 0.7,
+          "cobertura (%)": 99.48220064724919,
+          "accuracy cubierta (%)": 99.6096291476903
+        },
+        {
+          "umbral": 0.75,
+          "cobertura (%)": 99.15857605177993,
+          "accuracy cubierta (%)": 99.67362924281984
+        },
+        {
+          "umbral": 0.8,
+          "cobertura (%)": 98.70550161812298,
+          "accuracy cubierta (%)": 99.80327868852459
+        },
+        {
+          "umbral": 0.85,
+          "cobertura (%)": 98.31715210355986,
+          "accuracy cubierta (%)": 99.80250164581962
+        },
+        {
+          "umbral": 0.9,
+          "cobertura (%)": 97.41100323624595,
+          "accuracy cubierta (%)": 99.80066445182725
+        },
+        {
+          "umbral": 0.95,
+          "cobertura (%)": 96.24595469255664,
+          "accuracy cubierta (%)": 99.86550100874243
+        }
+      ],
+      "test_pbc": [
+        {
+          "umbral": 0.5,
+          "cobertura (%)": 99.80582524271846,
+          "accuracy cubierta (%)": 98.70298313878081
+        },
+        {
+          "umbral": 0.55,
+          "cobertura (%)": 99.67637540453075,
+          "accuracy cubierta (%)": 98.76623376623377
+        },
+        {
+          "umbral": 0.6,
+          "cobertura (%)": 99.67637540453075,
+          "accuracy cubierta (%)": 98.76623376623377
+        },
+        {
+          "umbral": 0.65,
+          "cobertura (%)": 99.41747572815534,
+          "accuracy cubierta (%)": 99.0234375
+        },
+        {
+          "umbral": 0.7,
+          "cobertura (%)": 98.96440129449839,
+          "accuracy cubierta (%)": 99.21517331589274
+        },
+        {
+          "umbral": 0.75,
+          "cobertura (%)": 98.70550161812298,
+          "accuracy cubierta (%)": 99.21311475409837
+        },
+        {
+          "umbral": 0.8,
+          "cobertura (%)": 98.38187702265373,
+          "accuracy cubierta (%)": 99.3421052631579
+        },
+        {
+          "umbral": 0.85,
+          "cobertura (%)": 97.86407766990291,
+          "accuracy cubierta (%)": 99.53703703703704
+        },
+        {
+          "umbral": 0.9,
+          "cobertura (%)": 97.15210355987055,
+          "accuracy cubierta (%)": 99.73351099267155
+        },
+        {
+          "umbral": 0.95,
+          "cobertura (%)": 96.11650485436894,
+          "accuracy cubierta (%)": 99.79797979797979
+        }
+      ],
+      "raabin_testA": [
+        {
+          "umbral": 0.5,
+          "cobertura (%)": 91.28831528001844,
+          "accuracy cubierta (%)": 84.22115627366826
+        },
+        {
+          "umbral": 0.55,
+          "cobertura (%)": 86.88637935008067,
+          "accuracy cubierta (%)": 86.20689655172413
+        },
+        {
+          "umbral": 0.6,
+          "cobertura (%)": 83.45240838902973,
+          "accuracy cubierta (%)": 87.46202706434687
+        },
+        {
+          "umbral": 0.65,
+          "cobertura (%)": 79.28094030882691,
+          "accuracy cubierta (%)": 88.80813953488372
+        },
+        {
+          "umbral": 0.7,
+          "cobertura (%)": 74.92509794883614,
+          "accuracy cubierta (%)": 90.09535527529991
+        },
+        {
+          "umbral": 0.75,
+          "cobertura (%)": 70.45402166397787,
+          "accuracy cubierta (%)": 91.29865881583251
+        },
+        {
+          "umbral": 0.8,
+          "cobertura (%)": 65.59115003457018,
+          "accuracy cubierta (%)": 92.76177090653549
+        },
+        {
+          "umbral": 0.85,
+          "cobertura (%)": 58.838442037335795,
+          "accuracy cubierta (%)": 94.24206815511164
+        },
+        {
+          "umbral": 0.9,
+          "cobertura (%)": 50.19589767227471,
+          "accuracy cubierta (%)": 96.28099173553719
+        },
+        {
+          "umbral": 0.95,
+          "cobertura (%)": 37.28969808711685,
+          "accuracy cubierta (%)": 97.34239802224968
+        }
+      ],
+      "raabin_testB": [
+        {
+          "umbral": 0.5,
+          "cobertura (%)": 89.75932043416705,
+          "accuracy cubierta (%)": 13.406940063091483
+        },
+        {
+          "umbral": 0.55,
+          "cobertura (%)": 83.67154318074563,
+          "accuracy cubierta (%)": 11.900733220530176
+        },
+        {
+          "umbral": 0.6,
+          "cobertura (%)": 77.91411042944786,
+          "accuracy cubierta (%)": 10.29678982434888
+        },
+        {
+          "umbral": 0.65,
+          "cobertura (%)": 71.40160453043889,
+          "accuracy cubierta (%)": 8.922670191672175
+        },
+        {
+          "umbral": 0.7,
+          "cobertura (%)": 64.88909863142992,
+          "accuracy cubierta (%)": 7.781818181818181
+        },
+        {
+          "umbral": 0.75,
+          "cobertura (%)": 57.33836715431807,
+          "accuracy cubierta (%)": 6.090534979423869
+        },
+        {
+          "umbral": 0.8,
+          "cobertura (%)": 48.8909863142992,
+          "accuracy cubierta (%)": 4.826254826254826
+        },
+        {
+          "umbral": 0.85,
+          "cobertura (%)": 39.59414818310524,
+          "accuracy cubierta (%)": 3.3373063170441
+        },
+        {
+          "umbral": 0.9,
+          "cobertura (%)": 28.69277961302501,
+          "accuracy cubierta (%)": 2.7960526315789473
+        },
+        {
+          "umbral": 0.95,
+          "cobertura (%)": 16.23407267579047,
+          "accuracy cubierta (%)": 1.4534883720930232
+        }
+      ]
+    }
+  },
+  "gradcam": {
+    "test_pbc": {
+      "basophil": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 3
+      },
+      "eosinophil": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 2
+      },
+      "lymphocyte": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 3
+      },
+      "monocyte": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 5
+      },
+      "neutrophil": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 9
+      }
+    },
+    "raabin_testA": {
+      "basophil": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 60
+      },
+      "eosinophil": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 291
+      },
+      "lymphocyte": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 102
+      },
+      "monocyte": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 149
+      },
+      "neutrophil": {
+        "aciertos_mostrados": 2,
+        "errores_disponibles": 257
+      }
+    }
+  },
+  "regla_salud": {
+    "casos_sinteticos_ok": 7,
+    "lote_real": {
+      "n_lote": 100,
+      "segun_prediccion": {
+        "n_total": 100,
+        "porcentajes": {
+          "basophil": 10.0,
+          "eosinophil": 24.0,
+          "lymphocyte": 14.0,
+          "monocyte": 16.0,
+          "neutrophil": 36.0
+        },
+        "alertas": [
+          "linfopenia relativa"
+        ]
+      },
+      "segun_etiqueta_real": {
+        "n_total": 100,
+        "porcentajes": {
+          "basophil": 11.0,
+          "eosinophil": 24.0,
+          "lymphocyte": 14.0,
+          "monocyte": 15.0,
+          "neutrophil": 36.0
+        },
+        "alertas": [
+          "linfopenia relativa"
+        ]
+      },
+      "imagenes_a_revision_manual": 0
+    }
+  },
+  "onnx": {
+    "ruta": "outputs/model.onnx",
+    "opset": 17,
+    "tamano_mb": 8.479314804077148,
+    "paridad_n": 50,
+    "paridad_dif_max": 2.384185791015625e-05,
+    "paridad_argmax_coincide": 50,
+    "ms_cpu_onnxruntime": 2.1408240002347156
+  }
+}

@@ -47,10 +47,16 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
 ## Estado del proyecto (21-11-2026)
 
 - ✅ Datos descargados y organizados en `data/` (PBC 10 298, TestA 4 339, Test-B 2 119 imágenes de las 5 clases).
-- ✅ Notebook `entrenamiento.ipynb` ajustado a MobileNetV2 + umbral 0.65 calibrado, sin salidas guardadas.
-  Revisado de forma estática (compila, sin nombres sin definir), **todavía sin ejecutar tras el ajuste**.
-- ⏳ Pendiente: crear el entorno (Python 3.11), correr `MODO_RAPIDO = True` y luego el entrenamiento completo.
-- ❌ No existe `outputs/model.onnx` todavía.
+- ✅ Entorno `.venv` (Python 3.11.9, torch 2.11 + CUDA 12.8) funcionando con la GPU.
+- ✅ Notebook `entrenamiento.ipynb` ajustado a MobileNetV2 + umbral 0.65 calibrado; prueba rápida y
+  entrenamiento completo ejecutados sin errores (17,7 min, 17 épocas, T = 0.98).
+- ✅ `outputs/model.onnx` (8,5 MB), `labels.json` y `preprocessing.json` generados y versionados.
+- Resultados: PBC test acc 98,6 % / F1 macro 98,3 %; Raabin TestA acc 80,2 % / F1 macro 52,4 % (eosinófilo F1 15 %,
+  basófilo 35 %); Raabin Test-B acc 15,4 % (el 83 % se predice como monocito: recortes más cerrados, la célula llena
+  el encuadre). Con 0.65 va a revisión manual el 0,6 % de PBC test, el 20,7 % de TestA y el 28,6 % de Test-B.
+- **Limitación clave:** el modelo solo es fiable con imágenes como las de PBC (mismo centro, escala y tinción). Fuera
+  de ese dominio puede equivocarse con confianza alta, y el umbral 0.65 no lo detecta. No usarlo con fotos de
+  cámara/galería sin antes normalizar el recorte/escala y añadir control de calidad.
 - ❌ No existe la app Android, ni el banco de preguntas/explicaciones, ni el backend en C#.
 
 Entorno de entrenamiento: esta computadora (Windows 11, NVIDIA RTX 4050 Laptop 6 GB). Python 3.11 con

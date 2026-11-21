@@ -1,0 +1,7 @@
+trabajo,modelo,datos,clases,accuracy,notas
+"Acevedo et al., 2019",VGG-16 / Inception-v3,PBC,8,96.2,"Mismo dataset, pero 8 clases (incluye IG, eritroblastos y plaquetas) y otra partición: no es directa."
+"Cheuque et al., 2022",Faster R-CNN + MobileNet,del artículo,4,98.4,"4 clases sin basófilos, detección + clasificación y otros datos/partición: no es directa."
+"Katar y Yildirim, 2023",ViT (+ Score-CAM),del artículo,5,99.4,"Mismas 5 clases, pero otros datos/partición: comparable solo en orden de magnitud."
+"Yin et al., 2023",Swin Transformer,del artículo,,99.1,"Otros datos/partición. Monocitos: clase más débil (93,8 %)."
+"Yin et al., 2023",ResNet,del artículo,,95.2,Línea base del mismo artículo; otros datos/partición.
+HemoLearn (este notebook),MobileNetV2,PBC test (15 %),5,98.58,"F1 macro 98.26 %. En Raabin TestA (otro centro): acc 80.20 %, F1 macro 52.43 %."
