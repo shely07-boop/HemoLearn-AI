@@ -12,6 +12,9 @@ outputs/**/modelos/
 # Prueba rápida (MODO_RAPIDO = True): solo comprueba que el flujo corre; sus cifras no son válidas
 outputs/prueba_rapida/
 
+# Copia local del notebook con las salidas del entrenamiento completo (no se sube)
+entrenamiento_resultados.ipynb
+
 # Comprimidos de los datasets
 *.zip
 *.rar
