@@ -41,3 +41,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Códigos Pro reales y control de ventas (solo en esta computadora; la app guarda solo sus hashes)
+docs/codigos_pro.csv

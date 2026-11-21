@@ -1,128 +1,161 @@
-// Flashcards: por delante se ve la imagen de la célula; al tocar la tarjeta se voltea y
-// muestra su nombre y sus características (tomadas del contenido educativo).
+// Flashcards: se pasa de tarjeta deslizando con el dedo. Por delante se ve la imagen de la célula;
+// al tocar la tarjeta se voltea y muestra su nombre y sus características (del contenido educativo).
 package ec.edu.yachaytech.hemolearn.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ec.edu.yachaytech.hemolearn.datos.Celula
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.ImagenCelula
+import kotlinx.coroutines.launch
 
+/** @param alVerTarjeta se llama cada vez que aparece una tarjeta (cuenta para la racha diaria). */
 @Composable
-fun PantallaFlashcards(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, alVolver: () -> Unit) {
-    val mazo = remember { imagenes.shuffled() }               // tarjetas en orden aleatorio
-    var indice by remember { mutableIntStateOf(0) }           // tarjeta actual
-    var volteada by remember { mutableStateOf(false) }        // ¿se ve la respuesta?
+fun PantallaFlashcards(
+    contenido: ContenidoEducativo,
+    imagenes: List<ImagenCelula>,
+    alVerTarjeta: () -> Unit,
+    alVolver: () -> Unit,
+) {
+    val mazo = remember { imagenes.shuffled() }                     // tarjetas en orden aleatorio
+    val paginas = rememberPagerState(pageCount = { mazo.size })      // qué tarjeta se está viendo
+    val corrutinas = rememberCoroutineScope()
 
-    // Ángulo de giro animado: 0° = frente (imagen), 180° = reverso (respuesta)
-    val angulo by animateFloatAsState(targetValue = if (volteada) 180f else 0f, animationSpec = tween(400), label = "giro")
-
-    val tarjeta = mazo[indice]
+    // Cada vez que cambia la tarjeta visible, se cuenta como vista
+    LaunchedEffect(paginas.currentPage) { alVerTarjeta() }
 
     PantallaBase(titulo = "Flashcards", alVolver = alVolver) { margenes ->
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxSize().padding(margenes).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.fillMaxSize().padding(margenes).padding(horizontal = 16.dp).padding(bottom = 16.dp),
         ) {
-            Text("Tarjeta ${indice + 1} de ${mazo.size}", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Tarjeta ${paginas.currentPage + 1} de ${mazo.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text("Desliza para cambiar", style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+            }
+            BarraProgreso((paginas.currentPage + 1f) / mazo.size)
 
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .graphicsLayer {
-                        rotationY = angulo
-                        cameraDistance = 12 * density
-                    }
-                    .clickable { volteada = !volteada },
-            ) {
-                if (angulo <= 90f) {
-                    FrenteTarjeta(tarjeta)
-                } else {
-                    // El reverso se gira otros 180° para que el texto no se vea al revés
-                    Box(Modifier.graphicsLayer { rotationY = 180f }) {
-                        ReversoTarjeta(contenido.celula(tarjeta.clase))
-                    }
-                }
+            HorizontalPager(
+                state = paginas,
+                pageSpacing = 16.dp,
+                contentPadding = PaddingValues(vertical = 4.dp),
+                modifier = Modifier.weight(1f),
+            ) { pagina ->
+                TarjetaGiratoria(mazo[pagina], contenido)
             }
 
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = { indice--; volteada = false },
-                    enabled = indice > 0,
-                    modifier = Modifier.weight(1f),
-                ) { Text("Anterior") }
-                Button(
-                    onClick = { indice++; volteada = false },
-                    enabled = indice < mazo.size - 1,
-                    modifier = Modifier.weight(1f),
-                ) { Text("Siguiente") }
+            // Botones por si prefiere tocar en vez de deslizar
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                FilledTonalIconButton(
+                    onClick = { corrutinas.launch { paginas.animateScrollToPage(paginas.currentPage - 1) } },
+                    enabled = paginas.currentPage > 0,
+                ) { Icon(Iconos.Anterior, contentDescription = "Tarjeta anterior") }
+                Text("Toca la tarjeta para voltearla", style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+                FilledTonalIconButton(
+                    onClick = { corrutinas.launch { paginas.animateScrollToPage(paginas.currentPage + 1) } },
+                    enabled = paginas.currentPage < mazo.size - 1,
+                ) { Icon(Iconos.Siguiente, contentDescription = "Tarjeta siguiente") }
             }
         }
     }
 }
 
-/** Frente de la tarjeta: solo la imagen. */
+/** Una tarjeta que gira al tocarla: 0° = frente (imagen), 180° = reverso (ficha). */
+@Composable
+private fun TarjetaGiratoria(tarjeta: ImagenCelula, contenido: ContenidoEducativo) {
+    var volteada by remember { mutableStateOf(false) }
+    val angulo by animateFloatAsState(targetValue = if (volteada) 180f else 0f, animationSpec = tween(400), label = "giro")
+
+    Tarjeta(
+        alPulsar = { volteada = !volteada },
+        modifier = Modifier.fillMaxSize().graphicsLayer {
+            rotationY = angulo
+            cameraDistance = 12 * density
+        },
+    ) {
+        if (angulo <= 90f) {
+            FrenteTarjeta(tarjeta)
+        } else {
+            // El reverso se gira otros 180° para que el texto no se vea al revés
+            Box(Modifier.graphicsLayer { rotationY = 180f }) {
+                ReversoTarjeta(contenido.celula(tarjeta.clase))
+            }
+        }
+    }
+}
+
+/** Frente: solo la imagen (sin colores ni pistas de qué célula es). */
 @Composable
 private fun FrenteTarjeta(tarjeta: ImagenCelula) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
         modifier = Modifier.fillMaxSize().padding(16.dp),
     ) {
-        ImagenDeCelula(tarjeta.ruta, Modifier.size(280.dp))
-        Spacer(Modifier.height(16.dp))
-        Text("¿Qué leucocito es? Toca la tarjeta para ver la respuesta.", style = MaterialTheme.typography.bodyLarge)
+        ImagenDeCelula(tarjeta.ruta, Modifier.fillMaxWidth().aspectRatio(1f))
+        Text("¿Qué leucocito es?", style = MaterialTheme.typography.titleLarge)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Iconos.Repetir, contentDescription = null, tint = TextoSuave, modifier = Modifier.size(18.dp))
+            Text("Toca para ver la respuesta", style = MaterialTheme.typography.bodyMedium, color = TextoSuave)
+        }
     }
 }
 
-/** Reverso de la tarjeta: nombre y características de la célula. */
+/** Reverso: nombre (con el color de la célula) y sus características. */
 @Composable
 private fun ReversoTarjeta(celula: Celula) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-    ) {
-        Text(celula.nombre, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-        for (dato in celula.caracteristicas) {
-            Column {
-                Text(dato.campo, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-                TextoConFormato(dato.texto)
+    val color = colorDeCelula(celula.clase)
+    Column(Modifier.fillMaxSize()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.fillMaxWidth().background(color).padding(horizontal = 18.dp, vertical = 14.dp),
+        ) {
+            Text(celula.nombre, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+        }
+        Column(
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),
+        ) {
+            for (dato in celula.caracteristicas) {
+                Column {
+                    Text(dato.campo, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = color)
+                    TextoConFormato(dato.texto)
+                }
             }
         }
-        Text("Toca la tarjeta para volver a la imagen.", style = MaterialTheme.typography.bodySmall)
     }
 }

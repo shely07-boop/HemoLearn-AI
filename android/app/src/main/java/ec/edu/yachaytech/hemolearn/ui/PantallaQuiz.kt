@@ -1,21 +1,26 @@
 // Quiz: muestra una imagen y 5 opciones. Al responder da feedback inmediato con el texto
-// del contenido educativo y guarda el progreso (puntaje y errores) en la base de datos.
+// del contenido educativo y guarda el progreso (respuestas, errores y puntaje) en la base de datos.
 package ec.edu.yachaytech.hemolearn.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,16 +32,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
+import ec.edu.yachaytech.hemolearn.datos.Modo
 import ec.edu.yachaytech.hemolearn.datos.Pregunta
 import ec.edu.yachaytech.hemolearn.datos.ProgresoDao
+import ec.edu.yachaytech.hemolearn.datos.Respuesta
 import ec.edu.yachaytech.hemolearn.datos.RespuestaIncorrecta
 import ec.edu.yachaytech.hemolearn.datos.ResultadoQuiz
 import kotlinx.coroutines.launch
 
 /**
- * @param esRepaso true si el quiz es para repasar errores (su puntaje no se guarda en "Mi progreso").
+ * @param esRepaso true si el quiz es para repasar errores (no cuenta para el límite diario ni el promedio).
  * @param alRepetir crea un quiz nuevo (o null si no se ofrece esa opción).
  */
 @Composable
@@ -53,10 +63,9 @@ fun PantallaQuiz(
     var aciertos by remember { mutableIntStateOf(0) }
     var terminado by remember { mutableStateOf(false) }
     val corrutinas = rememberCoroutineScope()                     // para guardar en la base de datos
+    val context = LocalContext.current
 
-    val titulo = if (esRepaso) "Repaso de errores" else "Quiz"
-
-    PantallaBase(titulo = titulo, alVolver = alVolver) { margenes ->
+    PantallaBase(titulo = if (esRepaso) "Repaso de errores" else "Quiz", alVolver = alVolver) { margenes ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -64,10 +73,19 @@ fun PantallaQuiz(
                 .fillMaxSize()
                 .padding(margenes)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(horizontal = 16.dp)
+                .padding(bottom = 16.dp),
         ) {
             if (terminado) {
-                ResultadoFinal(aciertos, preguntas.size, alRepetir, alVolver)
+                ResultadoFinal(
+                    aciertos = aciertos,
+                    total = preguntas.size,
+                    alCompartir = {
+                        compartirTexto(context, "Saqué $aciertos/${preguntas.size} en HemoLearn AI 🩸 Estoy aprendiendo a reconocer leucocitos.")
+                    },
+                    alRepetir = alRepetir,
+                    alVolver = alVolver,
+                )
                 return@Column
             }
 
@@ -79,18 +97,13 @@ fun PantallaQuiz(
                 elegida = clase
                 val acerto = clase == correcta
                 if (acerto) aciertos++
+                val ahora = System.currentTimeMillis()
                 corrutinas.launch {
+                    progresoDao.guardarRespuesta(Respuesta(fecha = ahora, clase = correcta, acerto = acerto))
                     // Si acierta, la imagen sale de "errores para repasar"; si falla, se guarda (sin duplicarla).
                     progresoDao.borrarErroresDeImagen(pregunta.imagen.ruta)
                     if (!acerto) {
-                        progresoDao.guardarError(
-                            RespuestaIncorrecta(
-                                fecha = System.currentTimeMillis(),
-                                rutaImagen = pregunta.imagen.ruta,
-                                claseCorrecta = correcta,
-                                claseElegida = clase,
-                            )
-                        )
+                        progresoDao.guardarError(RespuestaIncorrecta(fecha = ahora, rutaImagen = pregunta.imagen.ruta, claseCorrecta = correcta, claseElegida = clase))
                     }
                 }
             }
@@ -102,32 +115,33 @@ fun PantallaQuiz(
                     elegida = null
                 } else {
                     terminado = true
-                    if (!esRepaso) {
-                        val resultado = ResultadoQuiz(fecha = System.currentTimeMillis(), aciertos = aciertos, total = preguntas.size)
-                        corrutinas.launch { progresoDao.guardarResultado(resultado) }
-                    }
+                    val resultado = ResultadoQuiz(
+                        fecha = System.currentTimeMillis(), aciertos = aciertos, total = preguntas.size,
+                        modo = if (esRepaso) Modo.REPASO else Modo.QUIZ,
+                    )
+                    corrutinas.launch { progresoDao.guardarResultado(resultado) }
                 }
             }
 
-            Text("Pregunta ${numero + 1} de ${preguntas.size}", style = MaterialTheme.typography.titleMedium)
-            ImagenDeCelula(pregunta.imagen.ruta, Modifier.size(240.dp))
+            // Progreso y puntaje en vivo
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                Text("Pregunta ${numero + 1} de ${preguntas.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Etiqueta("Puntaje: $aciertos", Morado)
+            }
+            BarraProgreso((numero + if (elegida != null) 1f else 0f) / preguntas.size)
+
+            ImagenDeCelula(pregunta.imagen.ruta, Modifier.size(220.dp))
             Text("¿Qué leucocito es?", style = MaterialTheme.typography.titleLarge)
 
             // Las 5 opciones. Después de responder: verde = correcta, rojo = la elegida si estaba mal.
             for (clase in pregunta.opciones) {
-                val colorFondo = when {
-                    elegida == null -> MaterialTheme.colorScheme.primary
-                    clase == correcta -> VerdeAcierto
-                    clase == elegida -> RojoError
-                    else -> Color.Gray
+                val estado = when {
+                    elegida == null -> EstadoOpcion.NORMAL
+                    clase == correcta -> EstadoOpcion.CORRECTA
+                    clase == elegida -> EstadoOpcion.INCORRECTA
+                    else -> EstadoOpcion.APAGADA
                 }
-                Button(
-                    onClick = { if (elegida == null) responder(clase) },
-                    colors = ButtonDefaults.buttonColors(containerColor = colorFondo),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(contenido.celula(clase).nombre, style = MaterialTheme.typography.titleMedium)
-                }
+                OpcionRespuesta(contenido.celula(clase).nombre, clase, estado) { if (elegida == null) responder(clase) }
             }
 
             // Feedback instantáneo con el texto del contenido educativo
@@ -135,23 +149,18 @@ fun PantallaQuiz(
             if (respuesta != null) {
                 val acerto = respuesta == correcta
                 val celulaCorrecta = contenido.celula(correcta)
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = if (acerto) VerdeAciertoClaro else RojoErrorClaro),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            if (acerto) "✔ Correcto" else "✘ Incorrecto",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = if (acerto) VerdeAcierto else RojoError,
-                        )
-                        if (!acerto) {
-                            Text("Respondiste: ${contenido.celula(respuesta).nombre}")
+                Tarjeta(Modifier.fillMaxWidth(), color = if (acerto) VerdeAciertoClaro else RojoErrorClaro, borde = Color.Transparent) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(if (acerto) Iconos.Correcto else Iconos.Incorrecto, contentDescription = null,
+                                tint = if (acerto) VerdeAcierto else RojoError)
+                            Text(if (acerto) "¡Correcto!" else "Incorrecto: era ${celulaCorrecta.nombre}",
+                                style = MaterialTheme.typography.titleMedium, color = if (acerto) VerdeAcierto else RojoError)
                         }
                         TextoConFormato(if (acerto) celulaCorrecta.feedbackAcierto else celulaCorrecta.feedbackFallo)
                     }
                 }
-                Button(onClick = { siguiente() }, modifier = Modifier.fillMaxWidth()) {
+                Button(onClick = { siguiente() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
                     Text(if (numero < preguntas.size - 1) "Siguiente pregunta" else "Ver resultado")
                 }
             }
@@ -159,19 +168,93 @@ fun PantallaQuiz(
     }
 }
 
-/** Pantalla final del quiz con el puntaje. */
+/** Cómo se ve una opción: sin responder, correcta, incorrecta, apagada o seleccionada (examen). */
+enum class EstadoOpcion { NORMAL, CORRECTA, INCORRECTA, APAGADA, SELECCIONADA }
+
+/** Una opción de respuesta con borde; se pinta de verde o rojo al responder. */
 @Composable
-private fun ResultadoFinal(aciertos: Int, total: Int, alRepetir: (() -> Unit)?, alVolver: () -> Unit) {
+fun OpcionRespuesta(texto: String, clase: String, estado: EstadoOpcion, alPulsar: () -> Unit) {
+    val (borde, fondo) = when (estado) {
+        EstadoOpcion.NORMAL -> Borde to Color.White
+        EstadoOpcion.CORRECTA -> VerdeAcierto to VerdeAciertoClaro
+        EstadoOpcion.INCORRECTA -> RojoError to RojoErrorClaro
+        EstadoOpcion.APAGADA -> Borde to Color.White.copy(alpha = 0.6f)
+        EstadoOpcion.SELECCIONADA -> Morado to MoradoClaro
+    }
+    Surface(
+        onClick = alPulsar,
+        shape = RoundedCornerShape(14.dp),
+        color = fondo,
+        border = BorderStroke(2.dp, borde),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 13.dp)) {
+            PuntoDeColor(clase)
+            Text(
+                texto,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (estado == EstadoOpcion.APAGADA) TextoSuave else TextoPrincipal,
+                modifier = Modifier.weight(1f),
+            )
+            when (estado) {
+                EstadoOpcion.CORRECTA -> Icon(Iconos.Correcto, contentDescription = "Correcta", tint = VerdeAcierto)
+                EstadoOpcion.INCORRECTA -> Icon(Iconos.Incorrecto, contentDescription = "Incorrecta", tint = RojoError)
+                else -> {}
+            }
+        }
+    }
+}
+
+/** Pantalla final (quiz y examen): puntaje en un círculo, mensaje motivador y botones. */
+@Composable
+fun ResultadoFinal(
+    aciertos: Int,
+    total: Int,
+    alCompartir: () -> Unit,
+    alRepetir: (() -> Unit)?,
+    alVolver: () -> Unit,
+    detalle: String? = null,
+    textoRepetir: String = "Hacer otro quiz",
+) {
+    val fraccion = aciertos.toFloat() / total
     val mensaje = when {
         aciertos == total -> "¡Perfecto! Reconociste todas las células."
-        aciertos >= total / 2 + 1 -> "¡Buen trabajo! Repasa las que fallaste en \"Mi progreso\"."
-        else -> "Sigue practicando: las flashcards te ayudarán a reconocer cada célula."
+        fraccion >= 0.8f -> "¡Excelente! Vas muy bien."
+        fraccion >= 0.6f -> "¡Buen trabajo! Repasa tus errores en Mi progreso y lo dominarás."
+        else -> "Cada intento cuenta. Repasa las flashcards y vuelve a intentarlo."
     }
-    Text("Resultado", style = MaterialTheme.typography.headlineMedium)
-    Text("$aciertos de $total", style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.primary)
-    Text(mensaje, style = MaterialTheme.typography.bodyLarge)
+    val color = if (fraccion >= 0.6f) VerdeAcierto else RojoSuave
+
+    Text("Resultado", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 8.dp))
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
+        CircularProgressIndicator(
+            progress = { fraccion },
+            color = color,
+            trackColor = MoradoClaro,
+            strokeWidth = 12.dp,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            modifier = Modifier.size(170.dp),
+        )
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("$aciertos/$total", style = MaterialTheme.typography.displaySmall, color = Morado)
+            Text("${(fraccion * 100).toInt()} %", style = MaterialTheme.typography.titleMedium, color = TextoSuave)
+        }
+    }
+    Text(mensaje, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    if (detalle != null) Text(detalle, style = MaterialTheme.typography.bodyMedium, color = TextoSuave)
+
+    Button(onClick = alCompartir, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+        Icon(Iconos.Compartir, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text("  Compartir mi resultado")
+    }
     if (alRepetir != null) {
-        Button(onClick = alRepetir, modifier = Modifier.fillMaxWidth()) { Text("Hacer otro quiz") }
+        OutlinedButton(onClick = alRepetir, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text(textoRepetir)
+        }
     }
-    OutlinedButton(onClick = alVolver, modifier = Modifier.fillMaxWidth()) { Text("Volver al inicio") }
+    OutlinedButton(onClick = alVolver, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+        Text("Volver al inicio")
+    }
 }

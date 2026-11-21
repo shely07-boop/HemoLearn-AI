@@ -1,28 +1,37 @@
-// Mi progreso: resumen de puntajes guardados con Room y lista de preguntas falladas para repasar.
+// Mi progreso: resumen, gráfico de aciertos por tipo de célula, últimos quizzes y errores para repasar.
 package ec.edu.yachaytech.hemolearn.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.datos.AciertosClase
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
-import ec.edu.yachaytech.hemolearn.datos.ProgresoDao
+import ec.edu.yachaytech.hemolearn.datos.Estadisticas
+import ec.edu.yachaytech.hemolearn.datos.Modo
 import ec.edu.yachaytech.hemolearn.datos.RespuestaIncorrecta
 import ec.edu.yachaytech.hemolearn.datos.ResultadoQuiz
 import java.text.SimpleDateFormat
@@ -32,37 +41,66 @@ import java.util.Locale
 @Composable
 fun PantallaProgreso(
     contenido: ContenidoEducativo,
-    progresoDao: ProgresoDao,
+    estadisticas: Estadisticas,
+    resultados: List<ResultadoQuiz>,
+    errores: List<RespuestaIncorrecta>,
     alRepasarErrores: (List<RespuestaIncorrecta>) -> Unit,
+    alHacerQuiz: () -> Unit,
     alVolver: () -> Unit,
 ) {
-    // collectAsState: la pantalla se actualiza sola cuando cambian los datos en Room
-    val resultados by remember { progresoDao.resultados() }.collectAsState(initial = emptyList())
-    val errores by remember { progresoDao.errores() }.collectAsState(initial = emptyList())
-
     PantallaBase(titulo = "Mi progreso", alVolver = alVolver) { margenes ->
+        // Si todavía no hay nada, se muestra una ilustración y un botón para empezar
+        if (resultados.isEmpty() && errores.isEmpty()) {
+            ProgresoVacio(Modifier.padding(margenes), alHacerQuiz)
+            return@PantallaBase
+        }
+
         LazyColumn(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
             modifier = Modifier.fillMaxSize().padding(margenes),
         ) {
-            item { Resumen(resultados) }
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Dato(Iconos.Examen, "${estadisticas.quizzes}", "quizzes", Modifier.weight(1f))
+                    Dato(Iconos.Correcto, "${estadisticas.porcentaje} %", "aciertos", Modifier.weight(1f))
+                    Dato(Iconos.Fuego, "${estadisticas.racha}", "racha (días)", Modifier.weight(1f))
+                }
+            }
 
-            if (resultados.isNotEmpty()) {
+            item { GraficoPorClase(estadisticas.porClase, contenido) }
+
+            val ultimos = resultados.take(5)
+            if (ultimos.isNotEmpty()) {
                 item { Text("Últimos quizzes", style = MaterialTheme.typography.titleMedium) }
-                items(resultados.take(10)) { resultado ->
-                    Text("${formatearFecha(resultado.fecha)}  —  ${resultado.aciertos} de ${resultado.total}")
+                item {
+                    Tarjeta(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            for (r in ultimos) {
+                                Row {
+                                    Text(nombreModo(r.modo), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.width(80.dp))
+                                    Text(formatearFecha(r.fecha), style = MaterialTheme.typography.bodyMedium, color = TextoSuave, modifier = Modifier.weight(1f))
+                                    Text("${r.aciertos}/${r.total}", style = MaterialTheme.typography.titleMedium, color = Morado)
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
             item {
-                Text("Preguntas para repasar (${errores.size})", style = MaterialTheme.typography.titleMedium)
-                if (errores.isEmpty()) {
-                    Text("No tienes errores pendientes. Cuando falles una pregunta aparecerá aquí.")
-                } else {
-                    Text("Si aciertas una de estas imágenes en un quiz o repaso, sale de la lista.")
-                    Button(onClick = { alRepasarErrores(errores) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Repasar mis errores")
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Preguntas para repasar (${errores.size})", style = MaterialTheme.typography.titleMedium)
+                    if (errores.isEmpty()) {
+                        Text("No tienes errores pendientes. Cuando falles una pregunta aparecerá aquí.", color = TextoSuave)
+                    } else {
+                        Text("Si aciertas una de estas imágenes en un quiz o repaso, sale de la lista.", color = TextoSuave,
+                            style = MaterialTheme.typography.bodySmall)
+                        Button(onClick = { alRepasarErrores(errores) }, shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().height(50.dp)) {
+                            Icon(Iconos.Repetir, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Text("  Repasar mis errores")
+                        }
                     }
                 }
             }
@@ -72,21 +110,64 @@ fun PantallaProgreso(
     }
 }
 
-/** Resumen general: cuántos quizzes hizo, promedio y mejor puntaje. */
+/** Pantalla vacía: ilustración y botón "Haz tu primer quiz". */
 @Composable
-private fun Resumen(resultados: List<ResultadoQuiz>) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (resultados.isEmpty()) {
-                Text("Aún no has hecho ningún quiz.", style = MaterialTheme.typography.bodyLarge)
-            } else {
-                val totalAciertos = resultados.sumOf { it.aciertos }
-                val totalPreguntas = resultados.sumOf { it.total }
-                val porcentaje = 100 * totalAciertos / totalPreguntas
-                val mejor = resultados.maxBy { it.aciertos }
-                Text("Quizzes realizados: ${resultados.size}", style = MaterialTheme.typography.bodyLarge)
-                Text("Aciertos en total: $totalAciertos de $totalPreguntas ($porcentaje %)", style = MaterialTheme.typography.bodyLarge)
-                Text("Mejor puntaje: ${mejor.aciertos} de ${mejor.total}", style = MaterialTheme.typography.bodyLarge)
+private fun ProgresoVacio(modifier: Modifier, alHacerQuiz: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+        modifier = modifier.fillMaxSize().padding(32.dp),
+    ) {
+        IlustracionCelulas(Modifier.size(200.dp))
+        Text("Aún no tienes progreso", style = MaterialTheme.typography.headlineSmall, color = Morado)
+        Text(
+            "Haz tu primer quiz y aquí verás tus puntajes, tus aciertos por tipo de célula y las preguntas para repasar.",
+            textAlign = TextAlign.Center,
+            color = TextoSuave,
+        )
+        Button(onClick = alHacerQuiz, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            Text("Haz tu primer quiz")
+        }
+    }
+}
+
+/** Un número destacado con su ícono y descripción. */
+@Composable
+private fun Dato(icono: ImageVector, valor: String, descripcion: String, modifier: Modifier) {
+    Tarjeta(modifier) {
+        Column(Modifier.padding(12.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icono, contentDescription = null, tint = Morado, modifier = Modifier.size(22.dp))
+            Text(valor, style = MaterialTheme.typography.titleLarge, color = Morado)
+            Text(descripcion, style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+        }
+    }
+}
+
+/** Gráfico de barras: % de aciertos de cada célula, con su color. */
+@Composable
+private fun GraficoPorClase(porClase: List<AciertosClase>, contenido: ContenidoEducativo) {
+    Tarjeta(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Aciertos por tipo de célula", style = MaterialTheme.typography.titleMedium)
+            for (c in porClase) {
+                val color = colorDeCelula(c.clase)
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PuntoDeColor(c.clase, 10.dp)
+                        Text(contenido.celula(c.clase).nombre, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                        Text(
+                            if (c.total == 0) "sin datos" else "${c.porcentaje} % (${c.aciertos}/${c.total})",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextoSuave,
+                        )
+                    }
+                    // La barra: fondo claro y, encima, la parte rellena según el porcentaje
+                    Box(Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)).background(color.copy(alpha = 0.15f))) {
+                        if (c.total > 0) {
+                            Box(Modifier.fillMaxWidth(c.porcentaje / 100f).fillMaxHeight().clip(RoundedCornerShape(6.dp)).background(color))
+                        }
+                    }
+                }
             }
         }
     }
@@ -96,19 +177,28 @@ private fun Resumen(resultados: List<ResultadoQuiz>) {
 @Composable
 private fun TarjetaError(error: RespuestaIncorrecta, contenido: ContenidoEducativo) {
     val correcta = contenido.celula(error.claseCorrecta)
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Tarjeta(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                ImagenDeCelula(error.rutaImagen, Modifier.size(110.dp))
-                Column {
+                ImagenDeCelula(error.rutaImagen, Modifier.size(100.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Respondiste: ${contenido.celula(error.claseElegida).nombre}", color = RojoError)
-                    Text("Era: ${correcta.nombre}", color = VerdeAcierto, style = MaterialTheme.typography.titleMedium)
-                    Text(formatearFecha(error.fecha), style = MaterialTheme.typography.bodySmall)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        PuntoDeColor(correcta.clase)
+                        Text("Era: ${correcta.nombre}", color = VerdeAcierto, style = MaterialTheme.typography.titleMedium)
+                    }
+                    Text(formatearFecha(error.fecha), style = MaterialTheme.typography.bodySmall, color = TextoSuave)
                 }
             }
             TextoConFormato(correcta.feedbackFallo)
         }
     }
+}
+
+private fun nombreModo(modo: String): String = when (modo) {
+    Modo.EXAMEN -> "Examen"
+    Modo.REPASO -> "Repaso"
+    else -> "Quiz"
 }
 
 /** Convierte la fecha guardada (milisegundos) en texto, por ejemplo "21/11/2026 15:30". */

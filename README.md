@@ -16,6 +16,7 @@ con **MobileNetV2** exportado a ONNX para ejecutarse en el teléfono con ONNX Ru
 | **Entrenamiento completo (`MODO_RAPIDO = False`)** | ✅ Hecho (17,7 min en RTX 4050; 17 épocas) |
 | `outputs/model.onnx`, `labels.json`, `preprocessing.json` | ✅ Generados y en el repo |
 | App Android, Study Mode (Kotlin + Compose + Room) en `android/` | ✅ Hecha (flashcards, quiz, progreso, créditos) |
+| App v0.2.0, fase 1 de mejoras: diseño, perfil local, planes y tienda Pro, racha, logros, encuesta | ✅ Compila (pendiente de probar en un celular) |
 | Integración del ONNX en la app | ⏳ Pendiente (siguiente fase) |
 
 ### Resultados (MobileNetV2, `outputs/`)
@@ -113,8 +114,32 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
 ## App Android (Study Mode)
 
 Proyecto Gradle en `android/` (Kotlin + Jetpack Compose + Room, paquete `ec.edu.yachaytech.hemolearn`, Android 8.0+).
-Funciona sin internet: flashcards de las 5 clases, quiz de 5 preguntas con feedback, progreso guardado con Room
-(puntajes y repaso de errores) y créditos con las referencias.
+Funciona sin internet y no pide ningún permiso. Incluye:
+
+- **Bienvenida, registro y perfil local** (nombre y correo obligatorios; carrera, universidad y semestre opcionales).
+  Los datos se guardan solo en el celular (`allowBackup="false"`: tampoco van a las copias de Google Drive).
+- **Modo Estudio:** flashcards que se deslizan y se voltean, quiz de 5 preguntas con feedback, Mi progreso (gráfico de
+  aciertos por célula y repaso de errores), racha diaria, logros, encuesta de la prueba piloto y créditos.
+- **Planes:** Gratis (3 quizzes al día) o Pro (quizzes ilimitados y modo examen de 20 preguntas con cronómetro), con
+  7 días de prueba. Las funciones de IA aparecen en la tienda como "Próximamente".
+
+Ajustes que se cambian a mano (precio, enlace del formulario, días de prueba, límites): `android/app/src/main/java/ec/edu/yachaytech/hemolearn/Config.kt`.
+
+### Códigos de canje del plan Pro
+
+Funcionan como una tarjeta de regalo: formato `HEMO-XXXX-XXXX`, sin O/0 ni I/1.
+
+- La app **no** guarda los códigos, solo su *hash* (PBKDF2-SHA256, como se hace con las contraseñas), en
+  `assets/codigos_pro_hash.txt`. Ese archivo se puede subir a GitHub: de un hash no se puede sacar el código.
+- Los códigos reales y el control de ventas (`codigo, vendido_a, fecha`) están en `docs/codigos_pro.csv`, que git
+  **ignora**. Haz una copia de seguridad de ese archivo (USB o tu Drive personal): es la única lista de códigos.
+- Para crear más códigos:
+  ```
+  .venv\Scripts\python.exe scripts\generar_codigos_pro.py --cantidad 20
+  ```
+  Los códigos nuevos solo funcionan en un APK compilado **después** de correr el script.
+- Limitación (provisional): un código compartido también funciona en otro celular. En el futuro la validación la hará
+  el backend en C#.
 
 - **Contenido médico:** la única fuente es [`docs/contenido_educativo.md`](docs/contenido_educativo.md). La app lo lee
   desde `android/app/src/main/assets/contenido_educativo.json`, que se genera copiando el texto tal cual.
@@ -134,7 +159,8 @@ Funciona sin internet: flashcards de las 5 clases, quiz de 5 preguntas con feedb
 
 ## Próximos pasos
 
-1. Revisión del contenido educativo por un docente y prueba piloto con 5 estudiantes.
+1. Probar la v0.2.0 en un celular, pegar el enlace real del formulario en `Config.kt`, revisión del contenido educativo
+   por un docente y prueba piloto con 5 estudiantes (usando la encuesta de la app).
 2. Integrar `outputs/model.onnx` en la app con ONNX Runtime para Android, usándolo con imágenes del banco de estudio
    (tipo PBC), donde el modelo es fiable.
 3. Antes de aceptar fotos propias (cámara/galería): recorte que normalice el tamaño de la célula y control de calidad.

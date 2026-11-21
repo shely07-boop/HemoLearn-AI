@@ -60,7 +60,13 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
 - ✅ App Android del Study Mode en `android/` (Kotlin + Compose + Room, `ec.edu.yachaytech.hemolearn`, minSdk 26,
   compile/targetSdk 37): flashcards, quiz de 5 preguntas con feedback, Mi progreso (Room: puntajes y errores, con
   repaso) y Créditos. Sin internet. Probada en el emulador `Medium_Phone_API_37.0` sin fallos.
-- ❌ Falta: integrar el ONNX en la app, revisión del contenido por un docente, prueba piloto y backend en C#.
+- ✅ App v0.2.0 (fase 1 de mejoras para venderla): diseño propio (paleta, logo vectorial, splash, color por célula,
+  íconos Material copiados en `ui/Iconos.kt`), perfil local en Room (registro la primera vez, Mi perfil), planes
+  Gratis (3 quizzes/día) y Pro (quizzes ilimitados + modo examen 20 preguntas/10 min) con 7 días de prueba, tienda
+  "Hazte Pro" (funciones de IA como "Próximamente"), racha, logros, compartir resultado y encuesta de la prueba piloto.
+  Compila sin errores; **no se probó en el emulador** (la usuaria la prueba en su celular y toma las capturas).
+- ❌ Falta: probar la v0.2.0 en un celular, pegar el enlace real del formulario, integrar el ONNX (fase 2: IA y
+  Modo Laboratorio), revisión del contenido por un docente, prueba piloto y backend en C#.
 
 ### App Android: reglas
 
@@ -73,6 +79,16 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
   en `MainActivity`; comentarios cortos en español.
 - **Versiones** (en `android/gradle/libs.versions.toml`): Gradle 9.6.0, AGP 9.5.1, Kotlin 2.3.21, KSP 2.3.14,
   Room 2.8.5, Compose BOM 2026.09.00. Las BOM más nuevas (Compose 1.13) exigen el SDK 37.1, que no está instalado.
+- **Ajustes de negocio** (precio 1,99 USD pago único, enlace del formulario `PEGAR_ENLACE_FORMULARIO`, días de prueba,
+  límites): solo en `Config.kt`. La app no debe mostrar teléfono, cuenta bancaria ni datos personales de la autora.
+- **Códigos Pro (PROVISIONAL):** códigos de canje `HEMO-XXXX-XXXX` (sin O/0/I/1). La app guarda solo su hash
+  PBKDF2-SHA256 (sal `HemoLearnAI-canje-v1`, 100 000 iteraciones; iguales en `datos/CodigosCanje.kt` y en el script)
+  en `assets/codigos_pro_hash.txt`. Los códigos reales están en `docs/codigos_pro.csv` (ignorado por git; nunca
+  subirlo). Se generan con `scripts/generar_codigos_pro.py`. Limitación aceptada: un código compartido también
+  funciona en otro celular, y la prueba de 7 días se reinicia al reinstalar. En el futuro la validación la hará el
+  backend en C#.
+- **Room:** versión 2 con `fallbackToDestructiveMigration`. Si se cambia el esquema cuando ya haya usuarios reales,
+  escribir una migración para no borrar su progreso.
 - **Compilar:** en `android/`, con `JAVA_HOME` = `C:\Program Files\Android\Android Studio\jbr`, ejecutar
   `gradlew.bat assembleDebug` → `android/app/build/outputs/apk/debug/app-debug.apk`.
 
@@ -87,7 +103,7 @@ requirements.txt      dependencias exactas (Python 3.11)
 README.md             cómo reproducir y decisiones
 android/              app Android (Study Mode), proyecto Gradle
 docs/                 contenido_educativo.md (fuente única del contenido médico)
-scripts/              generar_assets_app.py (contenido JSON + banco de imágenes para la app)
+scripts/              generar_assets_app.py (contenido JSON + imágenes de la app), generar_codigos_pro.py
 data/                 datasets (git los ignora)
 outputs/              se genera al ejecutar: model.onnx, labels.json, preprocessing.json, métricas, figuras
 outputs/prueba_rapida/  salidas de MODO_RAPIDO (git las ignora; cifras no válidas)

@@ -18,7 +18,7 @@ object BancoImagenes {
             archivos.map { archivo -> ImagenCelula("imagenes/$clase/$archivo", clase) }
         }
 
-    /** Crea un quiz con [cantidad] imágenes elegidas al azar. */
+    /** Crea un quiz (o examen) con [cantidad] imágenes distintas elegidas al azar. */
     fun crearQuiz(imagenes: List<ImagenCelula>, clases: List<String>, cantidad: Int = 5): List<Pregunta> =
         imagenes.shuffled().take(cantidad).map { Pregunta(it, clases.shuffled()) }
 

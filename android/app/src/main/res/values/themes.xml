@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Tema base de la ventana. Los colores de las pantallas se definen en Compose (ui/Tema.kt). -->
 <resources>
-    <style name="Theme.HemoLearn" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.HemoLearn" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Mismo fondo claro de la app, para que no se vea un destello blanco al abrir -->
+        <item name="android:windowBackground">@color/fondo</item>
+    </style>
+    <color name="fondo">#FBF7FA</color>
     <color name="ic_launcher_background">#F6EEF8</color>
 </resources>

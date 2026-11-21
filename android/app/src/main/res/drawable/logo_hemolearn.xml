@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de HemoLearn AI: una gota de sangre con un leucocito (núcleo de 3 lóbulos) dentro. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="72dp"
+    android:viewportWidth="64"
+    android:viewportHeight="72">
+    <!-- Gota -->
+    <path
+        android:fillColor="#C8435E"
+        android:pathData="M32,2 C32,2 6,31 6,46 C6,60.36 17.64,70 32,70 C46.36,70 58,60.36 58,46 C58,31 32,2 32,2 Z" />
+    <!-- Brillo de la gota -->
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M20,30 C16,37 14,42 14.5,47 C15,50 18,50 18.5,47 C19,42 21,37 23.5,32 C25,29 22,27 20,30 Z" />
+    <!-- Citoplasma del leucocito -->
+    <path
+        android:fillColor="#FBEFF5"
+        android:pathData="M32,31 A16,16 0 1,1 31.99,31 Z" />
+    <!-- Núcleo de 3 lóbulos -->
+    <path android:fillColor="#5B2A86" android:pathData="M26,38.5 A5.5,5.5 0 1,1 25.99,38.5 Z" />
+    <path android:fillColor="#5B2A86" android:pathData="M37.5,37 A5.5,5.5 0 1,1 37.49,37 Z" />
+    <path android:fillColor="#5B2A86" android:pathData="M33,48 A5.5,5.5 0 1,1 32.99,48 Z" />
+    <path
+        android:strokeColor="#5B2A86"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M28,47 L31,51 M36,51 L38.5,46.5 M30,43 L36,42" />
+</vector>
