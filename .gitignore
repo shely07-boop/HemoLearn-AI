@@ -1,0 +1,28 @@
+# Entorno virtual (cada persona crea el suyo)
+.venv/
+
+# Datasets: se descargan aparte (ver README)
+data/
+
+# Pesos de PyTorch: pesados y se regeneran al entrenar
+outputs/**/modelos/
+*.pt
+*.pth
+
+# Prueba rápida (MODO_RAPIDO = True): solo comprueba que el flujo corre; sus cifras no son válidas
+outputs/prueba_rapida/
+
+# Comprimidos de los datasets
+*.zip
+*.rar
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Varios
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
