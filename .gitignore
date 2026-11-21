@@ -19,6 +19,18 @@ entrenamiento_resultados.ipynb
 *.zip
 *.rar
 
+# App Android: archivos de compilación y configuración local (se regeneran)
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+*.apk
+*.aab
+*.iml
+
 # Configuración local de Claude Code
 .claude/settings.local.json
 

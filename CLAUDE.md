@@ -57,7 +57,24 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
 - **Limitación clave:** el modelo solo es fiable con imágenes como las de PBC (mismo centro, escala y tinción). Fuera
   de ese dominio puede equivocarse con confianza alta, y el umbral 0.65 no lo detecta. No usarlo con fotos de
   cámara/galería sin antes normalizar el recorte/escala y añadir control de calidad.
-- ❌ No existe la app Android, ni el banco de preguntas/explicaciones, ni el backend en C#.
+- ✅ App Android del Study Mode en `android/` (Kotlin + Compose + Room, `ec.edu.yachaytech.hemolearn`, minSdk 26,
+  compile/targetSdk 37): flashcards, quiz de 5 preguntas con feedback, Mi progreso (Room: puntajes y errores, con
+  repaso) y Créditos. Sin internet. Probada en el emulador `Medium_Phone_API_37.0` sin fallos.
+- ❌ Falta: integrar el ONNX en la app, revisión del contenido por un docente, prueba piloto y backend en C#.
+
+### App Android: reglas
+
+- **Contenido médico:** única fuente `docs/contenido_educativo.md` (borrador pendiente de revisión docente). No inventar
+  ni cambiar texto médico. El JSON de la app (`android/app/src/main/assets/contenido_educativo.json`) se regenera con
+  `.venv\Scripts\python.exe scripts\generar_assets_app.py`, que copia el texto literal (con `**`/`*`, que la app muestra
+  como negrita/cursiva) y comprueba que las clases coincidan con `outputs/labels.json`.
+- **Imágenes:** 20 por clase del split de test de PBC, 256 px, en `assets/imagenes/<clase>/`.
+- **Código sencillo** (lo mantiene una estudiante): sin Navigation ni librerías extra; cambio de pantalla con un `enum`
+  en `MainActivity`; comentarios cortos en español.
+- **Versiones** (en `android/gradle/libs.versions.toml`): Gradle 9.6.0, AGP 9.5.1, Kotlin 2.3.21, KSP 2.3.14,
+  Room 2.8.5, Compose BOM 2026.09.00. Las BOM más nuevas (Compose 1.13) exigen el SDK 37.1, que no está instalado.
+- **Compilar:** en `android/`, con `JAVA_HOME` = `C:\Program Files\Android\Android Studio\jbr`, ejecutar
+  `gradlew.bat assembleDebug` → `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 Entorno de entrenamiento: esta computadora (Windows 11, NVIDIA RTX 4050 Laptop 6 GB). Python 3.11 con
 `requirements.txt` (torch 2.11 + CUDA 12.8).
@@ -68,6 +85,9 @@ Entorno de entrenamiento: esta computadora (Windows 11, NVIDIA RTX 4050 Laptop 6
 entrenamiento.ipynb   notebook de entrenamiento (12 secciones)
 requirements.txt      dependencias exactas (Python 3.11)
 README.md             cómo reproducir y decisiones
+android/              app Android (Study Mode), proyecto Gradle
+docs/                 contenido_educativo.md (fuente única del contenido médico)
+scripts/              generar_assets_app.py (contenido JSON + banco de imágenes para la app)
 data/                 datasets (git los ignora)
 outputs/              se genera al ejecutar: model.onnx, labels.json, preprocessing.json, métricas, figuras
 outputs/prueba_rapida/  salidas de MODO_RAPIDO (git las ignora; cifras no válidas)

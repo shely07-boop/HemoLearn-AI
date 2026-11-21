@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de la app: un leucocito (célula rosada con núcleo morado de 3 lóbulos). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Citoplasma -->
+    <path
+        android:fillColor="#E8C6E6"
+        android:strokeColor="#B07AB4"
+        android:strokeWidth="2"
+        android:pathData="M54,28 A26,26 0 1,1 53.99,28 Z" />
+    <!-- Lóbulos del núcleo -->
+    <path android:fillColor="#5B2A86" android:pathData="M45,46 A8,8 0 1,1 44.99,46 Z" />
+    <path android:fillColor="#5B2A86" android:pathData="M60,44 A8,8 0 1,1 59.99,44 Z" />
+    <path android:fillColor="#5B2A86" android:pathData="M54,60 A8,8 0 1,1 53.99,60 Z" />
+    <!-- Filamentos que unen los lóbulos -->
+    <path
+        android:strokeColor="#5B2A86"
+        android:strokeWidth="3"
+        android:pathData="M47,58 L52,64 M56,64 L60,58 M50,52 L57,50" />
+</vector>

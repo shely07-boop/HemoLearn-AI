@@ -15,7 +15,8 @@ con **MobileNetV2** exportado a ONNX para ejecutarse en el teléfono con ONNX Ru
 | Prueba rápida (`MODO_RAPIDO = True`) | ✅ Corre sin errores (≈1 min) |
 | **Entrenamiento completo (`MODO_RAPIDO = False`)** | ✅ Hecho (17,7 min en RTX 4050; 17 épocas) |
 | `outputs/model.onnx`, `labels.json`, `preprocessing.json` | ✅ Generados y en el repo |
-| App Android (Kotlin + Compose + Room) e integración del ONNX | ⏳ No iniciada |
+| App Android, Study Mode (Kotlin + Compose + Room) en `android/` | ✅ Hecha (flashcards, quiz, progreso, créditos) |
+| Integración del ONNX en la app | ⏳ Pendiente (siguiente fase) |
 
 ### Resultados (MobileNetV2, `outputs/`)
 
@@ -36,6 +37,9 @@ ONNX coincide con PyTorch (diferencia máxima 2,4e-5; misma clase en 50/50).
 entrenamiento.ipynb   notebook principal (12 secciones)
 requirements.txt      versiones exactas del entorno (Python 3.11)
 CLAUDE.md             contexto del proyecto para Claude Code
+android/              app Android del Study Mode (proyecto Gradle)
+docs/                 contenido_educativo.md: fuente única del contenido médico
+scripts/              generar_assets_app.py: genera el JSON y las imágenes de la app
 data/                 datasets (no se suben a git; ver abajo)
 outputs/              se crea al ejecutar el notebook
 ```
@@ -106,9 +110,32 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
 - `grad-cam 1.5.7` quedaba instalado sin su código al compilarse con setuptools recientes: se reinstala con
   `--no-build-isolation` (ver "Cómo reproducirlo").
 
+## App Android (Study Mode)
+
+Proyecto Gradle en `android/` (Kotlin + Jetpack Compose + Room, paquete `ec.edu.yachaytech.hemolearn`, Android 8.0+).
+Funciona sin internet: flashcards de las 5 clases, quiz de 5 preguntas con feedback, progreso guardado con Room
+(puntajes y repaso de errores) y créditos con las referencias.
+
+- **Contenido médico:** la única fuente es [`docs/contenido_educativo.md`](docs/contenido_educativo.md). La app lo lee
+  desde `android/app/src/main/assets/contenido_educativo.json`, que se genera copiando el texto tal cual.
+- **Imágenes:** 20 por clase del conjunto de *test* de PBC (el modelo no las vio), reducidas a 256 px.
+- Si cambias el contenido o quieres otras imágenes, regenera los assets:
+  ```
+  .venv\Scripts\python.exe scripts\generar_assets_app.py
+  ```
+- **Compilar el APK de prueba** (sin abrir Android Studio), en PowerShell:
+  ```
+  cd android
+  $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+  .\gradlew.bat assembleDebug
+  ```
+  El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`. `local.properties` (ruta del SDK) no se sube a
+  git: Android Studio lo crea solo al abrir el proyecto.
+
 ## Próximos pasos
 
-1. Crear la app Android (Kotlin + Compose + Room) e integrar `outputs/model.onnx` con ONNX Runtime para Android,
-   usándolo con imágenes del banco de estudio (tipo PBC), donde el modelo es fiable.
-2. Antes de aceptar fotos propias (cámara/galería): recorte que normalice el tamaño de la célula y control de calidad.
-3. Mejorar la generalización entre centros (más aumento de color y escala, o entrenar con datos de varios centros).
+1. Revisión del contenido educativo por un docente y prueba piloto con 5 estudiantes.
+2. Integrar `outputs/model.onnx` en la app con ONNX Runtime para Android, usándolo con imágenes del banco de estudio
+   (tipo PBC), donde el modelo es fiable.
+3. Antes de aceptar fotos propias (cámara/galería): recorte que normalice el tamaño de la célula y control de calidad.
+4. Mejorar la generalización entre centros (más aumento de color y escala, o entrenar con datos de varios centros).
