@@ -57,6 +57,14 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
    .venv\Scripts\activate
    pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
    ```
+   > ⚠️ **grad-cam puede quedar instalado vacío.** Se distribuye solo como código fuente y, al compilarlo con
+   > setuptools recientes, pip dice "Successfully installed" pero `import pytorch_grad_cam` falla con
+   > `ModuleNotFoundError`. Solución (compila con el setuptools del entorno):
+   > ```
+   > pip install wheel
+   > pip install --force-reinstall --no-deps --no-build-isolation grad-cam==1.5.7
+   > ```
+   > Para comprobarlo: `python -c "from pytorch_grad_cam import GradCAM"`.
 3. Abrir `entrenamiento.ipynb` desde la carpeta del proyecto (las rutas son relativas) y ejecutar todo con
    `MODO_RAPIDO = True`. Si termina sin errores, poner `MODO_RAPIDO = False` y ejecutar de nuevo.
    - Prueba rápida → `outputs/prueba_rapida/` (git la ignora; sus cifras no son válidas).
@@ -82,6 +90,8 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
 - En `PBC/neutrophil` hay un archivo oculto de macOS (`.DS_169665.jpg`) que no es una imagen: se ignora.
 - `cudnn.benchmark = True` hacía muy lenta la ejecución (≈30 s por cada tamaño de batch nuevo): se desactivó.
 - timm inicializa la cabeza de MobileNetV2 con pesos grandes y no aprendía: se reinicializa con pesos pequeños.
+- `grad-cam 1.5.7` quedaba instalado sin su código al compilarse con setuptools recientes: se reinstala con
+  `--no-build-isolation` (ver "Cómo reproducirlo").
 
 ## Próximos pasos
 
