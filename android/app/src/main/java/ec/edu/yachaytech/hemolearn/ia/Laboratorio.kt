@@ -16,6 +16,9 @@ enum class CasoLaboratorio(val neutrofilos: Int, val linfocitos: Int, val monoci
 
 const val CELULAS_POR_CONTEO = 100
 
+/** Las 5 clases en el orden en que se muestran en un conteo diferencial (de la más a la menos abundante). */
+val ORDEN_CLINICO = listOf("neutrophil", "lymphocyte", "monocyte", "eosinophil", "basophil")
+
 /** Elige las 100 imágenes del frotis según el caso, en orden aleatorio. */
 fun crearFrotis(caso: CasoLaboratorio, imagenes: List<ImagenCelula>, azar: Random = Random.Default): List<ImagenCelula> {
     val cantidades = if (caso == CasoLaboratorio.AL_AZAR) {

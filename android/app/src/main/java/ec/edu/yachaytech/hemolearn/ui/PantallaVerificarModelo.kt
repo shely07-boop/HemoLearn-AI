@@ -5,12 +5,9 @@ package ec.edu.yachaytech.hemolearn.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -60,20 +57,12 @@ fun PantallaVerificarModelo(clasificador: ClasificadorCelulas, alVolver: () -> U
     }
 
     PantallaBase(titulo = stringResource(R.string.verificar_titulo), alVolver = alVolver) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
-        ) {
+        ColumnaDePantalla(margenes, espacio = 10.dp) {
             Text(stringResource(R.string.verificar_explicacion), color = TextoSuave)
             val lista = filas
             if (lista == null) {
                 CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-                return@Column
+                return@ColumnaDePantalla
             }
 
             val iguales = lista.count { it.mismaClase }

@@ -5,20 +5,11 @@ package ec.edu.yachaytech.hemolearn.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,6 +29,7 @@ import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.ImagenCelula
 import ec.edu.yachaytech.hemolearn.ia.CELULAS_POR_CONTEO
 import ec.edu.yachaytech.hemolearn.ia.CasoLaboratorio
+import ec.edu.yachaytech.hemolearn.ia.ORDEN_CLINICO
 import ec.edu.yachaytech.hemolearn.ia.ClasificadorCelulas
 import ec.edu.yachaytech.hemolearn.ia.ResultadoConteo
 import ec.edu.yachaytech.hemolearn.ia.compartirPdf
@@ -92,15 +84,7 @@ fun PantallaLaboratorio(
     }
 
     PantallaBase(titulo = stringResource(R.string.lab_titulo), alVolver = alVolver) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
-        ) {
+        ColumnaDePantalla(margenes) {
             Tarjeta(color = MoradoClaro, borde = MoradoClaro) {
                 Text(stringResource(R.string.lab_explicacion), color = MoradoOscuro, modifier = Modifier.padding(14.dp))
             }
@@ -118,11 +102,8 @@ fun PantallaLaboratorio(
                 }
             }
 
-            Button(onClick = { contar() }, enabled = !contando, shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                Icon(Iconos.Laboratorio, contentDescription = null, modifier = Modifier.size(18.dp))
-                Text("  " + stringResource(R.string.lab_contar, CELULAS_POR_CONTEO))
-            }
+            BotonPrincipal(stringResource(R.string.lab_contar, CELULAS_POR_CONTEO), alPulsar = { contar() },
+                icono = Iconos.Laboratorio, habilitado = !contando)
 
             if (contando) {
                 Text(stringResource(R.string.lab_contando, contadas, CELULAS_POR_CONTEO), color = TextoSuave)
@@ -132,17 +113,9 @@ fun PantallaLaboratorio(
             resultado?.let { r ->
                 TablaConteo(r, contenido)
                 TarjetaAlertas(r)
-                Button(
-                    onClick = { compartirPdf(context, crearReportePdf(context, r, contenido, estudiante)) },
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.fillMaxWidth().height(50.dp),
-                ) {
-                    Icon(Iconos.Documento, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text("  " + stringResource(R.string.lab_compartir_pdf))
-                }
-                OutlinedButton(onClick = { contar() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text(stringResource(R.string.lab_nuevo_conteo))
-                }
+                BotonPrincipal(stringResource(R.string.lab_compartir_pdf), icono = Iconos.Documento,
+                    alPulsar = { compartirPdf(context, crearReportePdf(context, r, contenido, estudiante)) })
+                BotonSecundario(stringResource(R.string.lab_nuevo_conteo), alPulsar = { contar() })
             }
         }
     }
@@ -159,7 +132,7 @@ private fun TablaConteo(r: ResultadoConteo, contenido: ContenidoEducativo) {
                 Text(stringResource(R.string.pdf_col_ia), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(90.dp))
                 Text(stringResource(R.string.pdf_col_experto), style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(90.dp))
             }
-            for (clase in listOf("neutrophil", "lymphocyte", "monocyte", "eosinophil", "basophil")) {
+            for (clase in ORDEN_CLINICO) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         PuntoDeColor(clase, 10.dp)

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -98,11 +97,8 @@ fun PantallaProgreso(
                     } else {
                         Text(stringResource(R.string.progreso_errores_nota), color = TextoSuave,
                             style = MaterialTheme.typography.bodySmall)
-                        Button(onClick = { alRepasarErrores(errores) }, shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                            Icon(Iconos.Repetir, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Text("  " + stringResource(R.string.progreso_repasar_boton))
-                        }
+                        BotonPrincipal(stringResource(R.string.progreso_repasar_boton), alPulsar = { alRepasarErrores(errores) },
+                            icono = Iconos.Repetir)
                     }
                 }
             }
@@ -127,9 +123,7 @@ private fun ProgresoVacio(modifier: Modifier, alHacerQuiz: () -> Unit) {
             textAlign = TextAlign.Center,
             color = TextoSuave,
         )
-        Button(onClick = alHacerQuiz, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-            Text(stringResource(R.string.progreso_primer_quiz))
-        }
+        BotonPrincipal(stringResource(R.string.progreso_primer_quiz), alPulsar = alHacerQuiz)
     }
 }
 

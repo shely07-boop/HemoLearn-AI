@@ -18,19 +18,13 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -104,15 +98,7 @@ fun PantallaFoto(contenido: ContenidoEducativo, clasificador: ClasificadorCelula
     }
 
     PantallaBase(titulo = stringResource(R.string.foto_titulo), alVolver = alVolver) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
-        ) {
+        ColumnaDePantalla(margenes) {
             // Aviso BETA, siempre visible
             Tarjeta(color = RojoClaro, borde = Color.Transparent) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -126,23 +112,25 @@ fun PantallaFoto(contenido: ContenidoEducativo, clasificador: ClasificadorCelula
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(
-                    onClick = { galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                    enabled = !analizando, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).height(50.dp),
-                ) { Text(stringResource(R.string.foto_galeria)) }
-                OutlinedButton(
-                    onClick = {
+                BotonPrincipal(
+                    stringResource(R.string.foto_galeria),
+                    alPulsar = { galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                    modifier = Modifier.weight(1f),
+                    habilitado = !analizando,
+                )
+                BotonSecundario(
+                    stringResource(R.string.foto_camara),
+                    alPulsar = {
                         try {
                             camara.launch(uriCamara)
                         } catch (e: ActivityNotFoundException) {
                             errorAbrir = true   // el celular no tiene app de cámara
                         }
                     },
-                    enabled = !analizando, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).height(50.dp),
-                ) {
-                    Icon(Iconos.Camara, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text("  " + stringResource(R.string.foto_camara))
-                }
+                    modifier = Modifier.weight(1f),
+                    icono = Iconos.Camara,
+                    habilitado = !analizando,
+                )
             }
 
             foto?.let {

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -15,7 +14,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -78,8 +76,9 @@ fun FormularioPerfil(inicial: Perfil?, textoBoton: String, alGuardar: (Perfil) -
         Campo(stringResource(R.string.campo_semestre), semestre, { semestre = it }, teclado = KeyboardType.Number)
         Text(stringResource(R.string.obligatorio), style = MaterialTheme.typography.bodySmall, color = TextoSuave)
 
-        Button(
-            onClick = {
+        BotonPrincipal(
+            textoBoton,
+            alPulsar = {
                 intentoGuardar = true
                 if (nombreValido && correoValido) {
                     val base = inicial ?: Perfil(nombre = "", correo = "")
@@ -94,9 +93,7 @@ fun FormularioPerfil(inicial: Perfil?, textoBoton: String, alGuardar: (Perfil) -
                     )
                 }
             },
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) { Text(textoBoton, style = MaterialTheme.typography.titleMedium) }
+        )
     }
 }
 

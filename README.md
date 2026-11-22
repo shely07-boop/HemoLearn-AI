@@ -2,7 +2,7 @@
 
 Modelo de visión para la app educativa **HemoLearn AI** (Android: Kotlin + Jetpack Compose + Room).
 Clasifica imágenes de **una sola célula** en 5 clases: `basophil`, `eosinophil`, `lymphocyte`, `monocyte` y `neutrophil`,
-con **MobileNetV2** exportado a ONNX para ejecutarse en el teléfono con ONNX Runtime para Android.
+con **MobileNetV2** convertido a **TensorFlow Lite** para ejecutarse dentro del teléfono (LiteRT), sin internet.
 
 > ⚠️ Herramienta educativa, **no de diagnóstico**.
 
@@ -16,8 +16,9 @@ con **MobileNetV2** exportado a ONNX para ejecutarse en el teléfono con ONNX Ru
 | **Entrenamiento completo (`MODO_RAPIDO = False`)** | ✅ Hecho (17,7 min en RTX 4050; 17 épocas) |
 | `outputs/model.onnx`, `labels.json`, `preprocessing.json` | ✅ Generados y en el repo |
 | App Android, Study Mode (Kotlin + Compose + Room) en `android/` | ✅ Hecha (flashcards, quiz, progreso, créditos) |
-| App v0.2.0, fase 1 de mejoras: diseño, perfil local, planes y tienda Pro, racha, logros, encuesta | ✅ Compila (pendiente de probar en un celular) |
-| Integración del ONNX en la app | ⏳ Pendiente (siguiente fase) |
+| App v0.2.0, fase 1 de mejoras: diseño, perfil local, planes y tienda Pro, racha, logros, encuesta | ✅ Hecha |
+| Modelo convertido a TFLite (`outputs/model.tflite`), verificado contra PyTorch | ✅ 50/50 misma clase, Δ logits máx. 3,9e-5 |
+| App v0.3.0: IA (Pregúntale a la IA, Modo Laboratorio, foto propia BETA), app bilingüe, guías del código | ✅ Compila, lint sin errores (pendiente de probar en un celular) |
 
 ### Resultados (MobileNetV2, `outputs/`)
 
@@ -38,9 +39,11 @@ ONNX coincide con PyTorch (diferencia máxima 2,4e-5; misma clase en 50/50).
 entrenamiento.ipynb   notebook principal (12 secciones)
 requirements.txt      versiones exactas del entorno (Python 3.11)
 CLAUDE.md             contexto del proyecto para Claude Code
-android/              app Android del Study Mode (proyecto Gradle)
-docs/                 contenido_educativo.md: fuente única del contenido médico
-scripts/              generar_assets_app.py: genera el JSON y las imágenes de la app
+android/              app Android (proyecto Gradle)
+docs/                 contenido médico (contenido_educativo.md y su traducción _en.md),
+                      guías del código (GUIA_DEL_CODIGO.md, CODE_GUIDE.md)
+scripts/              generar_assets_app.py (contenido y banco de imágenes de la app),
+                      convertir_a_tflite.py (modelo → TFLite), generar_codigos_pro.py (códigos Pro)
 data/                 datasets (no se suben a git; ver abajo)
 outputs/              se crea al ejecutar el notebook
 ```
@@ -101,7 +104,8 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
   (*temperature scaling*) para que la confianza sea realista; el umbral 0,65 es fijo.
 - **Preprocesado idéntico al de la app:** 224×224 bilineal sin recorte, RGB, /255, media y desviación de ImageNet,
   NCHW float32. Se guarda en `preprocessing.json` junto con `T` y el umbral.
-- **Formato del modelo:** ONNX (opset 17), salida `logits` sin softmax.
+- **Formato del modelo:** el notebook exporta ONNX (opset 17, salida `logits` sin softmax) y
+  `scripts/convertir_a_tflite.py` lo convierte a **TensorFlow Lite** para la app (entrada NHWC `[1, 224, 224, 3]`).
 
 ## Problemas encontrados y resueltos
 
@@ -111,19 +115,41 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
 - `grad-cam 1.5.7` quedaba instalado sin su código al compilarse con setuptools recientes: se reinstala con
   `--no-build-isolation` (ver "Cómo reproducirlo").
 
-## App Android (Study Mode)
+## App Android
 
-Proyecto Gradle en `android/` (Kotlin + Jetpack Compose + Room, paquete `ec.edu.yachaytech.hemolearn`, Android 8.0+).
-Funciona sin internet y no pide ningún permiso. Incluye:
+Proyecto Gradle en `android/` (Kotlin + Jetpack Compose + Room + LiteRT, paquete `ec.edu.yachaytech.hemolearn`,
+Android 8.0+, solo celulares de 64 bits `arm64-v8a`). Funciona sin internet y **no pide ningún permiso**. Se muestra en
+**español o inglés** según el idioma del celular. Para entender el código: [docs/GUIA_DEL_CODIGO.md](docs/GUIA_DEL_CODIGO.md)
+([English](docs/CODE_GUIDE.md)).
 
-- **Bienvenida, registro y perfil local** (nombre y correo obligatorios; carrera, universidad y semestre opcionales).
-  Los datos se guardan solo en el celular (`allowBackup="false"`: tampoco van a las copias de Google Drive).
-- **Modo Estudio:** flashcards que se deslizan y se voltean, quiz de 5 preguntas con feedback, Mi progreso (gráfico de
-  aciertos por célula y repaso de errores), racha diaria, logros, encuesta de la prueba piloto y créditos.
-- **Planes:** Gratis (3 quizzes al día) o Pro (quizzes ilimitados y modo examen de 20 preguntas con cronómetro), con
-  7 días de prueba. Las funciones de IA aparecen en la tienda como "Próximamente".
+- **Bienvenida, registro y perfil local** (nombre y correo obligatorios). Los datos se quedan en el celular
+  (`allowBackup="false"` y reglas de extracción: no van a Google Drive ni a otro celular).
+- **Modo Estudio (gratis):** flashcards que se deslizan y se voltean, quiz de 5 preguntas con feedback (3 al día),
+  Mi progreso (gráfico por célula y repaso de errores), racha, logros, encuesta de la prueba piloto y créditos.
+- **Pro (1 USD, pago único; 7 días de prueba):** quizzes ilimitados, modo examen (20 preguntas, 10 min) y la IA:
+  - **Pregúntale a la IA** en flashcards y quiz (en el quiz, solo después de responder).
+  - **Modo Laboratorio de práctica:** conteo diferencial de 100 células del banco clasificadas por el modelo, alertas
+    (NEU > 75 % → neutrofilia relativa; LYM < 20 % → linfopenia relativa) y reporte PDF para compartir.
+  - **Foto propia (BETA):** galería o cámara, con control de calidad básico y aviso de que el modelo puede fallar con
+    fotos de otros laboratorios.
+- **IA en el celular:** `ia/ClasificadorCelulas.kt` carga `model.tflite` con LiteRT (como en el lab15), replica el
+  preprocesado de `preprocessing.json` y aplica `softmax(logits / T)`; si `p_max < 0,65` muestra "Revisión manual".
+- **Paridad Python–Kotlin:** pruebas unitarias (`.\gradlew.bat testDebugUnitTest`: normalización, softmax y los 7 casos
+  de la regla de salud) y la pantalla "Verificar modelo" en Créditos (10 imágenes del banco contra los logits de PyTorch).
 
 Ajustes que se cambian a mano (precio, enlace del formulario, días de prueba, límites): `android/app/src/main/java/ec/edu/yachaytech/hemolearn/Config.kt`.
+
+### Convertir el modelo a TensorFlow Lite
+
+La herramienta oficial `litert-torch` no se instala en Windows, así que se pasa por ONNX con `onnx2tf`, en un entorno
+aparte (TensorFlow y el torch del entrenamiento no conviven bien):
+```
+py -3.11 -m venv .venv-tflite
+.venv-tflite\Scripts\pip install -r scripts\requirements_tflite.txt --extra-index-url https://download.pytorch.org/whl/cpu
+.venv-tflite\Scripts\python.exe scripts\convertir_a_tflite.py
+```
+El script genera `outputs/model.tflite`, lo compara con PyTorch en 50 imágenes del test (se detiene si no coinciden) y
+copia a la app el modelo, `labels.json`, `preprocessing.json` y los valores de referencia para la paridad.
 
 ### Códigos de canje del plan Pro
 
@@ -133,21 +159,19 @@ Funcionan como una tarjeta de regalo: formato `HEMO-XXXX-XXXX`, sin O/0 ni I/1.
   `assets/codigos_pro_hash.txt`. Ese archivo se puede subir a GitHub: de un hash no se puede sacar el código.
 - Los códigos reales y el control de ventas (`codigo, vendido_a, fecha`) están en `docs/codigos_pro.csv`, que git
   **ignora**. Haz una copia de seguridad de ese archivo (USB o tu Drive personal): es la única lista de códigos.
-- Para crear más códigos:
-  ```
-  .venv\Scripts\python.exe scripts\generar_codigos_pro.py --cantidad 20
-  ```
-  Los códigos nuevos solo funcionan en un APK compilado **después** de correr el script.
+- Para crear más códigos: `.venv\Scripts\python.exe scripts\generar_codigos_pro.py --cantidad 20`. Los códigos nuevos
+  solo funcionan en un APK compilado **después** de correr el script.
 - Limitación (provisional): un código compartido también funciona en otro celular. En el futuro la validación la hará
   el backend en C#.
 
-- **Contenido médico:** la única fuente es [`docs/contenido_educativo.md`](docs/contenido_educativo.md). La app lo lee
-  desde `android/app/src/main/assets/contenido_educativo.json`, que se genera copiando el texto tal cual.
-- **Imágenes:** 20 por clase del conjunto de *test* de PBC (el modelo no las vio), reducidas a 256 px.
-- Si cambias el contenido o quieres otras imágenes, regenera los assets:
-  ```
-  .venv\Scripts\python.exe scripts\generar_assets_app.py
-  ```
+### Contenido, imágenes y compilación
+
+- **Contenido médico:** las únicas fuentes son [`docs/contenido_educativo.md`](docs/contenido_educativo.md) y su
+  traducción [`docs/contenido_educativo_en.md`](docs/contenido_educativo_en.md) (ambos **pendientes de revisión por un
+  docente**). La app los lee desde `assets/contenido_educativo.json` y `assets/contenido_educativo_en.json`.
+- **Textos de la interfaz:** `res/values/strings.xml` (español) y `res/values-en/strings.xml` (inglés), con las mismas claves.
+- **Imágenes:** 40 por clase del conjunto de *test* de PBC (el modelo no las vio), ya en 224 × 224 como las ve el modelo.
+- Si cambias el contenido o quieres otras imágenes: `.venv\Scripts\python.exe scripts\generar_assets_app.py`.
 - **Compilar el APK de prueba** (sin abrir Android Studio), en PowerShell:
   ```
   cd android
@@ -159,9 +183,8 @@ Funcionan como una tarjeta de regalo: formato `HEMO-XXXX-XXXX`, sin O/0 ni I/1.
 
 ## Próximos pasos
 
-1. Probar la v0.2.0 en un celular, pegar el enlace real del formulario en `Config.kt`, revisión del contenido educativo
-   por un docente y prueba piloto con 5 estudiantes (usando la encuesta de la app).
-2. Integrar `outputs/model.onnx` en la app con ONNX Runtime para Android, usándolo con imágenes del banco de estudio
-   (tipo PBC), donde el modelo es fiable.
-3. Antes de aceptar fotos propias (cámara/galería): recorte que normalice el tamaño de la célula y control de calidad.
-4. Mejorar la generalización entre centros (más aumento de color y escala, o entrenar con datos de varios centros).
+1. Probar la v0.3.0 en un celular (incluida la pantalla "Verificar modelo"), pegar el enlace real del formulario en
+   `Config.kt`, revisión del contenido (español e inglés) por un docente y prueba piloto con 5 estudiantes.
+2. Para fotos propias fiables: recorte que normalice el tamaño de la célula y un control de calidad más completo.
+3. Mejorar la generalización entre centros (más aumento de color y escala, o entrenar con datos de varios centros).
+4. Backend en C# para cuentas, validación de los códigos Pro y sincronización del progreso.

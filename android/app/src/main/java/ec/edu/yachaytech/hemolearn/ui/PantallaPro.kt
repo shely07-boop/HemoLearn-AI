@@ -5,21 +5,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -59,16 +51,7 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
     var avisoEnlace by remember { mutableStateOf(false) }               // el enlace del formulario no está configurado
 
     PantallaBase(titulo = stringResource(R.string.pro_titulo), alVolver = alVolver) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .imePadding()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
-        ) {
+        ColumnaDePantalla(margenes) {
             // Encabezado con el precio
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -112,14 +95,8 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
 
             if (plan.tipo != TipoPlan.PRO) {
                 // Paso 1: solicitar el Pro con el formulario
-                Button(
-                    onClick = { avisoEnlace = !abrirEnlace(context, Config.ENLACE_FORMULARIO) },
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.fillMaxWidth().height(52.dp),
-                ) {
-                    Icon(Iconos.AbrirEnlace, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text("  " + stringResource(R.string.pro_solicitar), style = MaterialTheme.typography.titleMedium)
-                }
+                BotonPrincipal(stringResource(R.string.pro_solicitar), icono = Iconos.AbrirEnlace,
+                    alPulsar = { avisoEnlace = !abrirEnlace(context, Config.ENLACE_FORMULARIO) })
                 if (avisoEnlace) {
                     Text(stringResource(R.string.pro_enlace_falta), color = RojoError, style = MaterialTheme.typography.bodySmall)
                 }
@@ -143,9 +120,11 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth(),
                         )
-                        OutlinedButton(
-                            enabled = codigo.isNotBlank() && !comprobando,
-                            onClick = {
+                        BotonSecundario(
+                            stringResource(R.string.pro_activar),
+                            habilitado = codigo.isNotBlank(),
+                            cargando = comprobando,
+                            alPulsar = {
                                 comprobando = true
                                 corrutinas.launch {
                                     // La comprobación tarda un poco (hash lento), así que se hace fuera del hilo principal
@@ -155,12 +134,7 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                                     comprobando = false
                                 }
                             },
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.fillMaxWidth().height(48.dp),
-                        ) {
-                            if (comprobando) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                            else Text(stringResource(R.string.pro_activar))
-                        }
+                        )
                         when (codigoValido) {
                             true -> Text(stringResource(R.string.pro_codigo_ok), color = VerdeAcierto)
                             false -> Text(stringResource(R.string.pro_codigo_error), color = RojoError)

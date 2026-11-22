@@ -7,19 +7,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -73,16 +67,7 @@ fun PantallaQuiz(
     val context = LocalContext.current
 
     PantallaBase(titulo = stringResource(if (esRepaso) R.string.quiz_repaso_titulo else R.string.quiz_titulo), alVolver = alVolver) { margenes ->
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 16.dp),
-        ) {
+        ColumnaDePantalla(margenes, espacio = 10.dp, centrada = true) {
             if (terminado) {
                 val textoCompartir = stringResource(R.string.compartir_quiz, aciertos, preguntas.size)
                 ResultadoFinal(
@@ -92,7 +77,7 @@ fun PantallaQuiz(
                     alRepetir = alRepetir,
                     alVolver = alVolver,
                 )
-                return@Column
+                return@ColumnaDePantalla
             }
 
             val pregunta = preguntas[numero]
@@ -168,9 +153,10 @@ fun PantallaQuiz(
                 }
                 // La IA solo se puede consultar después de responder (para no dar la respuesta antes)
                 PreguntarALaIA(pregunta.imagen.ruta, correcta, contenido, clasificador, esPro, alNecesitaPro)
-                Button(onClick = { siguiente() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text(stringResource(if (numero < preguntas.size - 1) R.string.quiz_siguiente else R.string.quiz_ver_resultado))
-                }
+                BotonPrincipal(
+                    stringResource(if (numero < preguntas.size - 1) R.string.quiz_siguiente else R.string.quiz_ver_resultado),
+                    alPulsar = { siguiente() },
+                )
             }
         }
     }
@@ -255,16 +241,7 @@ fun ResultadoFinal(
     Text(mensaje, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
     if (detalle != null) Text(detalle, style = MaterialTheme.typography.bodyMedium, color = TextoSuave)
 
-    Button(onClick = alCompartir, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-        Icon(Iconos.Compartir, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text("  " + stringResource(R.string.resultado_compartir))
-    }
-    if (alRepetir != null) {
-        OutlinedButton(onClick = alRepetir, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-            Text(textoRepetir)
-        }
-    }
-    OutlinedButton(onClick = alVolver, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-        Text(stringResource(R.string.volver_inicio))
-    }
+    BotonPrincipal(stringResource(R.string.resultado_compartir), alPulsar = alCompartir, icono = Iconos.Compartir)
+    if (alRepetir != null) BotonSecundario(textoRepetir, alPulsar = alRepetir)
+    BotonSecundario(stringResource(R.string.volver_inicio), alPulsar = alVolver)
 }

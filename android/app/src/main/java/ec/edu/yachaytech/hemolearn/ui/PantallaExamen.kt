@@ -5,18 +5,11 @@ package ec.edu.yachaytech.hemolearn.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -93,16 +86,7 @@ fun PantallaExamen(
     }
 
     PantallaBase(titulo = stringResource(R.string.menu_examen), alVolver = alVolver) { margenes ->
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 16.dp),
-        ) {
+        ColumnaDePantalla(margenes, espacio = 10.dp, centrada = true) {
             if (terminado) {
                 val usados = segundosTotales - segundosRestantes
                 val aciertos = contarAciertos()
@@ -117,7 +101,7 @@ fun PantallaExamen(
                     alVolver = alVolver,
                 )
                 RevisionExamen(preguntas, elegidas, contenido)
-                return@Column
+                return@ColumnaDePantalla
             }
 
             val pregunta = preguntas[numero]
@@ -142,16 +126,11 @@ fun PantallaExamen(
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = { numero-- }, enabled = numero > 0, shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f).height(50.dp)) { Text(stringResource(R.string.anterior)) }
+                BotonSecundario(stringResource(R.string.anterior), alPulsar = { numero-- }, modifier = Modifier.weight(1f), habilitado = numero > 0)
                 if (numero < preguntas.size - 1) {
-                    Button(onClick = { numero++ }, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).height(50.dp)) {
-                        Text(stringResource(R.string.siguiente))
-                    }
+                    BotonPrincipal(stringResource(R.string.siguiente), alPulsar = { numero++ }, modifier = Modifier.weight(1f))
                 } else {
-                    Button(onClick = { terminar() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).height(50.dp)) {
-                        Text(stringResource(R.string.examen_terminar))
-                    }
+                    BotonPrincipal(stringResource(R.string.examen_terminar), alPulsar = { terminar() }, modifier = Modifier.weight(1f))
                 }
             }
             val sinResponder = elegidas.count { it == null }

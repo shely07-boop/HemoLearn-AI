@@ -54,7 +54,7 @@ fun crearReportePdf(context: Context, resultado: ResultadoConteo, contenido: Con
     lienzo.drawText(context.getString(R.string.pdf_col_ia), columnas[1], y, subtitulo)
     lienzo.drawText(context.getString(R.string.pdf_col_experto), columnas[2], y, subtitulo)
     y += 18f
-    for (clase in listOf("neutrophil", "lymphocyte", "monocyte", "eosinophil", "basophil")) {
+    for (clase in ORDEN_CLINICO) {
         lienzo.drawText(contenido.celula(clase).nombre, columnas[0], y, normal)
         lienzo.drawText(celda(resultado.conteoIA, resultado.saludIA, clase), columnas[1], y, normal)
         lienzo.drawText(celda(resultado.conteoExperto, resultado.saludExperto, clase), columnas[2], y, normal)

@@ -5,16 +5,11 @@ package ec.edu.yachaytech.hemolearn.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,15 +24,7 @@ import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 fun PantallaCreditos(contenido: ContenidoEducativo, alVerificarModelo: () -> Unit, alVolver: () -> Unit) {
     // Aquí sí se deja la franja fija del aviso educativo abajo
     PantallaBase(titulo = stringResource(R.string.creditos_titulo), alVolver = alVolver, mostrarAviso = true) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 16.dp),
-        ) {
+        ColumnaDePantalla(margenes, espacio = 12.dp) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Logo(Modifier.size(48.dp))
                 Text(stringResource(R.string.app_name) + " · " + stringResource(R.string.modo_estudio),
@@ -71,9 +58,7 @@ fun PantallaCreditos(contenido: ContenidoEducativo, alVerificarModelo: () -> Uni
 
             Seccion(stringResource(R.string.creditos_modelo), Iconos.Chat) {
                 Text(stringResource(R.string.creditos_modelo_texto))
-                OutlinedButton(onClick = alVerificarModelo, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.verificar_boton))
-                }
+                BotonSecundario(stringResource(R.string.verificar_boton), alPulsar = alVerificarModelo)
             }
         }
     }

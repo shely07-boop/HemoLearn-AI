@@ -8,21 +8,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -66,16 +59,7 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
     var enviada by remember { mutableStateOf(false) }
 
     PantallaBase(titulo = stringResource(R.string.encuesta_titulo), alVolver = alVolver) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .imePadding()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
-        ) {
+        ColumnaDePantalla(margenes, espacio = 16.dp) {
             if (enviada) {
                 // Agradecimiento y opción de compartir
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -85,10 +69,8 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
                     Text(stringResource(R.string.encuesta_gracias_texto), color = TextoSuave)
                 }
                 BotonCompartir { compartirTexto(context, encuestasComoCsv(context, encuestas)) }
-                OutlinedButton(onClick = alVolver, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text(stringResource(R.string.volver_inicio))
-                }
-                return@Column
+                BotonSecundario(stringResource(R.string.volver_inicio), alPulsar = alVolver)
+                return@ColumnaDePantalla
             }
 
             Tarjeta(color = MoradoClaro, borde = MoradoClaro) {
@@ -126,9 +108,10 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
                 )
             }
 
-            Button(
-                enabled = utilidad > 0 && facilidad > 0 && pagaria.isNotEmpty(),
-                onClick = {
+            BotonPrincipal(
+                stringResource(R.string.encuesta_guardar),
+                habilitado = utilidad > 0 && facilidad > 0 && pagaria.isNotEmpty(),
+                alPulsar = {
                     val respuesta = RespuestaEncuesta(fecha = System.currentTimeMillis(), utilidad = utilidad,
                         facilidad = facilidad, pagaria = pagaria, mejoras = mejoras.trim())
                     corrutinas.launch {
@@ -136,9 +119,7 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
                         enviada = true
                     }
                 },
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().height(50.dp),
-            ) { Text(stringResource(R.string.encuesta_guardar)) }
+            )
         }
     }
 }
@@ -172,12 +153,8 @@ private fun PreguntaEscala(pregunta: String, textoMinimo: String, textoMaximo: S
 }
 
 @Composable
-private fun BotonCompartir(alPulsar: () -> Unit) {
-    Button(onClick = alPulsar, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-        Icon(Iconos.Compartir, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text("  " + stringResource(R.string.encuesta_compartir))
-    }
-}
+private fun BotonCompartir(alPulsar: () -> Unit) =
+    BotonPrincipal(stringResource(R.string.encuesta_compartir), alPulsar = alPulsar, icono = Iconos.Compartir)
 
 /** Convierte las encuestas guardadas en texto CSV (se puede pegar en Excel o Google Sheets). */
 private fun encuestasComoCsv(context: Context, encuestas: List<RespuestaEncuesta>): String {

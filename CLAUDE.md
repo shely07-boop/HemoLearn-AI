@@ -40,7 +40,7 @@ seguimiento personalizado del aprendizaje.
 5. Clasificación con IA de imágenes de una sola célula
 6. Prueba piloto con 5 estudiantes
 
-Lab Mode (Pro, fuera del MVP): conteo diferencial con n ≥ 100; alertas `NEU > 75 %` → neutrofilia relativa y
+Modo Laboratorio (Pro, fuera del MVP; ya implementado en la app como práctica con células del banco): conteo diferencial con n ≥ 100; alertas `NEU > 75 %` → neutrofilia relativa y
 `LYM < 20 %` → linfopenia relativa; reporte PDF de práctica. La lógica de referencia es `regla_salud` (sección 10
 del notebook) y sus 7 casos de prueba.
 
@@ -55,6 +55,7 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
 - ✅ Notebook `entrenamiento.ipynb` ajustado a MobileNetV2 + umbral 0.65 calibrado; prueba rápida y
   entrenamiento completo ejecutados sin errores (17,7 min, 17 épocas, T = 0.98).
 - ✅ `outputs/model.onnx` (8,5 MB), `labels.json` y `preprocessing.json` generados y versionados.
+- ✅ `outputs/model.tflite` (8,9 MB) con `scripts/convertir_a_tflite.py`: 50/50 misma clase que PyTorch, |Δlogits| máx. 3,9e-5.
 - Resultados: PBC test acc 98,6 % / F1 macro 98,3 %; Raabin TestA acc 80,2 % / F1 macro 52,4 % (eosinófilo F1 15 %,
   basófilo 35 %); Raabin Test-B acc 15,4 % (el 83 % se predice como monocito: recortes más cerrados, la célula llena
   el encuadre). Con 0.65 va a revisión manual el 0,6 % de PBC test, el 20,7 % de TestA y el 28,6 % de Test-B.
@@ -68,21 +69,34 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
   íconos Material copiados en `ui/Iconos.kt`), perfil local en Room (registro la primera vez, Mi perfil), planes
   Gratis (3 quizzes/día) y Pro (quizzes ilimitados + modo examen 20 preguntas/10 min) con 7 días de prueba, tienda
   "Hazte Pro" (funciones de IA como "Próximamente"), racha, logros, compartir resultado y encuesta de la prueba piloto.
-  Compila sin errores; **no se probó en el emulador** (la usuaria la prueba en su celular y toma las capturas).
-- ❌ Falta: probar la v0.2.0 en un celular, pegar el enlace real del formulario, integrar el ONNX (fase 2: IA y
-  Modo Laboratorio), revisión del contenido por un docente, prueba piloto y backend en C#.
+- ✅ App v0.3.0 (fase 2): precio 1 USD; IA con TFLite solo para Pro ("Pregúntale a la IA" en flashcards y quiz,
+  Modo Laboratorio con PDF, foto propia BETA); "Verificar modelo" en Créditos; app bilingüe (es/en); código
+  simplificado (`BotonPrincipal`, `BotonSecundario`, `ColumnaDePantalla`); guías `docs/GUIA_DEL_CODIGO.md` y
+  `docs/CODE_GUIDE.md`. Compila, 9 pruebas unitarias y lint sin errores. **Desde la v0.2.0 no se usa el emulador**: la
+  usuaria prueba el APK en su celular y toma las capturas. No abrir el emulador.
+- ❌ Falta: probar la v0.3.0 en un celular (incluida "Verificar modelo"), pegar el enlace real del formulario, revisión
+  del contenido (es y en) por un docente, prueba piloto y backend en C#.
 
 ### App Android: reglas
 
-- **Contenido médico:** única fuente `docs/contenido_educativo.md` (borrador pendiente de revisión docente). No inventar
-  ni cambiar texto médico. El JSON de la app (`android/app/src/main/assets/contenido_educativo.json`) se regenera con
+- **Contenido médico:** únicas fuentes `docs/contenido_educativo.md` y su traducción `docs/contenido_educativo_en.md`
+  (ambas pendientes de revisión docente). No inventar ni cambiar texto médico; si cambia el español, actualizar el
+  inglés con el mismo significado. Los JSON de la app (`assets/contenido_educativo.json` y `_en.json`) se regeneran con
   `.venv\Scripts\python.exe scripts\generar_assets_app.py`, que copia el texto literal (con `**`/`*`, que la app muestra
-  como negrita/cursiva) y comprueba que las clases coincidan con `outputs/labels.json`.
-- **Imágenes:** 20 por clase del split de test de PBC, 256 px, en `assets/imagenes/<clase>/`.
-- **Código sencillo** (lo mantiene una estudiante): sin Navigation ni librerías extra; cambio de pantalla con un `enum`
-  en `MainActivity`; comentarios cortos en español.
+  como negrita/cursiva) y comprueba clases (`outputs/labels.json`) y que ambos idiomas tengan la misma estructura.
+- **Textos de la interfaz:** nunca escritos en el código; van en `res/values/strings.xml` (español, por defecto) y
+  `res/values-en/strings.xml` (inglés), con las mismas claves. Datos guardados en Room como códigos, no como texto.
+- **Imágenes:** 40 por clase del split de test de PBC, ya en 224×224 (bilineal, igual que `tf_eval`), en
+  `assets/imagenes/<clase>/`.
+- **IA:** `ia/ClasificadorCelulas.kt` (LiteRT como en el lab15). Funciones de IA solo para Pro. En el quiz, la IA solo
+  se consulta después de responder. Si cambia el modelo, el preprocesado, T o el umbral: volver a correr
+  `scripts/convertir_a_tflite.py` (actualiza assets, `paridad_python.json` y `src/test/resources/paridad_python.csv`).
+- **Código sencillo** (lo mantiene una estudiante): sin Navigation ni librerías extra (la única añadida es LiteRT);
+  cambio de pantalla con un `enum` en `MainActivity`; botones y columnas con los componentes de `ui/Comunes.kt`;
+  comentarios cortos en español.
 - **Versiones** (en `android/gradle/libs.versions.toml`): Gradle 9.6.0, AGP 9.5.1, Kotlin 2.3.21, KSP 2.3.14,
-  Room 2.8.5, Compose BOM 2026.09.00. Las BOM más nuevas (Compose 1.13) exigen el SDK 37.1, que no está instalado.
+  Room 2.8.5, Compose BOM 2026.09.00, LiteRT 1.4.0, JUnit 4.13.2. Las BOM más nuevas (Compose 1.13) exigen el SDK
+  37.1, que no está instalado. Solo `arm64-v8a` (`abiFilters`) para reducir el APK.
 - **Ajustes de negocio** (precio 1 USD pago único, enlace del formulario `PEGAR_ENLACE_FORMULARIO`, días de prueba,
   límites): solo en `Config.kt`. La app no debe mostrar teléfono, cuenta bancaria ni datos personales de la autora.
 - **Códigos Pro (PROVISIONAL):** códigos de canje `HEMO-XXXX-XXXX` (sin O/0/I/1). La app guarda solo su hash
@@ -94,7 +108,8 @@ una sola célula; si falla, rechazar explicando el motivo) → preprocesado → 
 - **Room:** versión 2 con `fallbackToDestructiveMigration`. Si se cambia el esquema cuando ya haya usuarios reales,
   escribir una migración para no borrar su progreso.
 - **Compilar:** en `android/`, con `JAVA_HOME` = `C:\Program Files\Android\Android Studio\jbr`, ejecutar
-  `gradlew.bat assembleDebug` → `android/app/build/outputs/apk/debug/app-debug.apk`.
+  `gradlew.bat assembleDebug` → `android/app/build/outputs/apk/debug/app-debug.apk`. Pruebas: `gradlew.bat
+  testDebugUnitTest`; lint: `gradlew.bat lintDebug` (debe quedar sin errores).
 
 Entorno de entrenamiento: esta computadora (Windows 11, NVIDIA RTX 4050 Laptop 6 GB). Python 3.11 con
 `requirements.txt` (torch 2.11 + CUDA 12.8).
@@ -105,11 +120,11 @@ Entorno de entrenamiento: esta computadora (Windows 11, NVIDIA RTX 4050 Laptop 6
 entrenamiento.ipynb   notebook de entrenamiento (12 secciones)
 requirements.txt      dependencias exactas (Python 3.11)
 README.md             cómo reproducir y decisiones
-android/              app Android (Study Mode), proyecto Gradle
-docs/                 contenido_educativo.md (fuente única del contenido médico)
-scripts/              generar_assets_app.py (contenido JSON + imágenes de la app), generar_codigos_pro.py
+android/              app Android, proyecto Gradle
+docs/                 contenido_educativo.md + _en.md (contenido médico), GUIA_DEL_CODIGO.md + CODE_GUIDE.md
+scripts/              generar_assets_app.py, convertir_a_tflite.py (+ requirements_tflite.txt), generar_codigos_pro.py
 data/                 datasets (git los ignora)
-outputs/              se genera al ejecutar: model.onnx, labels.json, preprocessing.json, métricas, figuras
+outputs/              se genera al ejecutar: model.onnx, model.tflite, labels.json, preprocessing.json, métricas, figuras
 outputs/prueba_rapida/  salidas de MODO_RAPIDO (git las ignora; cifras no válidas)
 ```
 

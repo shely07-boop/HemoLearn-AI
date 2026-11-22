@@ -81,8 +81,8 @@ fun PreguntarALaIA(
             }
         },
         enabled = !pensando,
-        shape = RoundedCornerShape(14.dp),
-        modifier = modifier.fillMaxWidth().height(46.dp),
+        shape = FORMA_BOTON,
+        modifier = modifier.fillMaxWidth().height(50.dp),
     ) {
         if (pensando) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)

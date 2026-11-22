@@ -5,16 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -53,9 +48,7 @@ fun PantallaPlanes(nombre: String, alElegirGratis: () -> Unit, alElegirPrueba: (
                     style = MaterialTheme.typography.bodySmall,
                     color = TextoSuave,
                 )
-                Button(onClick = alElegirPrueba, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text(stringResource(R.string.planes_probar, Config.DIAS_PRUEBA))
-                }
+                BotonPrincipal(stringResource(R.string.planes_probar, Config.DIAS_PRUEBA), alPulsar = alElegirPrueba)
             }
         }
 
@@ -69,9 +62,7 @@ fun PantallaPlanes(nombre: String, alElegirGratis: () -> Unit, alElegirPrueba: (
                 FilaBeneficio(stringResource(R.string.beneficio_flashcards))
                 FilaBeneficio(stringResource(R.string.beneficio_quiz_gratis, Config.PREGUNTAS_QUIZ, Config.QUIZZES_GRATIS_POR_DIA))
                 FilaBeneficio(stringResource(R.string.beneficio_progreso))
-                OutlinedButton(onClick = alElegirGratis, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text(stringResource(R.string.planes_empezar_gratis))
-                }
+                BotonSecundario(stringResource(R.string.planes_empezar_gratis), alPulsar = alElegirGratis)
             }
         }
     }

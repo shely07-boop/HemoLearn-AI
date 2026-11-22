@@ -4,14 +4,9 @@ package ec.edu.yachaytech.hemolearn.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -55,21 +50,13 @@ fun PantallaPerfil(
             if (!editando) IconButton(onClick = { editando = true }) { Icon(Iconos.Editar, contentDescription = stringResource(R.string.perfil_editar)) }
         },
     ) { margenes ->
-        Column(
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(margenes)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp),
-        ) {
+        ColumnaDePantalla(margenes) {
             if (editando) {
                 FormularioPerfil(inicial = perfil, textoBoton = stringResource(R.string.guardar_cambios)) {
                     alGuardar(it)
                     editando = false
                 }
-                return@Column
+                return@ColumnaDePantalla
             }
 
             // Datos del estudiante
@@ -133,9 +120,7 @@ private fun TarjetaPlan(plan: EstadoPlan, alAbrirPro: () -> Unit) {
             }
             Text(detalle, style = MaterialTheme.typography.bodyMedium, color = TextoSuave)
             if (plan.tipo != TipoPlan.PRO) {
-                Button(onClick = alAbrirPro, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(48.dp)) {
-                    Text(stringResource(R.string.pro_titulo))
-                }
+                BotonPrincipal(stringResource(R.string.pro_titulo), alPulsar = alAbrirPro)
             }
         }
     }
