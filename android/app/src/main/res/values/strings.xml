@@ -1,3 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app en español (idioma por defecto). La versión en inglés está en values-en/strings.xml. -->
 <resources>
     <string name="app_name">HemoLearn AI</string>
+
+    <!-- Comunes -->
+    <string name="compartir_con">Compartir con…</string>
+    <string name="etiqueta_pro">PRO</string>
+    <string name="etiqueta_beta">BETA</string>
+    <string name="cerrar">Cerrar</string>
+
+    <!-- IA -->
+    <string name="ia_preguntar">Pregúntale a la IA</string>
+    <string name="ia_titulo">Respuesta de la IA</string>
+    <string name="ia_confianza">Confianza: %1$d %%</string>
+    <string name="ia_revision_manual">Revisión manual</string>
+    <string name="ia_revision_manual_detalle">La IA no está segura (su mejor opción es %1$s, con %2$d %%). Revisa la célula tú misma/o o consulta a tu docente.</string>
+    <string name="ia_coincide">Coincide con la etiqueta del experto.</string>
+    <string name="ia_no_coincide">No coincide: según el experto es %1$s.</string>
+    <string name="ia_aviso">Herramienta educativa, no de diagnóstico. La IA puede equivocarse.</string>
+
+    <!-- Modo Laboratorio -->
+    <string name="lab_titulo">Modo Laboratorio</string>
+    <string name="lab_explicacion">Práctica de conteo diferencial: la IA clasifica 100 células tomadas del banco de imágenes y se aplican las reglas de alerta. Las células del banco se pueden repetir. Es solo para practicar, no un resultado clínico.</string>
+    <string name="lab_elige_caso">Elige un caso de práctica</string>
+    <string name="lab_contar">Contar %1$d células</string>
+    <string name="lab_contando">Clasificando %1$d de %2$d células…</string>
+    <string name="lab_resultado">Conteo diferencial (n = %1$d)</string>
+    <string name="lab_revision_manual">Células que irían a revisión manual: %1$d</string>
+    <string name="lab_aciertos_ia">La IA coincidió con el experto en %1$d de %2$d células.</string>
+    <string name="lab_reglas">Reglas: neutrófilos &gt; 75 %% → neutrofilia relativa; linfocitos &lt; 20 %% → linfopenia relativa (con n ≥ 100).</string>
+    <string name="lab_compartir_pdf">Compartir reporte PDF</string>
+    <string name="lab_nuevo_conteo">Hacer otro conteo</string>
+    <string name="caso_normal">Frotis normal</string>
+    <string name="caso_neutrofilia">Caso con neutrofilia</string>
+    <string name="caso_linfopenia">Caso con linfopenia</string>
+    <string name="caso_azar">Al azar</string>
+    <string name="alerta_ninguna">Ninguna</string>
+    <string name="alerta_conteo_insuficiente">Conteo insuficiente</string>
+    <string name="alerta_neutrofilia">Neutrofilia relativa</string>
+    <string name="alerta_linfopenia">Linfopenia relativa</string>
+
+    <!-- Reporte PDF -->
+    <string name="pdf_titulo">HemoLearn AI · Reporte de práctica de laboratorio</string>
+    <string name="pdf_aviso">Reporte de práctica: no es un resultado clínico.</string>
+    <string name="pdf_estudiante">Estudiante: %1$s</string>
+    <string name="pdf_fecha">Fecha: %1$s</string>
+    <string name="pdf_caso">Caso de práctica: %1$s</string>
+    <string name="pdf_tabla_titulo">Conteo diferencial (n = %1$d células)</string>
+    <string name="pdf_col_celula">Célula</string>
+    <string name="pdf_col_ia">Según la IA</string>
+    <string name="pdf_col_experto">Según experto</string>
+    <string name="pdf_alertas_ia">Alertas según la IA:</string>
+    <string name="pdf_alertas_experto">Alertas según el experto:</string>
+    <string name="pdf_nota">Reglas: neutrófilos &gt; 75 % → neutrofilia relativa; linfocitos &lt; 20 % → linfopenia relativa (n ≥ 100).\nLas células provienen del dataset PBC (Acevedo et al., CC BY 4.0) y fueron clasificadas por un modelo\nMobileNetV2 entrenado solo con imágenes de ese laboratorio. Herramienta educativa, no de diagnóstico.</string>
+
+    <!-- Foto propia -->
+    <string name="foto_titulo">Foto propia</string>
+    <string name="foto_aviso">El modelo se entrenó con imágenes de un solo laboratorio (dataset PBC). Con otras fotos puede equivocarse, incluso con confianza alta. No sirve para diagnóstico.</string>
+    <string name="foto_consejo">Consejo: recorta la foto para que se vea una sola célula, centrada y teñida con Wright o Giemsa.</string>
+    <string name="foto_galeria">Galería</string>
+    <string name="foto_camara">Cámara</string>
+    <string name="foto_descripcion">Foto elegida</string>
+    <string name="foto_error_abrir">No se pudo abrir la imagen.</string>
+    <string name="foto_rechazada">Foto rechazada: %1$s</string>
+    <string name="foto_problema_pequena">es muy pequeña (mínimo 100 píxeles por lado).</string>
+    <string name="foto_problema_oscura">está muy oscura.</string>
+    <string name="foto_problema_clara">está muy clara o sobreexpuesta.</string>
+    <string name="foto_problema_contraste">casi no tiene contraste; no se distingue la célula.</string>
+
+    <!-- Verificar modelo -->
+    <string name="verificar_titulo">Verificar modelo</string>
+    <string name="verificar_boton">Verificar modelo (paridad con Python)</string>
+    <string name="verificar_explicacion">Clasifica 10 imágenes del banco con el modelo del celular y compara los resultados con los que calculó Python (PyTorch). Sirve para comprobar que la app usa el modelo correctamente.</string>
+    <string name="verificar_ok">✓ El modelo coincide con Python</string>
+    <string name="verificar_falla">✗ Hay diferencias con Python</string>
+    <string name="verificar_resumen">Misma clase en %1$d de %2$d imágenes. Diferencia máxima de logits: %3$s (tolerancia %4$s).</string>
 </resources>

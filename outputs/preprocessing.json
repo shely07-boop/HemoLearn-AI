@@ -55,5 +55,27 @@
   "temperature": 0.9801267430382578,
   "umbral_revision_manual": 0.65,
   "postprocesamiento": "p = softmax(logits / temperature); si max(p) < umbral_revision_manual → \"revisión manual\"",
-  "modelo": "MobileNetV2"
+  "modelo": "MobileNetV2",
+  "tflite": {
+    "archivo": "model.tflite",
+    "input_shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "layout": "NHWC",
+    "dtype": "float32",
+    "output_shape": [
+      1,
+      5
+    ],
+    "salida": "logits (sin softmax)",
+    "conversion": "outputs/model.onnx → onnx2tf (scripts/convertir_a_tflite.py)",
+    "verificacion": {
+      "imagenes_test": 50,
+      "misma_clase": 50,
+      "diferencia_max_logits": 3.886222839355469e-05
+    }
+  }
 }

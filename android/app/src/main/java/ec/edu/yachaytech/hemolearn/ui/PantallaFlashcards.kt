@@ -39,14 +39,21 @@ import androidx.compose.ui.unit.dp
 import ec.edu.yachaytech.hemolearn.datos.Celula
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.ImagenCelula
+import ec.edu.yachaytech.hemolearn.ia.ClasificadorCelulas
 import kotlinx.coroutines.launch
 
-/** @param alVerTarjeta se llama cada vez que aparece una tarjeta (cuenta para la racha diaria). */
+/**
+ * @param alVerTarjeta se llama cada vez que aparece una tarjeta (cuenta para la racha diaria).
+ * @param alNecesitaPro abre la tienda si alguien sin Pro pulsa "Pregúntale a la IA".
+ */
 @Composable
 fun PantallaFlashcards(
     contenido: ContenidoEducativo,
     imagenes: List<ImagenCelula>,
+    clasificador: ClasificadorCelulas,
+    esPro: Boolean,
     alVerTarjeta: () -> Unit,
+    alNecesitaPro: () -> Unit,
     alVolver: () -> Unit,
 ) {
     val mazo = remember { imagenes.shuffled() }                     // tarjetas en orden aleatorio
@@ -75,6 +82,10 @@ fun PantallaFlashcards(
             ) { pagina ->
                 TarjetaGiratoria(mazo[pagina], contenido)
             }
+
+            // La IA clasifica la tarjeta que se está viendo
+            val actual = mazo[paginas.currentPage]
+            PreguntarALaIA(actual.ruta, actual.clase, contenido, clasificador, esPro, alNecesitaPro)
 
             // Botones por si prefiere tocar en vez de deslizar
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically,

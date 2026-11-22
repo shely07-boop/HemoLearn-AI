@@ -43,19 +43,24 @@ import ec.edu.yachaytech.hemolearn.datos.ProgresoDao
 import ec.edu.yachaytech.hemolearn.datos.Respuesta
 import ec.edu.yachaytech.hemolearn.datos.RespuestaIncorrecta
 import ec.edu.yachaytech.hemolearn.datos.ResultadoQuiz
+import ec.edu.yachaytech.hemolearn.ia.ClasificadorCelulas
 import kotlinx.coroutines.launch
 
 /**
  * @param esRepaso true si el quiz es para repasar errores (no cuenta para el límite diario ni el promedio).
  * @param alRepetir crea un quiz nuevo (o null si no se ofrece esa opción).
+ * @param alNecesitaPro abre la tienda si alguien sin Pro pulsa "Pregúntale a la IA".
  */
 @Composable
 fun PantallaQuiz(
     preguntas: List<Pregunta>,
     contenido: ContenidoEducativo,
     progresoDao: ProgresoDao,
+    clasificador: ClasificadorCelulas,
+    esPro: Boolean,
     esRepaso: Boolean,
     alRepetir: (() -> Unit)?,
+    alNecesitaPro: () -> Unit,
     alVolver: () -> Unit,
 ) {
     var numero by remember { mutableIntStateOf(0) }               // pregunta actual (desde 0)
@@ -160,6 +165,8 @@ fun PantallaQuiz(
                         TextoConFormato(if (acerto) celulaCorrecta.feedbackAcierto else celulaCorrecta.feedbackFallo)
                     }
                 }
+                // La IA solo se puede consultar después de responder (para no dar la respuesta antes)
+                PreguntarALaIA(pregunta.imagen.ruta, correcta, contenido, clasificador, esPro, alNecesitaPro)
                 Button(onClick = { siguiente() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
                     Text(if (numero < preguntas.size - 1) "Siguiente pregunta" else "Ver resultado")
                 }

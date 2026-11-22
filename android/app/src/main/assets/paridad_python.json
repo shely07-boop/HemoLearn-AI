@@ -1,0 +1,106 @@
+{
+  "descripcion": "Logits de PyTorch para comprobar que la app (Kotlin + TFLite) da lo mismo",
+  "tolerancia": 0.05,
+  "imagenes": [
+    {
+      "ruta": "imagenes/basophil/basophil_01_BA_909453.jpg",
+      "logits": [
+        4.783031,
+        -5.515184,
+        -9.937898,
+        -3.637743,
+        -4.539623
+      ]
+    },
+    {
+      "ruta": "imagenes/basophil/basophil_02_BA_238012.jpg",
+      "logits": [
+        5.208412,
+        -4.319391,
+        -6.074712,
+        -2.955934,
+        -4.151648
+      ]
+    },
+    {
+      "ruta": "imagenes/eosinophil/eosinophil_01_EO_207420.jpg",
+      "logits": [
+        -8.642381,
+        8.592242,
+        -5.22328,
+        -7.654025,
+        -5.96604
+      ]
+    },
+    {
+      "ruta": "imagenes/eosinophil/eosinophil_02_EO_438160.jpg",
+      "logits": [
+        -6.869469,
+        5.286772,
+        -5.091183,
+        -7.649881,
+        -1.827384
+      ]
+    },
+    {
+      "ruta": "imagenes/lymphocyte/lymphocyte_01_LY_598790.jpg",
+      "logits": [
+        -0.573083,
+        -7.782997,
+        0.865001,
+        -3.54802,
+        -11.682066
+      ]
+    },
+    {
+      "ruta": "imagenes/lymphocyte/lymphocyte_02_LY_354805.jpg",
+      "logits": [
+        -5.65182,
+        -5.796338,
+        6.963383,
+        -6.967901,
+        -7.600935
+      ]
+    },
+    {
+      "ruta": "imagenes/monocyte/monocyte_01_MO_898317.jpg",
+      "logits": [
+        -10.981525,
+        -8.939882,
+        -2.801313,
+        5.179749,
+        -3.923324
+      ]
+    },
+    {
+      "ruta": "imagenes/monocyte/monocyte_02_MO_70005.jpg",
+      "logits": [
+        -6.847161,
+        -4.847174,
+        -4.463878,
+        4.675615,
+        -6.703094
+      ]
+    },
+    {
+      "ruta": "imagenes/neutrophil/neutrophil_01_BNE_294032.jpg",
+      "logits": [
+        -7.741638,
+        -3.023093,
+        -3.152542,
+        -4.293796,
+        7.374988
+      ]
+    },
+    {
+      "ruta": "imagenes/neutrophil/neutrophil_02_BNE_586172.jpg",
+      "logits": [
+        -8.685152,
+        -2.289559,
+        -4.220239,
+        -5.079137,
+        8.219703
+      ]
+    }
+  ]
+}

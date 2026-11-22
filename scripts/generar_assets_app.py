@@ -2,8 +2,9 @@
 
 1. contenido_educativo.json: copia TAL CUAL el texto de docs/contenido_educativo.md
    (fichas de cada célula, feedback, datos curiosos y referencias).
-2. imagenes/<clase>/*.jpg: unas 20 imágenes por clase del conjunto de TEST de PBC
-   (outputs/splits/test.csv), reducidas de tamaño.
+2. imagenes/<clase>/*.jpg: 40 imágenes por clase del conjunto de TEST de PBC
+   (outputs/splits/test.csv), ya redimensionadas a 224×224 igual que en el entrenamiento
+   (bilineal, sin recorte). Así la app no tiene que redimensionarlas antes de pasarlas al modelo.
 
 Uso (desde la raíz del repositorio):
     .venv\\Scripts\\python.exe scripts\\generar_assets_app.py
@@ -22,9 +23,9 @@ SPLIT_TEST = RAIZ / 'outputs' / 'splits' / 'test.csv'
 LABELS = RAIZ / 'outputs' / 'labels.json'
 ASSETS = RAIZ / 'android' / 'app' / 'src' / 'main' / 'assets'
 
-IMAGENES_POR_CLASE = 20
-LADO_IMAGEN = 256       # píxeles del lado más largo
-CALIDAD_JPEG = 85
+IMAGENES_POR_CLASE = 40
+LADO_IMAGEN = 224       # tamaño de entrada del modelo
+CALIDAD_JPEG = 92
 SEMILLA = 42
 
 
@@ -105,7 +106,7 @@ def comprobar(contenido, texto_original):
 
 
 def copiar_imagenes():
-    """Elige IMAGENES_POR_CLASE imágenes de test por clase, las reduce y las guarda como JPEG."""
+    """Elige IMAGENES_POR_CLASE imágenes de test por clase, las pasa a 224×224 y las guarda como JPEG."""
     random.seed(SEMILLA)
     with open(SPLIT_TEST, encoding='utf-8') as f:
         filas = list(csv.DictReader(f))
@@ -120,7 +121,8 @@ def copiar_imagenes():
         for i, ruta in enumerate(elegidas, start=1):
             with Image.open(RAIZ / ruta) as imagen:
                 imagen = imagen.convert('RGB')
-                imagen.thumbnail((LADO_IMAGEN, LADO_IMAGEN), Image.LANCZOS)
+                # Mismo redimensionado que tf_eval del notebook (bilineal con antialias, sin recorte)
+                imagen = imagen.resize((LADO_IMAGEN, LADO_IMAGEN), Image.BILINEAR)
                 # El nombre conserva el archivo original de PBC para poder rastrearlo
                 imagen.save(carpeta / f'{clase}_{i:02d}_{Path(ruta).stem}.jpg', quality=CALIDAD_JPEG)
         resumen[clase] = len(elegidas)

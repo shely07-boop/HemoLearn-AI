@@ -9,19 +9,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 
 @Composable
-fun PantallaCreditos(contenido: ContenidoEducativo, alVolver: () -> Unit) {
+fun PantallaCreditos(contenido: ContenidoEducativo, alVerificarModelo: () -> Unit, alVolver: () -> Unit) {
     // Aquí sí se deja la franja fija del aviso educativo abajo
     PantallaBase(titulo = "Créditos", alVolver = alVolver, mostrarAviso = true) { margenes ->
         Column(
@@ -68,6 +72,13 @@ fun PantallaCreditos(contenido: ContenidoEducativo, alVolver: () -> Unit) {
             Seccion("Referencias", Iconos.Tarjetas) {
                 for (referencia in contenido.referencias) {
                     TextoConFormato("[${referencia.id}] ${referencia.texto}")
+                }
+            }
+
+            Seccion("Modelo de IA", Iconos.Chat) {
+                Text("MobileNetV2 entrenado con el dataset PBC y convertido a TensorFlow Lite. Funciona dentro del celular, sin internet.")
+                OutlinedButton(onClick = alVerificarModelo, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.verificar_boton))
                 }
             }
         }

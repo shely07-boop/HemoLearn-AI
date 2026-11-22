@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que FileProvider puede compartir con otras apps (solo estas, dentro de la caché de la app):
+     reportes/ = PDF del Modo Laboratorio; fotos/ = foto tomada con la cámara. -->
+<paths>
+    <cache-path name="reportes" path="reportes/" />
+    <cache-path name="fotos" path="fotos/" />
+</paths>

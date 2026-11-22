@@ -12,8 +12,12 @@ seguimiento personalizado del aprendizaje.
 
 - **Clases (5):** neutrófilo, linfocito, monocito, eosinófilo, basófilo. En código y en `labels.json` el orden es
   `['basophil', 'eosinophil', 'lymphocyte', 'monocyte', 'neutrophil']`; el modelo depende de ese orden.
-- **Modelo:** solo **MobileNetV2** (`mobilenetv2_100.ra_in1k`, timm). Nada de ResNet18, DeiT-Tiny ni TFLite.
-- **Formato:** ONNX (opset 17), entrada `input` `[1, 3, 224, 224]` NCHW float32, salida `logits` `[1, 5]` sin softmax.
+- **Modelo:** solo **MobileNetV2** (`mobilenetv2_100.ra_in1k`, timm). Nada de ResNet18 ni DeiT-Tiny.
+- **Formato en la app: TensorFlow Lite** (`outputs/model.tflite`, cargado con LiteRT 1.4.0 como en el lab15 de la
+  autora), entrada `[1, 224, 224, 3]` **NHWC** float32 ya normalizada, salida `[1, 5]` logits sin softmax. Se obtiene con
+  `scripts/convertir_a_tflite.py` (PyTorch → `outputs/model.onnx` (opset 17, NCHW) → onnx2tf → TFLite) en el entorno
+  aparte `.venv-tflite` (`scripts/requirements_tflite.txt`); litert-torch no se instala en Windows. El script exige misma
+  clase en 50/50 imágenes del test y |Δlogits| < 1e-3 (resultado: 50/50, 3,9e-5).
 - **Revisión manual:** `p = softmax(logits / T)`; si `max(p) < 0.65` → "revisión manual". `T` se calibra con la
   validación de PBC; el umbral 0.65 es fijo.
 - **Preprocesado (igual en Python y en la app):** resize directo a 224×224 bilineal sin recorte → RGB → `/255` →
@@ -22,7 +26,7 @@ seguimiento personalizado del aprendizaje.
   **TestA** (principal, 5 clases) y **Test-B** (solo linfocitos y neutrófilos). Raabin nunca se usa para entrenar,
   calibrar ni elegir nada. De PBC se ignoran `erythroblast`, `ig` y `platelet`.
 - **App:** Android en **Kotlin + Jetpack Compose + Room** (no Java, no XML, no Flutter). Inferencia en el
-  dispositivo con ONNX Runtime para Android.
+  dispositivo con LiteRT (TensorFlow Lite), solo `arm64-v8a` para reducir el APK.
 - **Backend (confirmado):** API REST en **C# (ASP.NET Core)** con **PostgreSQL** para cuentas, acceso Pro
   (HTTP 402 → pantalla de upgrade), sincronización del progreso de Room, lotes de laboratorio, alertas (Lab Mode)
   y reportes PDF.

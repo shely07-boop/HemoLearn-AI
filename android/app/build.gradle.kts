@@ -15,8 +15,19 @@ android {
         applicationId = "ec.edu.yachaytech.hemolearn"
         minSdk = 26          // Android 8.0 o superior
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
+
+        // Solo la versión de LiteRT para arm64-v8a (casi todos los celulares actuales): el APK pesa menos.
+        // Ojo: así el APK no se instala en emuladores x86 ni en celulares muy antiguos de 32 bits.
+        ndk {
+            abiFilters += "arm64-v8a"
+        }
+    }
+
+    // El modelo no se comprime dentro del APK para poder abrirlo con openFd (como en el lab15)
+    androidResources {
+        noCompress += "tflite"
     }
 
     compileOptions {
@@ -44,4 +55,10 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
+
+    // LiteRT (antes TensorFlow Lite): ejecuta model.tflite en el celular
+    implementation(libs.litert)
+
+    // Pruebas unitarias que corren en la computadora (app/src/test)
+    testImplementation(libs.junit)
 }

@@ -96,29 +96,17 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                     style = MaterialTheme.typography.titleMedium)
             }
 
-            // Lo que incluye hoy
+            // Todo lo que incluye el plan Pro (todas las funciones ya están disponibles)
             Tarjeta(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Incluye hoy", style = MaterialTheme.typography.titleMedium)
+                    Text("Incluye", style = MaterialTheme.typography.titleMedium)
                     Beneficio(Iconos.Repetir, "Quizzes ilimitados", "El plan gratis tiene ${Config.QUIZZES_GRATIS_POR_DIA} quizzes al día")
                     Beneficio(Iconos.Cronometro, "Modo examen",
                         "${Config.PREGUNTAS_EXAMEN} preguntas con cronómetro de ${Config.MINUTOS_EXAMEN} min y revisión al final")
+                    Beneficio(Iconos.Chat, "Pregúntale a la IA", "En flashcards y quiz: qué célula ve la IA y con cuánta confianza")
+                    Beneficio(Iconos.Laboratorio, "Modo Laboratorio de práctica", "Conteo diferencial de 100 células con alertas y reporte PDF")
+                    Beneficio(Iconos.Camara, "Subir foto propia (BETA)", "Clasifica tus propias imágenes; puede fallar con fotos de otros laboratorios")
                     Beneficio(Iconos.Tarjetas, "Todo lo del plan gratis", "Flashcards, quiz, progreso, racha y logros")
-                }
-            }
-
-            // Lo que llega después (todavía no está disponible)
-            Tarjeta(Modifier.fillMaxWidth(), color = Fondo) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Próximamente", style = MaterialTheme.typography.titleMedium)
-                        Etiqueta("AÚN NO DISPONIBLE", TextoSuave)
-                    }
-                    Beneficio(Iconos.Chat, "Pregúntale a la IA", "Resuelve dudas sobre las células", proximamente = true)
-                    Beneficio(Iconos.Laboratorio, "Modo Laboratorio de práctica", "Conteo diferencial con reporte PDF", proximamente = true)
-                    Beneficio(Iconos.Camara, "Subir foto propia (BETA)", "Clasificación con IA de tus imágenes", proximamente = true)
-                    Text("Estas funciones todavía no existen en la app; llegarán en próximas actualizaciones.",
-                        style = MaterialTheme.typography.bodySmall, color = TextoSuave)
                 }
             }
 
@@ -191,13 +179,13 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
     }
 }
 
-/** Un beneficio del plan: ícono, título y descripción. Los "próximamente" se ven más apagados. */
+/** Un beneficio del plan: ícono, título y descripción. */
 @Composable
-private fun Beneficio(icono: ImageVector, titulo: String, descripcion: String, proximamente: Boolean = false) {
+private fun Beneficio(icono: ImageVector, titulo: String, descripcion: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        IconoEnCaja(icono, if (proximamente) TextoSuave else Morado, 40.dp)
+        IconoEnCaja(icono, Morado, 40.dp)
         Column {
-            Text(titulo, style = MaterialTheme.typography.titleSmall, color = if (proximamente) TextoSuave else TextoPrincipal)
+            Text(titulo, style = MaterialTheme.typography.titleSmall, color = TextoPrincipal)
             Text(descripcion, style = MaterialTheme.typography.bodySmall, color = TextoSuave)
         }
     }

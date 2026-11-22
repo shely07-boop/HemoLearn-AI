@@ -45,6 +45,7 @@ fun PantallaPlanes(nombre: String, alElegirGratis: () -> Unit, alElegirPrueba: (
                 FilaBeneficio("Todo lo del plan gratis")
                 FilaBeneficio("Quizzes ilimitados")
                 FilaBeneficio("Modo examen: ${Config.PREGUNTAS_EXAMEN} preguntas con cronómetro")
+                FilaBeneficio("IA: Pregúntale a la IA, Modo Laboratorio y foto propia")
                 Text(
                     "Al terminar la prueba vuelves solo al plan gratis, sin ningún cobro. " +
                         "Si te gusta, el Pro cuesta ${Config.PRECIO_PRO} (${Config.DETALLE_PRECIO}).",

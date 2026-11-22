@@ -1,5 +1,6 @@
 # Entorno virtual (cada persona crea el suyo)
 .venv/
+.venv-tflite/
 
 # Datasets: se descargan aparte (ver README)
 data/

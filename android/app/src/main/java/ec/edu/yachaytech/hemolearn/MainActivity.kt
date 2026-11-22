@@ -32,19 +32,23 @@ import ec.edu.yachaytech.hemolearn.datos.empezarPrueba
 import ec.edu.yachaytech.hemolearn.datos.estadoPlan
 import ec.edu.yachaytech.hemolearn.datos.hoyComoTexto
 import ec.edu.yachaytech.hemolearn.datos.registrarApertura
+import ec.edu.yachaytech.hemolearn.ia.ClasificadorCelulas
 import ec.edu.yachaytech.hemolearn.ui.Iconos
 import ec.edu.yachaytech.hemolearn.ui.PantallaBienvenida
 import ec.edu.yachaytech.hemolearn.ui.PantallaCreditos
 import ec.edu.yachaytech.hemolearn.ui.PantallaEncuesta
 import ec.edu.yachaytech.hemolearn.ui.PantallaExamen
 import ec.edu.yachaytech.hemolearn.ui.PantallaFlashcards
+import ec.edu.yachaytech.hemolearn.ui.PantallaFoto
 import ec.edu.yachaytech.hemolearn.ui.PantallaInicio
+import ec.edu.yachaytech.hemolearn.ui.PantallaLaboratorio
 import ec.edu.yachaytech.hemolearn.ui.PantallaPerfil
 import ec.edu.yachaytech.hemolearn.ui.PantallaPlanes
 import ec.edu.yachaytech.hemolearn.ui.PantallaPro
 import ec.edu.yachaytech.hemolearn.ui.PantallaProgreso
 import ec.edu.yachaytech.hemolearn.ui.PantallaQuiz
 import ec.edu.yachaytech.hemolearn.ui.PantallaRegistro
+import ec.edu.yachaytech.hemolearn.ui.PantallaVerificarModelo
 import ec.edu.yachaytech.hemolearn.ui.TemaHemoLearn
 import kotlinx.coroutines.launch
 
@@ -52,9 +56,16 @@ import kotlinx.coroutines.launch
 enum class Pantalla {
     BIENVENIDA, REGISTRO, PLANES,                       // solo al abrir la app / la primera vez
     INICIO, FLASHCARDS, QUIZ, EXAMEN, PROGRESO, PERFIL, PRO, ENCUESTA, CREDITOS,
+    LABORATORIO, FOTO, VERIFICAR_MODELO,                // funciones de IA
 }
 
 class MainActivity : ComponentActivity() {
+    // El modelo de IA se carga una sola vez, la primera vez que se usa
+    private var clasificador: ClasificadorCelulas? = null
+
+    private fun obtenerClasificador(): ClasificadorCelulas =
+        clasificador ?: ClasificadorCelulas(this).also { clasificador = it }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -66,15 +77,23 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             TemaHemoLearn {
-                AppHemoLearn(contenido, imagenes, progresoDao)
+                AppHemoLearn(contenido, imagenes, progresoDao) { obtenerClasificador() }
             }
         }
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        clasificador?.cerrar()   // liberar la memoria del modelo (si llegó a cargarse)
+    }
 }
 
-/** Guarda qué pantalla se está viendo y cambia entre ellas. */
+/**
+ * Guarda qué pantalla se está viendo y cambia entre ellas.
+ * @param clasificador devuelve el modelo de IA (se carga solo cuando se necesita).
+ */
 @Composable
-fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, dao: ProgresoDao) {
+fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, dao: ProgresoDao, clasificador: () -> ClasificadorCelulas) {
     var pantalla by remember { mutableStateOf(Pantalla.BIENVENIDA) }
     var preguntas by remember { mutableStateOf(emptyList<Pregunta>()) }   // preguntas del quiz o examen actual
     var esRepaso by remember { mutableStateOf(false) }
@@ -113,6 +132,12 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
         preguntas = BancoImagenes.crearQuiz(imagenes, contenido.clases, Config.PREGUNTAS_EXAMEN)
         pantalla = Pantalla.EXAMEN
     }
+
+    /** Las funciones de IA son Pro: sin Pro se abre la tienda. */
+    fun abrirSiEsPro(destino: Pantalla) {
+        pantalla = if (plan.esPro) destino else Pantalla.PRO
+    }
+    val irALaTienda = { pantalla = Pantalla.PRO }
 
     // El botón "atrás" del teléfono vuelve al inicio (en el inicio y en el registro, cierra la app)
     val pantallasSinAtras = setOf(Pantalla.BIENVENIDA, Pantalla.REGISTRO, Pantalla.PLANES, Pantalla.INICIO)
@@ -159,6 +184,8 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
                 alAbrirFlashcards = { pantalla = Pantalla.FLASHCARDS },
                 alEmpezarQuiz = { empezarQuiz() },
                 alEmpezarExamen = { empezarExamen() },
+                alAbrirLaboratorio = { abrirSiEsPro(Pantalla.LABORATORIO) },
+                alAbrirFoto = { abrirSiEsPro(Pantalla.FOTO) },
                 alAbrirProgreso = { pantalla = Pantalla.PROGRESO },
                 alAbrirPerfil = { pantalla = Pantalla.PERFIL },
                 alAbrirPro = { pantalla = Pantalla.PRO },
@@ -169,6 +196,9 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
             Pantalla.FLASHCARDS -> PantallaFlashcards(
                 contenido = contenido,
                 imagenes = imagenes,
+                clasificador = clasificador(),
+                esPro = plan.esPro,
+                alNecesitaPro = irALaTienda,
                 // Cada tarjeta vista suma al día de hoy (10 tarjetas = el día cuenta para la racha)
                 alVerTarjeta = {
                     corrutinas.launch {
@@ -186,8 +216,11 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
                     preguntas = preguntas,
                     contenido = contenido,
                     progresoDao = dao,
+                    clasificador = clasificador(),
+                    esPro = plan.esPro,
                     esRepaso = esRepaso,
                     alRepetir = if (esRepaso) null else ({ empezarQuiz() }),
+                    alNecesitaPro = irALaTienda,
                     alVolver = irAlInicio,
                 )
             }
@@ -225,7 +258,13 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
 
             Pantalla.ENCUESTA -> PantallaEncuesta(dao, alVolver = irAlInicio)
 
-            Pantalla.CREDITOS -> PantallaCreditos(contenido, alVolver = irAlInicio)
+            Pantalla.CREDITOS -> PantallaCreditos(contenido, alVerificarModelo = { pantalla = Pantalla.VERIFICAR_MODELO }, alVolver = irAlInicio)
+
+            Pantalla.LABORATORIO -> PantallaLaboratorio(contenido, imagenes, clasificador(), estudiante = perfil?.nombre ?: "", alVolver = irAlInicio)
+
+            Pantalla.FOTO -> PantallaFoto(contenido, clasificador(), alVolver = irAlInicio)
+
+            Pantalla.VERIFICAR_MODELO -> PantallaVerificarModelo(clasificador(), alVolver = { pantalla = Pantalla.CREDITOS })
         }
     }
 

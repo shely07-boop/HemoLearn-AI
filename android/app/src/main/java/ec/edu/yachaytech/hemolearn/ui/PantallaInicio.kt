@@ -41,6 +41,8 @@ fun PantallaInicio(
     alAbrirFlashcards: () -> Unit,
     alEmpezarQuiz: () -> Unit,
     alEmpezarExamen: () -> Unit,
+    alAbrirLaboratorio: () -> Unit,
+    alAbrirFoto: () -> Unit,
     alAbrirProgreso: () -> Unit,
     alAbrirPerfil: () -> Unit,
     alAbrirPro: () -> Unit,
@@ -90,6 +92,12 @@ fun PantallaInicio(
         TarjetaMenu(Iconos.Cronometro, colorDeCelula("monocyte"), "Modo examen",
             "${Config.PREGUNTAS_EXAMEN} preguntas con cronómetro de ${Config.MINUTOS_EXAMEN} min",
             etiqueta = "PRO", bloqueada = !plan.esPro, alPulsar = alEmpezarExamen)
+        TarjetaMenu(Iconos.Laboratorio, colorDeCelula("neutrophil"), "Modo Laboratorio",
+            "Conteo diferencial de 100 células con la IA y reporte PDF",
+            etiqueta = "PRO", bloqueada = !plan.esPro, alPulsar = alAbrirLaboratorio)
+        TarjetaMenu(Iconos.Camara, RojoSuave, "Foto propia",
+            "Sube una foto de una célula y pregúntale a la IA (BETA)",
+            etiqueta = "PRO", bloqueada = !plan.esPro, alPulsar = alAbrirFoto)
         TarjetaMenu(Iconos.Grafico, colorDeCelula("lymphocyte"), "Mi progreso",
             "Puntajes, aciertos por célula y errores para repasar", alPulsar = alAbrirProgreso)
         when (plan.tipo) {
