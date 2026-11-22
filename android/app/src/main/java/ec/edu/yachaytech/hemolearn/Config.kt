@@ -6,9 +6,6 @@ object Config {
     /** Precio del plan Pro, tal como se muestra en la tienda. */
     const val PRECIO_PRO = "1 USD"
 
-    /** Los códigos de canje no caducan, así que el Pro es un pago único. */
-    const val DETALLE_PRECIO = "pago único"
-
     /** Enlace del formulario de Google para solicitar el Pro. Cámbialo por el tuyo (https://forms.gle/...). */
     const val ENLACE_FORMULARIO = "PEGAR_ENLACE_FORMULARIO"
 

@@ -35,7 +35,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.Modo
 import ec.edu.yachaytech.hemolearn.datos.Pregunta
@@ -70,7 +72,7 @@ fun PantallaQuiz(
     val corrutinas = rememberCoroutineScope()                     // para guardar en la base de datos
     val context = LocalContext.current
 
-    PantallaBase(titulo = if (esRepaso) "Repaso de errores" else "Quiz", alVolver = alVolver) { margenes ->
+    PantallaBase(titulo = stringResource(if (esRepaso) R.string.quiz_repaso_titulo else R.string.quiz_titulo), alVolver = alVolver) { margenes ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -82,12 +84,11 @@ fun PantallaQuiz(
                 .padding(bottom = 16.dp),
         ) {
             if (terminado) {
+                val textoCompartir = stringResource(R.string.compartir_quiz, aciertos, preguntas.size)
                 ResultadoFinal(
                     aciertos = aciertos,
                     total = preguntas.size,
-                    alCompartir = {
-                        compartirTexto(context, "Saqué $aciertos/${preguntas.size} en HemoLearn AI 🩸 Estoy aprendiendo a reconocer leucocitos.")
-                    },
+                    alCompartir = { compartirTexto(context, textoCompartir) },
                     alRepetir = alRepetir,
                     alVolver = alVolver,
                 )
@@ -130,13 +131,13 @@ fun PantallaQuiz(
 
             // Progreso y puntaje en vivo
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text("Pregunta ${numero + 1} de ${preguntas.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Etiqueta("Puntaje: $aciertos", Morado)
+                Text(stringResource(R.string.quiz_pregunta, numero + 1, preguntas.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Etiqueta(stringResource(R.string.quiz_puntaje, aciertos), Morado)
             }
             BarraProgreso((numero + if (elegida != null) 1f else 0f) / preguntas.size)
 
             ImagenDeCelula(pregunta.imagen.ruta, Modifier.size(220.dp))
-            Text("¿Qué leucocito es?", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.que_leucocito), style = MaterialTheme.typography.titleLarge)
 
             // Las 5 opciones. Después de responder: verde = correcta, rojo = la elegida si estaba mal.
             for (clase in pregunta.opciones) {
@@ -159,7 +160,7 @@ fun PantallaQuiz(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(if (acerto) Iconos.Correcto else Iconos.Incorrecto, contentDescription = null,
                                 tint = if (acerto) VerdeAcierto else RojoError)
-                            Text(if (acerto) "¡Correcto!" else "Incorrecto: era ${celulaCorrecta.nombre}",
+                            Text(if (acerto) stringResource(R.string.quiz_correcto) else stringResource(R.string.quiz_incorrecto, celulaCorrecta.nombre),
                                 style = MaterialTheme.typography.titleMedium, color = if (acerto) VerdeAcierto else RojoError)
                         }
                         TextoConFormato(if (acerto) celulaCorrecta.feedbackAcierto else celulaCorrecta.feedbackFallo)
@@ -168,7 +169,7 @@ fun PantallaQuiz(
                 // La IA solo se puede consultar después de responder (para no dar la respuesta antes)
                 PreguntarALaIA(pregunta.imagen.ruta, correcta, contenido, clasificador, esPro, alNecesitaPro)
                 Button(onClick = { siguiente() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text(if (numero < preguntas.size - 1) "Siguiente pregunta" else "Ver resultado")
+                    Text(stringResource(if (numero < preguntas.size - 1) R.string.quiz_siguiente else R.string.quiz_ver_resultado))
                 }
             }
         }
@@ -205,8 +206,8 @@ fun OpcionRespuesta(texto: String, clase: String, estado: EstadoOpcion, alPulsar
                 modifier = Modifier.weight(1f),
             )
             when (estado) {
-                EstadoOpcion.CORRECTA -> Icon(Iconos.Correcto, contentDescription = "Correcta", tint = VerdeAcierto)
-                EstadoOpcion.INCORRECTA -> Icon(Iconos.Incorrecto, contentDescription = "Incorrecta", tint = RojoError)
+                EstadoOpcion.CORRECTA -> Icon(Iconos.Correcto, contentDescription = stringResource(R.string.quiz_correcta), tint = VerdeAcierto)
+                EstadoOpcion.INCORRECTA -> Icon(Iconos.Incorrecto, contentDescription = stringResource(R.string.quiz_incorrecta), tint = RojoError)
                 else -> {}
             }
         }
@@ -222,18 +223,20 @@ fun ResultadoFinal(
     alRepetir: (() -> Unit)?,
     alVolver: () -> Unit,
     detalle: String? = null,
-    textoRepetir: String = "Hacer otro quiz",
+    textoRepetir: String = stringResource(R.string.quiz_otro),
 ) {
     val fraccion = aciertos.toFloat() / total
-    val mensaje = when {
-        aciertos == total -> "¡Perfecto! Reconociste todas las células."
-        fraccion >= 0.8f -> "¡Excelente! Vas muy bien."
-        fraccion >= 0.6f -> "¡Buen trabajo! Repasa tus errores en Mi progreso y lo dominarás."
-        else -> "Cada intento cuenta. Repasa las flashcards y vuelve a intentarlo."
-    }
+    val mensaje = stringResource(
+        when {
+            aciertos == total -> R.string.resultado_perfecto
+            fraccion >= 0.8f -> R.string.resultado_excelente
+            fraccion >= 0.6f -> R.string.resultado_bien
+            else -> R.string.resultado_sigue
+        }
+    )
     val color = if (fraccion >= 0.6f) VerdeAcierto else RojoSuave
 
-    Text("Resultado", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 8.dp))
+    Text(stringResource(R.string.resultado_titulo), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 8.dp))
     Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
         CircularProgressIndicator(
             progress = { fraccion },
@@ -254,7 +257,7 @@ fun ResultadoFinal(
 
     Button(onClick = alCompartir, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
         Icon(Iconos.Compartir, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text("  Compartir mi resultado")
+        Text("  " + stringResource(R.string.resultado_compartir))
     }
     if (alRepetir != null) {
         OutlinedButton(onClick = alRepetir, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
@@ -262,6 +265,6 @@ fun ResultadoFinal(
         }
     }
     OutlinedButton(onClick = alVolver, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-        Text("Volver al inicio")
+        Text(stringResource(R.string.volver_inicio))
     }
 }

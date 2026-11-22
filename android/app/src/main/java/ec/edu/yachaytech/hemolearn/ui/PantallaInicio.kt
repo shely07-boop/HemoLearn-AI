@@ -25,7 +25,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.Config
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.EstadoPlan
@@ -63,8 +66,8 @@ fun PantallaInicio(
         // Saludo y resumen
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Hola, ${primerNombre(nombre)}", style = MaterialTheme.typography.headlineMedium, color = Morado)
-                Text("Modo Estudio", style = MaterialTheme.typography.titleMedium, color = TextoSuave)
+                Text(stringResource(R.string.inicio_hola, primerNombre(nombre)), style = MaterialTheme.typography.headlineMedium, color = Morado)
+                Text(stringResource(R.string.modo_estudio), style = MaterialTheme.typography.titleMedium, color = TextoSuave)
             }
             Column(Modifier.clip(CircleShape).clickable(onClick = alAbrirPerfil)) { Avatar(nombre, 48.dp) }
         }
@@ -75,7 +78,7 @@ fun PantallaInicio(
             Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(Iconos.Info, contentDescription = null, tint = Morado, modifier = Modifier.size(22.dp))
                 Text(
-                    "$AVISO_EDUCATIVO. Sirve para estudiar, no para interpretar muestras de pacientes.",
+                    stringResource(R.string.inicio_aviso),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MoradoOscuro,
                 )
@@ -84,38 +87,40 @@ fun PantallaInicio(
 
         // Menú
         val quizzesRestantes = (Config.QUIZZES_GRATIS_POR_DIA - estadisticas.quizzesHoy).coerceAtLeast(0)
-        TarjetaMenu(Iconos.Tarjetas, colorDeCelula("basophil"), "Flashcards",
-            "Imagen por delante, ficha de la célula por detrás", alPulsar = alAbrirFlashcards)
-        TarjetaMenu(Iconos.Pregunta, RojoSuave, "Quiz de ${Config.PREGUNTAS_QUIZ} preguntas",
-            if (plan.esPro) "Feedback inmediato · ilimitados" else "Feedback inmediato · te quedan $quizzesRestantes hoy",
+        val pro = stringResource(R.string.etiqueta_pro)
+        TarjetaMenu(Iconos.Tarjetas, colorDeCelula("basophil"), stringResource(R.string.menu_flashcards),
+            stringResource(R.string.menu_flashcards_desc), alPulsar = alAbrirFlashcards)
+        TarjetaMenu(Iconos.Pregunta, RojoSuave, stringResource(R.string.menu_quiz, Config.PREGUNTAS_QUIZ),
+            if (plan.esPro) stringResource(R.string.menu_quiz_desc_pro)
+            else stringResource(R.string.menu_quiz_desc_gratis, quizzesRestantes),
             alPulsar = alEmpezarQuiz)
-        TarjetaMenu(Iconos.Cronometro, colorDeCelula("monocyte"), "Modo examen",
-            "${Config.PREGUNTAS_EXAMEN} preguntas con cronómetro de ${Config.MINUTOS_EXAMEN} min",
-            etiqueta = "PRO", bloqueada = !plan.esPro, alPulsar = alEmpezarExamen)
-        TarjetaMenu(Iconos.Laboratorio, colorDeCelula("neutrophil"), "Modo Laboratorio",
-            "Conteo diferencial de 100 células con la IA y reporte PDF",
-            etiqueta = "PRO", bloqueada = !plan.esPro, alPulsar = alAbrirLaboratorio)
-        TarjetaMenu(Iconos.Camara, RojoSuave, "Foto propia",
-            "Sube una foto de una célula y pregúntale a la IA (BETA)",
-            etiqueta = "PRO", bloqueada = !plan.esPro, alPulsar = alAbrirFoto)
-        TarjetaMenu(Iconos.Grafico, colorDeCelula("lymphocyte"), "Mi progreso",
-            "Puntajes, aciertos por célula y errores para repasar", alPulsar = alAbrirProgreso)
+        TarjetaMenu(Iconos.Cronometro, colorDeCelula("monocyte"), stringResource(R.string.menu_examen),
+            stringResource(R.string.menu_examen_desc, Config.PREGUNTAS_EXAMEN, Config.MINUTOS_EXAMEN),
+            etiqueta = pro, bloqueada = !plan.esPro, alPulsar = alEmpezarExamen)
+        TarjetaMenu(Iconos.Laboratorio, colorDeCelula("neutrophil"), stringResource(R.string.lab_titulo),
+            stringResource(R.string.menu_laboratorio_desc),
+            etiqueta = pro, bloqueada = !plan.esPro, alPulsar = alAbrirLaboratorio)
+        TarjetaMenu(Iconos.Camara, RojoSuave, stringResource(R.string.foto_titulo),
+            stringResource(R.string.menu_foto_desc),
+            etiqueta = pro, bloqueada = !plan.esPro, alPulsar = alAbrirFoto)
+        TarjetaMenu(Iconos.Grafico, colorDeCelula("lymphocyte"), stringResource(R.string.progreso_titulo),
+            stringResource(R.string.menu_progreso_desc), alPulsar = alAbrirProgreso)
         when (plan.tipo) {
-            TipoPlan.GRATIS -> TarjetaMenu(Iconos.Estrella, Dorado, "Hazte Pro",
-                "Quizzes ilimitados y modo examen por ${Config.PRECIO_PRO}", alPulsar = alAbrirPro)
-            TipoPlan.PRUEBA -> TarjetaMenu(Iconos.Estrella, Dorado, "Prueba Pro activa",
-                "Te quedan ${dias(plan.diasRestantes)} · ver el plan Pro", alPulsar = alAbrirPro)
+            TipoPlan.GRATIS -> TarjetaMenu(Iconos.Estrella, Dorado, stringResource(R.string.pro_titulo),
+                stringResource(R.string.menu_pro_desc, Config.PRECIO_PRO), alPulsar = alAbrirPro)
+            TipoPlan.PRUEBA -> TarjetaMenu(Iconos.Estrella, Dorado, stringResource(R.string.menu_prueba),
+                stringResource(R.string.menu_prueba_desc, dias(plan.diasRestantes)), alPulsar = alAbrirPro)
             TipoPlan.PRO -> {}
         }
-        TarjetaMenu(Iconos.Comentario, colorDeCelula("eosinophil"), "Encuesta",
-            "Cuéntanos qué te parece la app (prueba piloto)", alPulsar = alAbrirEncuesta)
-        TarjetaMenu(Iconos.Documento, TextoSuave, "Créditos",
-            "Referencias, imágenes y privacidad", alPulsar = alAbrirCreditos)
+        TarjetaMenu(Iconos.Comentario, colorDeCelula("eosinophil"), stringResource(R.string.encuesta_titulo),
+            stringResource(R.string.menu_encuesta_desc), alPulsar = alAbrirEncuesta)
+        TarjetaMenu(Iconos.Documento, TextoSuave, stringResource(R.string.creditos_titulo),
+            stringResource(R.string.menu_creditos_desc), alPulsar = alAbrirCreditos)
 
         // Dato curioso
         Tarjeta {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("¿Sabías que…?", style = MaterialTheme.typography.titleMedium, color = Morado)
+                Text(stringResource(R.string.sabias_que), style = MaterialTheme.typography.titleMedium, color = Morado)
                 TextoConFormato(datoCurioso)
             }
         }
@@ -130,10 +135,11 @@ private fun TarjetaResumen(estadisticas: Estadisticas) {
             Icon(Iconos.Fuego, contentDescription = null, tint = Color(0xFFFFB86B), modifier = Modifier.size(34.dp))
             Text(
                 if (estadisticas.quizzes == 0 && estadisticas.racha == 0) {
-                    "Aún no haces quizzes. ¡Empieza hoy tu racha!"
+                    stringResource(R.string.resumen_vacio)
                 } else {
-                    "Llevas ${estadisticas.quizzes} ${if (estadisticas.quizzes == 1) "quiz" else "quizzes"} · " +
-                        "${estadisticas.porcentaje} % de aciertos · racha de ${dias(estadisticas.racha)}"
+                    pluralStringResource(R.plurals.resumen_quizzes, estadisticas.quizzes, estadisticas.quizzes) + " · " +
+                        stringResource(R.string.resumen_aciertos, estadisticas.porcentaje) + " · " +
+                        stringResource(R.string.resumen_racha, dias(estadisticas.racha))
                 },
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White,
@@ -174,5 +180,6 @@ private fun TarjetaMenu(
     }
 }
 
-/** "1 día" o "3 días". */
-fun dias(n: Int): String = if (n == 1) "1 día" else "$n días"
+/** "1 día" o "3 días" (en el idioma del celular). */
+@Composable
+fun dias(n: Int): String = pluralStringResource(R.plurals.dias, n, n)

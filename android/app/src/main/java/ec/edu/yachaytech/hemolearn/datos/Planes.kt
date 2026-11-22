@@ -12,12 +12,6 @@ enum class TipoPlan { GRATIS, PRUEBA, PRO }
 /** El plan actual y, si está en prueba, cuántos días le quedan. */
 data class EstadoPlan(val tipo: TipoPlan, val diasRestantes: Int = 0, val pruebaTerminada: Boolean = false) {
     val esPro: Boolean get() = tipo != TipoPlan.GRATIS
-    val nombre: String
-        get() = when (tipo) {
-            TipoPlan.GRATIS -> "Plan Gratis"
-            TipoPlan.PRUEBA -> "Pro · prueba gratis"
-            TipoPlan.PRO -> "Plan Pro"
-        }
 }
 
 /** Calcula el plan a partir del perfil guardado. */

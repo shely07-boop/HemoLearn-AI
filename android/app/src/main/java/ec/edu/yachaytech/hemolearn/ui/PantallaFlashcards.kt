@@ -35,7 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.datos.Celula
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.ImagenCelula
@@ -63,14 +65,14 @@ fun PantallaFlashcards(
     // Cada vez que cambia la tarjeta visible, se cuenta como vista
     LaunchedEffect(paginas.currentPage) { alVerTarjeta() }
 
-    PantallaBase(titulo = "Flashcards", alVolver = alVolver) { margenes ->
+    PantallaBase(titulo = stringResource(R.string.menu_flashcards), alVolver = alVolver) { margenes ->
         Column(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxSize().padding(margenes).padding(horizontal = 16.dp).padding(bottom = 16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Tarjeta ${paginas.currentPage + 1} de ${mazo.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text("Desliza para cambiar", style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+                Text(stringResource(R.string.flash_tarjeta, paginas.currentPage + 1, mazo.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.flash_desliza), style = MaterialTheme.typography.bodySmall, color = TextoSuave)
             }
             BarraProgreso((paginas.currentPage + 1f) / mazo.size)
 
@@ -93,12 +95,12 @@ fun PantallaFlashcards(
                 FilledTonalIconButton(
                     onClick = { corrutinas.launch { paginas.animateScrollToPage(paginas.currentPage - 1) } },
                     enabled = paginas.currentPage > 0,
-                ) { Icon(Iconos.Anterior, contentDescription = "Tarjeta anterior") }
-                Text("Toca la tarjeta para voltearla", style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+                ) { Icon(Iconos.Anterior, contentDescription = stringResource(R.string.flash_anterior)) }
+                Text(stringResource(R.string.flash_toca_voltear), style = MaterialTheme.typography.bodySmall, color = TextoSuave)
                 FilledTonalIconButton(
                     onClick = { corrutinas.launch { paginas.animateScrollToPage(paginas.currentPage + 1) } },
                     enabled = paginas.currentPage < mazo.size - 1,
-                ) { Icon(Iconos.Siguiente, contentDescription = "Tarjeta siguiente") }
+                ) { Icon(Iconos.Siguiente, contentDescription = stringResource(R.string.flash_siguiente)) }
             }
         }
     }
@@ -137,10 +139,10 @@ private fun FrenteTarjeta(tarjeta: ImagenCelula) {
         modifier = Modifier.fillMaxSize().padding(16.dp),
     ) {
         ImagenDeCelula(tarjeta.ruta, Modifier.fillMaxWidth().aspectRatio(1f))
-        Text("¿Qué leucocito es?", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.que_leucocito), style = MaterialTheme.typography.titleLarge)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Iconos.Repetir, contentDescription = null, tint = TextoSuave, modifier = Modifier.size(18.dp))
-            Text("Toca para ver la respuesta", style = MaterialTheme.typography.bodyMedium, color = TextoSuave)
+            Text(stringResource(R.string.flash_toca_respuesta), style = MaterialTheme.typography.bodyMedium, color = TextoSuave)
         }
     }
 }

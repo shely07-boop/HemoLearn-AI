@@ -30,7 +30,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.Config
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
 import ec.edu.yachaytech.hemolearn.datos.Modo
@@ -90,7 +92,7 @@ fun PantallaExamen(
         terminar()
     }
 
-    PantallaBase(titulo = "Modo examen", alVolver = alVolver) { margenes ->
+    PantallaBase(titulo = stringResource(R.string.menu_examen), alVolver = alVolver) { margenes ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -104,15 +106,14 @@ fun PantallaExamen(
             if (terminado) {
                 val usados = segundosTotales - segundosRestantes
                 val aciertos = contarAciertos()
+                val textoCompartir = stringResource(R.string.compartir_examen, aciertos, preguntas.size)
                 ResultadoFinal(
                     aciertos = aciertos,
                     total = preguntas.size,
-                    detalle = "Tiempo usado: ${formatoTiempo(usados)}",
-                    alCompartir = {
-                        compartirTexto(context, "Saqué $aciertos/${preguntas.size} en el modo examen de HemoLearn AI 🩸")
-                    },
+                    detalle = stringResource(R.string.examen_tiempo_usado, formatoTiempo(usados)),
+                    alCompartir = { compartirTexto(context, textoCompartir) },
                     alRepetir = alRepetir,
-                    textoRepetir = "Hacer otro examen",
+                    textoRepetir = stringResource(R.string.examen_otro),
                     alVolver = alVolver,
                 )
                 RevisionExamen(preguntas, elegidas, contenido)
@@ -123,8 +124,8 @@ fun PantallaExamen(
 
             // Cronómetro y avance
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Text("Pregunta ${numero + 1} de ${preguntas.size}", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Icon(Iconos.Cronometro, contentDescription = "Tiempo restante", tint = if (segundosRestantes < 60) RojoError else Morado,
+                Text(stringResource(R.string.quiz_pregunta, numero + 1, preguntas.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Icon(Iconos.Cronometro, contentDescription = stringResource(R.string.examen_tiempo_restante), tint = if (segundosRestantes < 60) RojoError else Morado,
                     modifier = Modifier.size(20.dp))
                 Text(" ${formatoTiempo(segundosRestantes)}", style = MaterialTheme.typography.titleMedium,
                     color = if (segundosRestantes < 60) RojoError else Morado)
@@ -132,7 +133,7 @@ fun PantallaExamen(
             BarraProgreso(elegidas.count { it != null }.toFloat() / preguntas.size)
 
             ImagenDeCelula(pregunta.imagen.ruta, Modifier.size(220.dp))
-            Text("¿Qué leucocito es?", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.que_leucocito), style = MaterialTheme.typography.titleLarge)
 
             // En el examen se puede cambiar la respuesta; no se dice si es correcta hasta el final
             for (clase in pregunta.opciones) {
@@ -142,20 +143,20 @@ fun PantallaExamen(
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = { numero-- }, enabled = numero > 0, shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f).height(50.dp)) { Text("Anterior") }
+                    modifier = Modifier.weight(1f).height(50.dp)) { Text(stringResource(R.string.anterior)) }
                 if (numero < preguntas.size - 1) {
                     Button(onClick = { numero++ }, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).height(50.dp)) {
-                        Text("Siguiente")
+                        Text(stringResource(R.string.siguiente))
                     }
                 } else {
                     Button(onClick = { terminar() }, shape = RoundedCornerShape(14.dp), modifier = Modifier.weight(1f).height(50.dp)) {
-                        Text("Terminar")
+                        Text(stringResource(R.string.examen_terminar))
                     }
                 }
             }
             val sinResponder = elegidas.count { it == null }
             if (sinResponder > 0) {
-                Text("Te faltan $sinResponder por responder. Las que queden en blanco cuentan como incorrectas.",
+                Text(stringResource(R.string.examen_faltan, sinResponder),
                     style = MaterialTheme.typography.bodySmall, color = TextoSuave)
             }
         }
@@ -167,8 +168,8 @@ fun PantallaExamen(
 private fun RevisionExamen(preguntas: List<Pregunta>, elegidas: List<String?>, contenido: ContenidoEducativo) {
     val falladas = preguntas.indices.filter { elegidas[it] != preguntas[it].imagen.clase }
     if (falladas.isEmpty()) return
-    Text("Revisa tus errores", style = MaterialTheme.typography.titleLarge, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
-    Text("También quedan guardados en Mi progreso para repasarlos.", style = MaterialTheme.typography.bodySmall,
+    Text(stringResource(R.string.examen_revisa), style = MaterialTheme.typography.titleLarge, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+    Text(stringResource(R.string.examen_revisa_nota), style = MaterialTheme.typography.bodySmall,
         color = TextoSuave, modifier = Modifier.fillMaxWidth())
     for (i in falladas) {
         val elegida = elegidas[i]
@@ -177,11 +178,11 @@ private fun RevisionExamen(preguntas: List<Pregunta>, elegidas: List<String?>, c
             Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 ImagenDeCelula(preguntas[i].imagen.ruta, Modifier.size(84.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Pregunta ${i + 1}", style = MaterialTheme.typography.labelLarge, color = TextoSuave)
-                    Text(if (elegida == null) "Sin responder" else "Respondiste: ${contenido.celula(elegida).nombre}", color = RojoError)
+                    Text(stringResource(R.string.examen_pregunta_n, i + 1), style = MaterialTheme.typography.labelLarge, color = TextoSuave)
+                    Text(if (elegida == null) stringResource(R.string.examen_sin_responder) else stringResource(R.string.respondiste, contenido.celula(elegida).nombre), color = RojoError)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         PuntoDeColor(correcta.clase)
-                        Text("Era: ${correcta.nombre}", style = MaterialTheme.typography.titleMedium, color = VerdeAcierto)
+                        Text(stringResource(R.string.era, correcta.nombre), style = MaterialTheme.typography.titleMedium, color = VerdeAcierto)
                     }
                 }
             }

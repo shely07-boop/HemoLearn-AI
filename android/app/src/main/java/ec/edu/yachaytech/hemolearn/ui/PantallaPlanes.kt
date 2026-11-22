@@ -19,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.Config
 
 @Composable
@@ -32,28 +34,27 @@ fun PantallaPlanes(nombre: String, alElegirGratis: () -> Unit, alElegirPrueba: (
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
     ) {
-        Text("¡Listo, ${primerNombre(nombre)}!", style = MaterialTheme.typography.headlineSmall, color = Morado)
-        Text("Elige cómo quieres empezar. Puedes cambiar de plan cuando quieras.", color = TextoSuave)
+        Text(stringResource(R.string.planes_titulo, primerNombre(nombre)), style = MaterialTheme.typography.headlineSmall, color = Morado)
+        Text(stringResource(R.string.planes_explicacion), color = TextoSuave)
 
         // Plan Pro (prueba)
         Tarjeta(borde = Morado) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     IconoEnCaja(Iconos.Estrella, Dorado, 40.dp)
-                    Text("Pro · ${Config.DIAS_PRUEBA} días gratis", style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(R.string.planes_pro_titulo, Config.DIAS_PRUEBA), style = MaterialTheme.typography.titleLarge)
                 }
-                FilaBeneficio("Todo lo del plan gratis")
-                FilaBeneficio("Quizzes ilimitados")
-                FilaBeneficio("Modo examen: ${Config.PREGUNTAS_EXAMEN} preguntas con cronómetro")
-                FilaBeneficio("IA: Pregúntale a la IA, Modo Laboratorio y foto propia")
+                FilaBeneficio(stringResource(R.string.beneficio_todo_gratis))
+                FilaBeneficio(stringResource(R.string.beneficio_ilimitados))
+                FilaBeneficio(stringResource(R.string.beneficio_examen_corto, Config.PREGUNTAS_EXAMEN))
+                FilaBeneficio(stringResource(R.string.beneficio_ia_corto))
                 Text(
-                    "Al terminar la prueba vuelves solo al plan gratis, sin ningún cobro. " +
-                        "Si te gusta, el Pro cuesta ${Config.PRECIO_PRO} (${Config.DETALLE_PRECIO}).",
+                    stringResource(R.string.planes_pro_nota, Config.PRECIO_PRO),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextoSuave,
                 )
                 Button(onClick = alElegirPrueba, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text("Probar Pro gratis ${Config.DIAS_PRUEBA} días")
+                    Text(stringResource(R.string.planes_probar, Config.DIAS_PRUEBA))
                 }
             }
         }
@@ -63,13 +64,13 @@ fun PantallaPlanes(nombre: String, alElegirGratis: () -> Unit, alElegirPrueba: (
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     IconoEnCaja(Iconos.Tarjetas, Morado, 40.dp)
-                    Text("Plan Gratis", style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(R.string.plan_gratis), style = MaterialTheme.typography.titleLarge)
                 }
-                FilaBeneficio("Flashcards de los 5 leucocitos")
-                FilaBeneficio("Quiz de ${Config.PREGUNTAS_QUIZ} preguntas (${Config.QUIZZES_GRATIS_POR_DIA} al día)")
-                FilaBeneficio("Mi progreso, racha y logros")
+                FilaBeneficio(stringResource(R.string.beneficio_flashcards))
+                FilaBeneficio(stringResource(R.string.beneficio_quiz_gratis, Config.PREGUNTAS_QUIZ, Config.QUIZZES_GRATIS_POR_DIA))
+                FilaBeneficio(stringResource(R.string.beneficio_progreso))
                 OutlinedButton(onClick = alElegirGratis, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text("Empezar con el plan gratis")
+                    Text(stringResource(R.string.planes_empezar_gratis))
                 }
             }
         }

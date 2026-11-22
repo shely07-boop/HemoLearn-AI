@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app en INGLÉS (se usan si el celular está en inglés). Mismas claves que values/strings.xml.
+     En inglés el apóstrofo se escribe \' (por ejemplo: don\'t). -->
+<resources>
+    <string name="app_name">HemoLearn AI</string>
+
+    <!-- Comunes -->
+    <string name="aviso_educativo">Educational tool, not for diagnosis</string>
+    <string name="volver">Back</string>
+    <string name="volver_inicio">Back to home</string>
+    <string name="cerrar">Close</string>
+    <string name="continuar">Continue</string>
+    <string name="entendido">Got it</string>
+    <string name="anterior">Previous</string>
+    <string name="siguiente">Next</string>
+    <string name="compartir_con">Share with…</string>
+    <string name="etiqueta_pro">PRO</string>
+    <string name="etiqueta_beta">BETA</string>
+    <string name="desc_logo">HemoLearn AI logo</string>
+    <string name="desc_imagen_celula">Image of a leukocyte in a blood smear</string>
+    <string name="que_leucocito">Which leukocyte is it?</string>
+    <string name="respondiste">You answered: %1$s</string>
+    <string name="era">It was: %1$s</string>
+    <string name="sin_datos">no data</string>
+    <string name="modo_estudio">Study Mode</string>
+    <plurals name="dias">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+
+    <!-- Bienvenida y registro -->
+    <string name="bienvenida_lema">Learn to recognize leukocytes</string>
+    <string name="registro_titulo">Welcome to HemoLearn AI</string>
+    <string name="registro_explicacion">Create your profile to save your progress, your streak and your achievements. Your data is stored only on this phone.</string>
+    <string name="campo_nombre">Name *</string>
+    <string name="campo_correo">Email *</string>
+    <string name="campo_carrera">Degree program</string>
+    <string name="campo_universidad">University</string>
+    <string name="campo_semestre">Semester</string>
+    <string name="obligatorio">* Required</string>
+    <string name="error_nombre">Enter your name</string>
+    <string name="error_correo">Enter a valid email</string>
+
+    <!-- Elegir plan -->
+    <string name="planes_titulo">All set, %1$s!</string>
+    <string name="planes_explicacion">Choose how you want to start. You can change your plan at any time.</string>
+    <string name="planes_pro_titulo">Pro · %1$d days free</string>
+    <string name="planes_pro_nota">When the trial ends you go back to the free plan automatically, with no charge. If you like it, Pro costs %1$s (one-time payment).</string>
+    <string name="planes_probar">Try Pro free for %1$d days</string>
+    <string name="planes_empezar_gratis">Start with the free plan</string>
+    <string name="beneficio_todo_gratis">Everything in the free plan</string>
+    <string name="beneficio_todo_gratis_desc">Flashcards, quiz, progress, streak and achievements</string>
+    <string name="beneficio_ilimitados">Unlimited quizzes</string>
+    <string name="beneficio_ilimitados_desc">The free plan has %1$d quizzes per day</string>
+    <string name="beneficio_examen_corto">Exam mode: %1$d questions with a timer</string>
+    <string name="beneficio_examen_desc">%1$d questions with a %2$d-min timer and a review at the end</string>
+    <string name="beneficio_ia_corto">AI: Ask the AI, Lab Mode and your own photo</string>
+    <string name="beneficio_ia_desc">In flashcards and quiz: which cell the AI sees and how confident it is</string>
+    <string name="beneficio_lab">Practice Lab Mode</string>
+    <string name="beneficio_lab_desc">100-cell differential count with alerts and a PDF report</string>
+    <string name="beneficio_foto">Upload your own photo (BETA)</string>
+    <string name="beneficio_foto_desc">Classify your own images; it may fail with photos from other laboratories</string>
+    <string name="beneficio_flashcards">Flashcards of the 5 leukocytes</string>
+    <string name="beneficio_quiz_gratis">%1$d-question quiz (%2$d per day)</string>
+    <string name="beneficio_progreso">My progress, streak and achievements</string>
+
+    <!-- Inicio -->
+    <string name="inicio_hola">Hi, %1$s</string>
+    <string name="inicio_aviso">Educational tool, not for diagnosis. It is for studying, not for interpreting patient samples.</string>
+    <string name="resumen_vacio">No quizzes yet. Start your streak today!</string>
+    <plurals name="resumen_quizzes">
+        <item quantity="one">%1$d quiz done</item>
+        <item quantity="other">%1$d quizzes done</item>
+    </plurals>
+    <string name="resumen_aciertos">%1$d %% correct</string>
+    <string name="resumen_racha">streak: %1$s</string>
+    <string name="menu_flashcards">Flashcards</string>
+    <string name="menu_flashcards_desc">Image on the front, cell sheet on the back</string>
+    <string name="menu_quiz">%1$d-question quiz</string>
+    <string name="menu_quiz_desc_pro">Instant feedback · unlimited</string>
+    <string name="menu_quiz_desc_gratis">Instant feedback · %1$d left today</string>
+    <string name="menu_examen">Exam mode</string>
+    <string name="menu_examen_desc">%1$d questions with a %2$d-min timer</string>
+    <string name="menu_laboratorio_desc">100-cell differential count with the AI and a PDF report</string>
+    <string name="menu_foto_desc">Upload a photo of a cell and ask the AI (BETA)</string>
+    <string name="menu_progreso_desc">Scores, accuracy per cell and mistakes to review</string>
+    <string name="menu_pro_desc">Unlimited quizzes, exam mode and AI for %1$s</string>
+    <string name="menu_prueba">Pro trial active</string>
+    <string name="menu_prueba_desc">%1$s left · see the Pro plan</string>
+    <string name="menu_encuesta_desc">Tell us what you think of the app (pilot test)</string>
+    <string name="menu_creditos_desc">References, images, privacy and AI model</string>
+    <string name="sabias_que">Did you know…?</string>
+    <string name="limite_titulo">You have done your %1$d quizzes for today</string>
+    <string name="limite_texto">The free plan includes %1$d quizzes per day. You will get more tomorrow. Meanwhile you can study with the flashcards or review your mistakes in My progress. With Pro, quizzes are unlimited.</string>
+    <string name="limite_ver_pro">See Pro plan</string>
+
+    <!-- Flashcards -->
+    <string name="flash_tarjeta">Card %1$d of %2$d</string>
+    <string name="flash_desliza">Swipe to change</string>
+    <string name="flash_anterior">Previous card</string>
+    <string name="flash_siguiente">Next card</string>
+    <string name="flash_toca_voltear">Tap the card to flip it</string>
+    <string name="flash_toca_respuesta">Tap to see the answer</string>
+
+    <!-- Quiz y resultado -->
+    <string name="quiz_titulo">Quiz</string>
+    <string name="quiz_repaso_titulo">Mistake review</string>
+    <string name="quiz_pregunta">Question %1$d of %2$d</string>
+    <string name="quiz_puntaje">Score: %1$d</string>
+    <string name="quiz_correcto">Correct!</string>
+    <string name="quiz_incorrecto">Wrong: it was %1$s</string>
+    <string name="quiz_correcta">Correct</string>
+    <string name="quiz_incorrecta">Wrong</string>
+    <string name="quiz_siguiente">Next question</string>
+    <string name="quiz_ver_resultado">See result</string>
+    <string name="quiz_otro">Take another quiz</string>
+    <string name="resultado_titulo">Result</string>
+    <string name="resultado_perfecto">Perfect! You recognized every cell.</string>
+    <string name="resultado_excelente">Excellent! You are doing great.</string>
+    <string name="resultado_bien">Good job! Review your mistakes in My progress and you will master it.</string>
+    <string name="resultado_sigue">Every attempt counts. Review the flashcards and try again.</string>
+    <string name="resultado_compartir">Share my result</string>
+    <string name="compartir_quiz">I scored %1$d/%2$d on HemoLearn AI 🩸 I\'m learning to recognize leukocytes.</string>
+    <string name="compartir_examen">I scored %1$d/%2$d in HemoLearn AI exam mode 🩸</string>
+
+    <!-- Modo examen -->
+    <string name="examen_tiempo_restante">Time left</string>
+    <string name="examen_tiempo_usado">Time used: %1$s</string>
+    <string name="examen_terminar">Finish</string>
+    <string name="examen_faltan">%1$d still unanswered. Blank answers count as wrong.</string>
+    <string name="examen_otro">Take another exam</string>
+    <string name="examen_revisa">Review your mistakes</string>
+    <string name="examen_revisa_nota">They are also saved in My progress so you can review them.</string>
+    <string name="examen_pregunta_n">Question %1$d</string>
+    <string name="examen_sin_responder">Not answered</string>
+
+    <!-- Mi progreso -->
+    <string name="progreso_titulo">My progress</string>
+    <string name="dato_quizzes">quizzes</string>
+    <string name="dato_aciertos">correct</string>
+    <string name="dato_racha">streak (days)</string>
+    <string name="progreso_grafico">Accuracy by cell type</string>
+    <string name="progreso_ultimos">Latest quizzes</string>
+    <string name="modo_quiz">Quiz</string>
+    <string name="modo_examen">Exam</string>
+    <string name="modo_repaso">Review</string>
+    <string name="progreso_repasar">Questions to review (%1$d)</string>
+    <string name="progreso_sin_errores">No pending mistakes. When you miss a question it will show up here.</string>
+    <string name="progreso_errores_nota">If you get one of these images right in a quiz or review, it leaves the list.</string>
+    <string name="progreso_repasar_boton">Review my mistakes</string>
+    <string name="progreso_vacio_titulo">No progress yet</string>
+    <string name="progreso_vacio_texto">Take your first quiz and you will see your scores, your accuracy by cell type and the questions to review here.</string>
+    <string name="progreso_primer_quiz">Take your first quiz</string>
+
+    <!-- Mi perfil, plan y logros -->
+    <string name="perfil_titulo">My profile</string>
+    <string name="perfil_editar">Edit profile</string>
+    <string name="guardar_cambios">Save changes</string>
+    <string name="semestre_n">Semester %1$s</string>
+    <string name="perfil_racha">Streak: %1$s</string>
+    <string name="perfil_racha_detalle">Your best streak: %1$s. A day counts if you finish a quiz or see 10 flashcards.</string>
+    <string name="perfil_logros">Achievements (%1$d of %2$d)</string>
+    <string name="plan_actual">Current plan</string>
+    <string name="plan_gratis">Free plan</string>
+    <string name="plan_prueba">Pro · free trial</string>
+    <string name="plan_pro">Pro plan</string>
+    <string name="plan_pro_detalle">Activated with a code. Thank you for supporting HemoLearn AI!</string>
+    <string name="plan_prueba_detalle">%1$s of free trial left. After that you go back to the free plan, with no charge.</string>
+    <string name="plan_prueba_terminada">Your Pro trial has ended. You keep flashcards, quiz (%1$d per day) and progress.</string>
+    <string name="plan_gratis_detalle">Flashcards, quiz (%1$d per day) and progress.</string>
+    <string name="logro_primer_quiz">First quiz</string>
+    <string name="logro_primer_quiz_desc">Finish your first quiz</string>
+    <string name="logro_perfecto">Perfect 5 out of 5</string>
+    <string name="logro_perfecto_desc">Get every question of a quiz right</string>
+    <string name="logro_racha">7-day streak</string>
+    <string name="logro_racha_desc">Study 7 days in a row</string>
+    <string name="logro_dominio">Mastered: %1$s</string>
+    <string name="logro_dominio_desc" formatted="false">10 or more answers with 80 % accuracy</string>
+
+    <!-- Tienda Pro -->
+    <string name="pro_titulo">Go Pro</string>
+    <string name="pro_nombre">HemoLearn Pro</string>
+    <string name="pro_pago_unico">One-time payment · activated on this phone</string>
+    <string name="pro_activo">Your Pro plan is active. Thank you for supporting HemoLearn AI!</string>
+    <string name="pro_en_prueba">You are on the free trial: %1$s left.</string>
+    <string name="pro_incluye">Includes</string>
+    <string name="pro_solicitar">Request Pro plan</string>
+    <string name="pro_enlace_falta">The form link has not been set up yet.</string>
+    <string name="pro_formulario_nota">Fill in the form with your profile email and we will send you the payment instructions and your activation code.</string>
+    <string name="pro_tu_correo">Your profile email: %1$s</string>
+    <string name="pro_tienes_codigo">Already have your code?</string>
+    <string name="pro_codigo">Activation code</string>
+    <string name="pro_activar">Activate Pro</string>
+    <string name="pro_codigo_ok">Done! Your Pro plan is active.</string>
+    <string name="pro_codigo_error">Invalid code. Check that it is typed correctly (format HEMO-XXXX-XXXX).</string>
+
+    <!-- Encuesta -->
+    <string name="encuesta_titulo">Survey</string>
+    <string name="encuesta_intro">Pilot test survey (4 questions). It is voluntary and anonymous: it does not include your name or email. It is stored on your phone and you decide whether to share it.</string>
+    <plurals name="encuesta_ya_respondiste">
+        <item quantity="one">You have answered %1$d time.</item>
+        <item quantity="other">You have answered %1$d times.</item>
+    </plurals>
+    <string name="encuesta_p1">1. How useful was the app for studying leukocytes?</string>
+    <string name="encuesta_p1_min">Not useful</string>
+    <string name="encuesta_p1_max">Very useful</string>
+    <string name="encuesta_p2">2. How easy was it to use?</string>
+    <string name="encuesta_p2_min">Very hard</string>
+    <string name="encuesta_p2_max">Very easy</string>
+    <string name="encuesta_p3">3. Would you pay %1$s for the Pro plan?</string>
+    <string name="encuesta_si">Yes</string>
+    <string name="encuesta_talvez">Maybe</string>
+    <string name="encuesta_no">No</string>
+    <string name="encuesta_p4">4. What would you improve?</string>
+    <string name="encuesta_p4_ayuda">Write here (optional)</string>
+    <string name="encuesta_guardar">Save answers</string>
+    <string name="encuesta_gracias">Thank you for your feedback!</string>
+    <string name="encuesta_gracias_texto">Your answers were saved on this phone. If you are taking part in the pilot test, share them with the person running it.</string>
+    <string name="encuesta_compartir">Share my answers</string>
+    <string name="encuesta_csv_titulo">HemoLearn AI survey (pilot test)</string>
+    <string name="encuesta_csv_columnas">date,usefulness_1to5,ease_1to5,would_pay_pro,improvements</string>
+
+    <!-- Créditos -->
+    <string name="creditos_titulo">Credits</string>
+    <string name="creditos_aviso">Notice</string>
+    <string name="creditos_privacidad">Privacy</string>
+    <string name="creditos_privacidad_texto">Your data (profile, progress and survey) is stored only on this phone and is not sent anywhere: the app does not use the internet and the data is not included in automatic backups. If you uninstall the app, it is deleted.</string>
+    <string name="creditos_imagenes">Images</string>
+    <string name="creditos_imagenes_texto">The images come from the PBC dataset: Acevedo et al., Mendeley Data, DOI 10.17632/snkd93bnjr.1, license CC BY 4.0. For the app, 40 images per class were selected from the test set and resized to 224 × 224 pixels.</string>
+    <string name="creditos_iconos">Icons: Google Material Design (Apache 2.0 license).</string>
+    <string name="creditos_contenido">About the content</string>
+    <string name="creditos_referencias">References</string>
+    <string name="creditos_modelo">AI model</string>
+    <string name="creditos_modelo_texto">MobileNetV2 trained on the PBC dataset and converted to TensorFlow Lite. It runs inside the phone, without internet.</string>
+
+    <!-- IA -->
+    <string name="ia_preguntar">Ask the AI</string>
+    <string name="ia_titulo">AI answer</string>
+    <string name="ia_confianza">Confidence: %1$d %%</string>
+    <string name="ia_revision_manual">Manual review</string>
+    <string name="ia_revision_manual_detalle">The AI is not sure (its best guess is %1$s, at %2$d %%). Check the cell yourself or ask your teacher.</string>
+    <string name="ia_coincide">It matches the expert label.</string>
+    <string name="ia_no_coincide">It does not match: according to the expert it is %1$s.</string>
+    <string name="ia_aviso">Educational tool, not for diagnosis. The AI can be wrong.</string>
+
+    <!-- Modo Laboratorio -->
+    <string name="lab_titulo">Lab Mode</string>
+    <string name="lab_explicacion">Differential count practice: the AI classifies 100 cells taken from the image bank and the alert rules are applied. Cells from the bank may repeat. It is for practice only, not a clinical result.</string>
+    <string name="lab_elige_caso">Choose a practice case</string>
+    <string name="lab_contar">Count %1$d cells</string>
+    <string name="lab_contando">Classifying %1$d of %2$d cells…</string>
+    <string name="lab_resultado">Differential count (n = %1$d)</string>
+    <string name="lab_revision_manual">Cells that would go to manual review: %1$d</string>
+    <string name="lab_aciertos_ia">The AI matched the expert in %1$d of %2$d cells.</string>
+    <string name="lab_reglas">Rules: neutrophils &gt; 75 % → relative neutrophilia; lymphocytes &lt; 20 % → relative lymphopenia (with n ≥ 100).</string>
+    <string name="lab_compartir_pdf">Share PDF report</string>
+    <string name="lab_nuevo_conteo">Do another count</string>
+    <string name="caso_normal">Normal smear</string>
+    <string name="caso_neutrofilia">Neutrophilia case</string>
+    <string name="caso_linfopenia">Lymphopenia case</string>
+    <string name="caso_azar">Random</string>
+    <string name="alerta_ninguna">None</string>
+    <string name="alerta_conteo_insuficiente">Insufficient count</string>
+    <string name="alerta_neutrofilia">Relative neutrophilia</string>
+    <string name="alerta_linfopenia">Relative lymphopenia</string>
+
+    <!-- Reporte PDF -->
+    <string name="pdf_titulo">HemoLearn AI · Laboratory practice report</string>
+    <string name="pdf_aviso">Practice report: this is not a clinical result.</string>
+    <string name="pdf_estudiante">Student: %1$s</string>
+    <string name="pdf_fecha">Date: %1$s</string>
+    <string name="pdf_caso">Practice case: %1$s</string>
+    <string name="pdf_tabla_titulo">Differential count (n = %1$d cells)</string>
+    <string name="pdf_col_celula">Cell</string>
+    <string name="pdf_col_ia">By the AI</string>
+    <string name="pdf_col_experto">By expert</string>
+    <string name="pdf_alertas_ia">Alerts according to the AI:</string>
+    <string name="pdf_alertas_experto">Alerts according to the expert:</string>
+    <string name="pdf_nota">Rules: neutrophils &gt; 75 % → relative neutrophilia; lymphocytes &lt; 20 % → relative lymphopenia (n ≥ 100).\nThe cells come from the PBC dataset (Acevedo et al., CC BY 4.0) and were classified by a MobileNetV2\nmodel trained only with images from that laboratory. Educational tool, not for diagnosis.</string>
+
+    <!-- Foto propia -->
+    <string name="foto_titulo">Your own photo</string>
+    <string name="foto_aviso">The model was trained with images from a single laboratory (PBC dataset). With other photos it can be wrong, even with high confidence. It is not for diagnosis.</string>
+    <string name="foto_consejo">Tip: crop the photo so it shows a single cell, centered and stained with Wright or Giemsa.</string>
+    <string name="foto_galeria">Gallery</string>
+    <string name="foto_camara">Camera</string>
+    <string name="foto_descripcion">Selected photo</string>
+    <string name="foto_error_abrir">The image could not be opened.</string>
+    <string name="foto_rechazada">Photo rejected: %1$s</string>
+    <string name="foto_problema_pequena">it is too small (at least 100 pixels per side).</string>
+    <string name="foto_problema_oscura">it is too dark.</string>
+    <string name="foto_problema_clara">it is too bright or overexposed.</string>
+    <string name="foto_problema_contraste">it has almost no contrast; the cell cannot be seen.</string>
+
+    <!-- Verificar modelo -->
+    <string name="verificar_titulo">Check model</string>
+    <string name="verificar_boton">Check model (parity with Python)</string>
+    <string name="verificar_explicacion">Classifies 10 bank images with the model on the phone and compares the results with those computed by Python (PyTorch). It checks that the app uses the model correctly.</string>
+    <string name="verificar_ok">✓ The model matches Python</string>
+    <string name="verificar_falla">✗ There are differences with Python</string>
+    <string name="verificar_resumen">Same class in %1$d of %2$d images. Maximum logit difference: %3$s (tolerance %4$s).</string>
+</resources>

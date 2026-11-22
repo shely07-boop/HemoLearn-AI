@@ -1,13 +1,238 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Textos de la app en español (idioma por defecto). La versión en inglés está en values-en/strings.xml. -->
+<!-- Textos de la app en ESPAÑOL (idioma por defecto: también se usa si el celular está en otro idioma).
+     La versión en inglés está en values-en/strings.xml, con las mismas claves.
+     %1$s = texto, %1$d = número; %% = el signo % en un texto que lleva números. -->
 <resources>
     <string name="app_name">HemoLearn AI</string>
 
     <!-- Comunes -->
+    <string name="aviso_educativo">Herramienta educativa, no de diagnóstico</string>
+    <string name="volver">Volver</string>
+    <string name="volver_inicio">Volver al inicio</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="continuar">Continuar</string>
+    <string name="entendido">Entendido</string>
+    <string name="anterior">Anterior</string>
+    <string name="siguiente">Siguiente</string>
     <string name="compartir_con">Compartir con…</string>
     <string name="etiqueta_pro">PRO</string>
     <string name="etiqueta_beta">BETA</string>
-    <string name="cerrar">Cerrar</string>
+    <string name="desc_logo">Logo de HemoLearn AI</string>
+    <string name="desc_imagen_celula">Imagen de un leucocito en un frotis de sangre</string>
+    <string name="que_leucocito">¿Qué leucocito es?</string>
+    <string name="respondiste">Respondiste: %1$s</string>
+    <string name="era">Era: %1$s</string>
+    <string name="sin_datos">sin datos</string>
+    <string name="modo_estudio">Modo Estudio</string>
+    <plurals name="dias">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+
+    <!-- Bienvenida y registro -->
+    <string name="bienvenida_lema">Aprende a reconocer leucocitos</string>
+    <string name="registro_titulo">Bienvenida/o a HemoLearn AI</string>
+    <string name="registro_explicacion">Crea tu perfil para guardar tu progreso, tu racha y tus logros. Tus datos se guardan solo en este celular.</string>
+    <string name="campo_nombre">Nombre *</string>
+    <string name="campo_correo">Correo *</string>
+    <string name="campo_carrera">Carrera</string>
+    <string name="campo_universidad">Universidad</string>
+    <string name="campo_semestre">Semestre</string>
+    <string name="obligatorio">* Obligatorio</string>
+    <string name="error_nombre">Escribe tu nombre</string>
+    <string name="error_correo">Escribe un correo válido</string>
+
+    <!-- Elegir plan -->
+    <string name="planes_titulo">¡Listo, %1$s!</string>
+    <string name="planes_explicacion">Elige cómo quieres empezar. Puedes cambiar de plan cuando quieras.</string>
+    <string name="planes_pro_titulo">Pro · %1$d días gratis</string>
+    <string name="planes_pro_nota">Al terminar la prueba vuelves solo al plan gratis, sin ningún cobro. Si te gusta, el Pro cuesta %1$s (pago único).</string>
+    <string name="planes_probar">Probar Pro gratis %1$d días</string>
+    <string name="planes_empezar_gratis">Empezar con el plan gratis</string>
+    <string name="beneficio_todo_gratis">Todo lo del plan gratis</string>
+    <string name="beneficio_todo_gratis_desc">Flashcards, quiz, progreso, racha y logros</string>
+    <string name="beneficio_ilimitados">Quizzes ilimitados</string>
+    <string name="beneficio_ilimitados_desc">El plan gratis tiene %1$d quizzes al día</string>
+    <string name="beneficio_examen_corto">Modo examen: %1$d preguntas con cronómetro</string>
+    <string name="beneficio_examen_desc">%1$d preguntas con cronómetro de %2$d min y revisión al final</string>
+    <string name="beneficio_ia_corto">IA: Pregúntale a la IA, Modo Laboratorio y foto propia</string>
+    <string name="beneficio_ia_desc">En flashcards y quiz: qué célula ve la IA y con cuánta confianza</string>
+    <string name="beneficio_lab">Modo Laboratorio de práctica</string>
+    <string name="beneficio_lab_desc">Conteo diferencial de 100 células con alertas y reporte PDF</string>
+    <string name="beneficio_foto">Subir foto propia (BETA)</string>
+    <string name="beneficio_foto_desc">Clasifica tus propias imágenes; puede fallar con fotos de otros laboratorios</string>
+    <string name="beneficio_flashcards">Flashcards de los 5 leucocitos</string>
+    <string name="beneficio_quiz_gratis">Quiz de %1$d preguntas (%2$d al día)</string>
+    <string name="beneficio_progreso">Mi progreso, racha y logros</string>
+
+    <!-- Inicio -->
+    <string name="inicio_hola">Hola, %1$s</string>
+    <string name="inicio_aviso">Herramienta educativa, no de diagnóstico. Sirve para estudiar, no para interpretar muestras de pacientes.</string>
+    <string name="resumen_vacio">Aún no haces quizzes. ¡Empieza hoy tu racha!</string>
+    <plurals name="resumen_quizzes">
+        <item quantity="one">Llevas %1$d quiz</item>
+        <item quantity="other">Llevas %1$d quizzes</item>
+    </plurals>
+    <string name="resumen_aciertos">%1$d %% de aciertos</string>
+    <string name="resumen_racha">racha de %1$s</string>
+    <string name="menu_flashcards">Flashcards</string>
+    <string name="menu_flashcards_desc">Imagen por delante, ficha de la célula por detrás</string>
+    <string name="menu_quiz">Quiz de %1$d preguntas</string>
+    <string name="menu_quiz_desc_pro">Feedback inmediato · ilimitados</string>
+    <string name="menu_quiz_desc_gratis">Feedback inmediato · te quedan %1$d hoy</string>
+    <string name="menu_examen">Modo examen</string>
+    <string name="menu_examen_desc">%1$d preguntas con cronómetro de %2$d min</string>
+    <string name="menu_laboratorio_desc">Conteo diferencial de 100 células con la IA y reporte PDF</string>
+    <string name="menu_foto_desc">Sube una foto de una célula y pregúntale a la IA (BETA)</string>
+    <string name="menu_progreso_desc">Puntajes, aciertos por célula y errores para repasar</string>
+    <string name="menu_pro_desc">Quizzes ilimitados, modo examen e IA por %1$s</string>
+    <string name="menu_prueba">Prueba Pro activa</string>
+    <string name="menu_prueba_desc">Te quedan %1$s · ver el plan Pro</string>
+    <string name="menu_encuesta_desc">Cuéntanos qué te parece la app (prueba piloto)</string>
+    <string name="menu_creditos_desc">Referencias, imágenes, privacidad y modelo de IA</string>
+    <string name="sabias_que">¿Sabías que…?</string>
+    <string name="limite_titulo">Ya hiciste tus %1$d quizzes de hoy</string>
+    <string name="limite_texto">En el plan gratis puedes hacer %1$d quizzes al día. Mañana tendrás más. Mientras tanto puedes estudiar con las flashcards o repasar tus errores en Mi progreso. Con Pro, los quizzes son ilimitados.</string>
+    <string name="limite_ver_pro">Ver plan Pro</string>
+
+    <!-- Flashcards -->
+    <string name="flash_tarjeta">Tarjeta %1$d de %2$d</string>
+    <string name="flash_desliza">Desliza para cambiar</string>
+    <string name="flash_anterior">Tarjeta anterior</string>
+    <string name="flash_siguiente">Tarjeta siguiente</string>
+    <string name="flash_toca_voltear">Toca la tarjeta para voltearla</string>
+    <string name="flash_toca_respuesta">Toca para ver la respuesta</string>
+
+    <!-- Quiz y resultado -->
+    <string name="quiz_titulo">Quiz</string>
+    <string name="quiz_repaso_titulo">Repaso de errores</string>
+    <string name="quiz_pregunta">Pregunta %1$d de %2$d</string>
+    <string name="quiz_puntaje">Puntaje: %1$d</string>
+    <string name="quiz_correcto">¡Correcto!</string>
+    <string name="quiz_incorrecto">Incorrecto: era %1$s</string>
+    <string name="quiz_correcta">Correcta</string>
+    <string name="quiz_incorrecta">Incorrecta</string>
+    <string name="quiz_siguiente">Siguiente pregunta</string>
+    <string name="quiz_ver_resultado">Ver resultado</string>
+    <string name="quiz_otro">Hacer otro quiz</string>
+    <string name="resultado_titulo">Resultado</string>
+    <string name="resultado_perfecto">¡Perfecto! Reconociste todas las células.</string>
+    <string name="resultado_excelente">¡Excelente! Vas muy bien.</string>
+    <string name="resultado_bien">¡Buen trabajo! Repasa tus errores en Mi progreso y lo dominarás.</string>
+    <string name="resultado_sigue">Cada intento cuenta. Repasa las flashcards y vuelve a intentarlo.</string>
+    <string name="resultado_compartir">Compartir mi resultado</string>
+    <string name="compartir_quiz">Saqué %1$d/%2$d en HemoLearn AI 🩸 Estoy aprendiendo a reconocer leucocitos.</string>
+    <string name="compartir_examen">Saqué %1$d/%2$d en el modo examen de HemoLearn AI 🩸</string>
+
+    <!-- Modo examen -->
+    <string name="examen_tiempo_restante">Tiempo restante</string>
+    <string name="examen_tiempo_usado">Tiempo usado: %1$s</string>
+    <string name="examen_terminar">Terminar</string>
+    <string name="examen_faltan">Te faltan %1$d por responder. Las que queden en blanco cuentan como incorrectas.</string>
+    <string name="examen_otro">Hacer otro examen</string>
+    <string name="examen_revisa">Revisa tus errores</string>
+    <string name="examen_revisa_nota">También quedan guardados en Mi progreso para repasarlos.</string>
+    <string name="examen_pregunta_n">Pregunta %1$d</string>
+    <string name="examen_sin_responder">Sin responder</string>
+
+    <!-- Mi progreso -->
+    <string name="progreso_titulo">Mi progreso</string>
+    <string name="dato_quizzes">quizzes</string>
+    <string name="dato_aciertos">aciertos</string>
+    <string name="dato_racha">racha (días)</string>
+    <string name="progreso_grafico">Aciertos por tipo de célula</string>
+    <string name="progreso_ultimos">Últimos quizzes</string>
+    <string name="modo_quiz">Quiz</string>
+    <string name="modo_examen">Examen</string>
+    <string name="modo_repaso">Repaso</string>
+    <string name="progreso_repasar">Preguntas para repasar (%1$d)</string>
+    <string name="progreso_sin_errores">No tienes errores pendientes. Cuando falles una pregunta aparecerá aquí.</string>
+    <string name="progreso_errores_nota">Si aciertas una de estas imágenes en un quiz o repaso, sale de la lista.</string>
+    <string name="progreso_repasar_boton">Repasar mis errores</string>
+    <string name="progreso_vacio_titulo">Aún no tienes progreso</string>
+    <string name="progreso_vacio_texto">Haz tu primer quiz y aquí verás tus puntajes, tus aciertos por tipo de célula y las preguntas para repasar.</string>
+    <string name="progreso_primer_quiz">Haz tu primer quiz</string>
+
+    <!-- Mi perfil, plan y logros -->
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_editar">Editar perfil</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="semestre_n">Semestre %1$s</string>
+    <string name="perfil_racha">Racha de %1$s</string>
+    <string name="perfil_racha_detalle">Tu mejor racha: %1$s. Cuenta un día con un quiz terminado o 10 flashcards vistas.</string>
+    <string name="perfil_logros">Logros (%1$d de %2$d)</string>
+    <string name="plan_actual">Plan actual</string>
+    <string name="plan_gratis">Plan Gratis</string>
+    <string name="plan_prueba">Pro · prueba gratis</string>
+    <string name="plan_pro">Plan Pro</string>
+    <string name="plan_pro_detalle">Activado con código. ¡Gracias por apoyar HemoLearn AI!</string>
+    <string name="plan_prueba_detalle">Te quedan %1$s de prueba gratis. Después vuelves al plan gratis, sin cobros.</string>
+    <string name="plan_prueba_terminada">Tu prueba Pro terminó. Sigues con flashcards, quiz (%1$d al día) y progreso.</string>
+    <string name="plan_gratis_detalle">Flashcards, quiz (%1$d al día) y progreso.</string>
+    <string name="logro_primer_quiz">Primer quiz</string>
+    <string name="logro_primer_quiz_desc">Termina tu primer quiz</string>
+    <string name="logro_perfecto">5 de 5 perfecto</string>
+    <string name="logro_perfecto_desc">Acierta todas las preguntas de un quiz</string>
+    <string name="logro_racha">Racha de 7 días</string>
+    <string name="logro_racha_desc">Estudia 7 días seguidos</string>
+    <string name="logro_dominio">Dominas: %1$s</string>
+    <string name="logro_dominio_desc" formatted="false">10 respuestas o más con 80 % de aciertos</string>
+
+    <!-- Tienda Pro -->
+    <string name="pro_titulo">Hazte Pro</string>
+    <string name="pro_nombre">HemoLearn Pro</string>
+    <string name="pro_pago_unico">Pago único · se activa en este celular</string>
+    <string name="pro_activo">Tu plan Pro está activo. ¡Gracias por apoyar HemoLearn AI!</string>
+    <string name="pro_en_prueba">Estás en la prueba gratis: te quedan %1$s.</string>
+    <string name="pro_incluye">Incluye</string>
+    <string name="pro_solicitar">Solicitar Plan Pro</string>
+    <string name="pro_enlace_falta">El enlace del formulario aún no está configurado.</string>
+    <string name="pro_formulario_nota">Completa el formulario con el correo de tu perfil y te enviaremos las instrucciones de pago y tu código de activación.</string>
+    <string name="pro_tu_correo">Correo de tu perfil: %1$s</string>
+    <string name="pro_tienes_codigo">¿Ya tienes tu código?</string>
+    <string name="pro_codigo">Código de activación</string>
+    <string name="pro_activar">Activar Pro</string>
+    <string name="pro_codigo_ok">¡Listo! Tu plan Pro está activo.</string>
+    <string name="pro_codigo_error">Código no válido. Revisa que esté bien escrito (formato HEMO-XXXX-XXXX).</string>
+
+    <!-- Encuesta -->
+    <string name="encuesta_titulo">Encuesta</string>
+    <string name="encuesta_intro">Encuesta de la prueba piloto (4 preguntas). Es voluntaria y anónima: no incluye tu nombre ni tu correo. Se guarda en tu celular y tú decides si la compartes.</string>
+    <plurals name="encuesta_ya_respondiste">
+        <item quantity="one">Ya respondiste %1$d vez.</item>
+        <item quantity="other">Ya respondiste %1$d veces.</item>
+    </plurals>
+    <string name="encuesta_p1">1. ¿Qué tan útil fue la app para estudiar los leucocitos?</string>
+    <string name="encuesta_p1_min">Nada útil</string>
+    <string name="encuesta_p1_max">Muy útil</string>
+    <string name="encuesta_p2">2. ¿Qué tan fácil fue usarla?</string>
+    <string name="encuesta_p2_min">Muy difícil</string>
+    <string name="encuesta_p2_max">Muy fácil</string>
+    <string name="encuesta_p3">3. ¿Pagarías %1$s por el plan Pro?</string>
+    <string name="encuesta_si">Sí</string>
+    <string name="encuesta_talvez">Tal vez</string>
+    <string name="encuesta_no">No</string>
+    <string name="encuesta_p4">4. ¿Qué mejorarías?</string>
+    <string name="encuesta_p4_ayuda">Escribe aquí (opcional)</string>
+    <string name="encuesta_guardar">Guardar respuestas</string>
+    <string name="encuesta_gracias">¡Gracias por tu opinión!</string>
+    <string name="encuesta_gracias_texto">Tus respuestas quedaron guardadas en este celular. Si participas en la prueba piloto, compártelas con la persona que la organiza.</string>
+    <string name="encuesta_compartir">Compartir mis respuestas</string>
+    <string name="encuesta_csv_titulo">Encuesta HemoLearn AI (prueba piloto)</string>
+    <string name="encuesta_csv_columnas">fecha,utilidad_1a5,facilidad_1a5,pagaria_pro,mejoras</string>
+
+    <!-- Créditos -->
+    <string name="creditos_titulo">Créditos</string>
+    <string name="creditos_aviso">Aviso</string>
+    <string name="creditos_privacidad">Privacidad</string>
+    <string name="creditos_privacidad_texto">Tus datos (perfil, progreso y encuesta) se guardan solo en este celular y no se envían a ningún lado: la app no usa internet y no se incluyen en las copias de seguridad automáticas. Si desinstalas la app, se borran.</string>
+    <string name="creditos_imagenes">Imágenes</string>
+    <string name="creditos_imagenes_texto">Las imágenes provienen del dataset PBC: Acevedo et al., Mendeley Data, DOI 10.17632/snkd93bnjr.1, licencia CC BY 4.0. Para la app se seleccionaron 40 imágenes por clase del conjunto de prueba y se redujeron a 224 × 224 píxeles.</string>
+    <string name="creditos_iconos">Íconos: Material Design de Google (licencia Apache 2.0).</string>
+    <string name="creditos_contenido">Sobre el contenido</string>
+    <string name="creditos_referencias">Referencias</string>
+    <string name="creditos_modelo">Modelo de IA</string>
+    <string name="creditos_modelo_texto">MobileNetV2 entrenado con el dataset PBC y convertido a TensorFlow Lite. Funciona dentro del celular, sin internet.</string>
 
     <!-- IA -->
     <string name="ia_preguntar">Pregúntale a la IA</string>
@@ -28,7 +253,7 @@
     <string name="lab_resultado">Conteo diferencial (n = %1$d)</string>
     <string name="lab_revision_manual">Células que irían a revisión manual: %1$d</string>
     <string name="lab_aciertos_ia">La IA coincidió con el experto en %1$d de %2$d células.</string>
-    <string name="lab_reglas">Reglas: neutrófilos &gt; 75 %% → neutrofilia relativa; linfocitos &lt; 20 %% → linfopenia relativa (con n ≥ 100).</string>
+    <string name="lab_reglas">Reglas: neutrófilos &gt; 75 % → neutrofilia relativa; linfocitos &lt; 20 % → linfopenia relativa (con n ≥ 100).</string>
     <string name="lab_compartir_pdf">Compartir reporte PDF</string>
     <string name="lab_nuevo_conteo">Hacer otro conteo</string>
     <string name="caso_normal">Frotis normal</string>

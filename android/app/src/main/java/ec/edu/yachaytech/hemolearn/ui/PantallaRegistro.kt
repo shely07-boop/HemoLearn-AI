@@ -28,7 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.datos.Perfil
 
 @Composable
@@ -43,14 +45,13 @@ fun PantallaRegistro(alGuardar: (Perfil) -> Unit) {
             .padding(24.dp),
     ) {
         Logo(Modifier.size(72.dp))
-        Text("Bienvenida/o a HemoLearn AI", style = MaterialTheme.typography.headlineSmall, color = Morado)
+        Text(stringResource(R.string.registro_titulo), style = MaterialTheme.typography.headlineSmall, color = Morado)
         Text(
-            "Crea tu perfil para guardar tu progreso, tu racha y tus logros. " +
-                "Tus datos se guardan solo en este celular.",
+            stringResource(R.string.registro_explicacion),
             style = MaterialTheme.typography.bodyMedium,
             color = TextoSuave,
         )
-        FormularioPerfil(inicial = null, textoBoton = "Continuar", alGuardar = alGuardar)
+        FormularioPerfil(inicial = null, textoBoton = stringResource(R.string.continuar), alGuardar = alGuardar)
     }
 }
 
@@ -68,14 +69,14 @@ fun FormularioPerfil(inicial: Perfil?, textoBoton: String, alGuardar: (Perfil) -
     val correoValido = Patterns.EMAIL_ADDRESS.matcher(correo.trim()).matches()
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().imePadding()) {
-        Campo("Nombre *", nombre, { nombre = it }, error = intentoGuardar && !nombreValido, mensajeError = "Escribe tu nombre",
-            mayusculas = KeyboardCapitalization.Words)
-        Campo("Correo *", correo, { correo = it }, error = intentoGuardar && !correoValido, mensajeError = "Escribe un correo válido",
-            teclado = KeyboardType.Email)
-        Campo("Carrera", carrera, { carrera = it }, mayusculas = KeyboardCapitalization.Sentences)
-        Campo("Universidad", universidad, { universidad = it }, mayusculas = KeyboardCapitalization.Words)
-        Campo("Semestre", semestre, { semestre = it }, teclado = KeyboardType.Number)
-        Text("* Obligatorio", style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+        Campo(stringResource(R.string.campo_nombre), nombre, { nombre = it }, error = intentoGuardar && !nombreValido,
+            mensajeError = stringResource(R.string.error_nombre), mayusculas = KeyboardCapitalization.Words)
+        Campo(stringResource(R.string.campo_correo), correo, { correo = it }, error = intentoGuardar && !correoValido,
+            mensajeError = stringResource(R.string.error_correo), teclado = KeyboardType.Email)
+        Campo(stringResource(R.string.campo_carrera), carrera, { carrera = it }, mayusculas = KeyboardCapitalization.Sentences)
+        Campo(stringResource(R.string.campo_universidad), universidad, { universidad = it }, mayusculas = KeyboardCapitalization.Words)
+        Campo(stringResource(R.string.campo_semestre), semestre, { semestre = it }, teclado = KeyboardType.Number)
+        Text(stringResource(R.string.obligatorio), style = MaterialTheme.typography.bodySmall, color = TextoSuave)
 
         Button(
             onClick = {

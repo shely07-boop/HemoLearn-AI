@@ -22,7 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ec.edu.yachaytech.hemolearn.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -54,11 +56,11 @@ fun PantallaBienvenida(alTerminar: () -> Unit) {
                     scaleY = escala.value
                 }
             )
-            Text("HemoLearn AI", style = MaterialTheme.typography.headlineLarge, color = Morado)
-            Text("Aprende a reconocer leucocitos", style = MaterialTheme.typography.bodyLarge, color = TextoSuave)
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, color = Morado)
+            Text(stringResource(R.string.bienvenida_lema), style = MaterialTheme.typography.bodyLarge, color = TextoSuave)
         }
         Text(
-            AVISO_EDUCATIVO,
+            stringResource(R.string.aviso_educativo),
             style = MaterialTheme.typography.bodySmall,
             color = TextoSuave,
             modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(24.dp),

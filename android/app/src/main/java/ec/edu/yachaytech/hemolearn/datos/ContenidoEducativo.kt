@@ -1,5 +1,6 @@
-// Lee el contenido educativo (fichas, feedback, referencias) desde assets/contenido_educativo.json.
-// Ese JSON se genera desde docs/contenido_educativo.md con scripts/generar_assets_app.py.
+// Lee el contenido educativo (fichas, feedback, referencias) desde assets/contenido_educativo.json
+// (o contenido_educativo_en.json si el celular está en inglés). Esos JSON se generan desde
+// docs/contenido_educativo.md y docs/contenido_educativo_en.md con scripts/generar_assets_app.py.
 package ec.edu.yachaytech.hemolearn.datos
 
 import android.content.Context
@@ -37,9 +38,14 @@ data class ContenidoEducativo(
     fun celula(clase: String): Celula = celulas.first { it.clase == clase }
 
     companion object {
-        /** Abre el archivo JSON de assets y lo convierte en objetos de Kotlin. */
+        /**
+         * Abre el archivo JSON de assets y lo convierte en objetos de Kotlin.
+         * Si el celular está en inglés usa la versión en inglés; si no, la de español.
+         */
         fun cargar(context: Context): ContenidoEducativo {
-            val texto = context.assets.open("contenido_educativo.json").bufferedReader().use { it.readText() }
+            val idioma = context.resources.configuration.locales[0].language
+            val archivo = if (idioma == "en") "contenido_educativo_en.json" else "contenido_educativo.json"
+            val texto = context.assets.open(archivo).bufferedReader().use { it.readText() }
             val json = JSONObject(texto)
 
             val celulas = json.getJSONArray("celulas").objetos().map { c ->

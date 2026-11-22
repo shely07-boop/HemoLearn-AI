@@ -79,7 +79,7 @@ data class RespuestaEncuesta(
     val fecha: Long,
     val utilidad: Int,        // 1 a 5
     val facilidad: Int,       // 1 a 5
-    val pagaria: String,      // "Sí", "Tal vez" o "No"
+    val pagaria: String,      // código: "si", "talvez" o "no" (el texto se traduce al mostrarlo)
     val mejoras: String,      // texto libre
 )
 

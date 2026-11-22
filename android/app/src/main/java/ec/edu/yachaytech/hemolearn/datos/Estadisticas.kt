@@ -12,8 +12,11 @@ data class AciertosClase(val clase: String, val aciertos: Int, val total: Int) {
     val porcentaje: Int get() = if (total == 0) 0 else 100 * aciertos / total
 }
 
-/** Un logro: obtenido o pendiente. [clase] se usa para pintarlo con el color de la célula. */
-data class Logro(val titulo: String, val descripcion: String, val obtenido: Boolean, val clase: String? = null)
+/** Tipos de logro. El texto de cada uno está en strings.xml (español e inglés). */
+enum class TipoLogro { PRIMER_QUIZ, PERFECTO, RACHA_7_DIAS, DOMINIO_CELULA }
+
+/** Un logro: obtenido o pendiente. [clase] es la célula (solo en los de dominio). */
+data class Logro(val tipo: TipoLogro, val obtenido: Boolean, val clase: String? = null)
 
 data class Estadisticas(
     val quizzes: Int,          // quizzes y exámenes terminados (sin contar repasos)
@@ -77,24 +80,11 @@ fun calcularEstadisticas(
     }
 
     val logros = buildList {
-        add(Logro("Primer quiz", "Termina tu primer quiz", evaluados.isNotEmpty()))
-        add(
-            Logro(
-                "5 de 5 perfecto", "Acierta todas las preguntas de un quiz",
-                resultados.any { it.modo == Modo.QUIZ && it.total == 5 && it.aciertos == 5 },
-            )
-        )
-        add(Logro("Racha de 7 días", "Estudia 7 días seguidos", mejorRacha >= 7))
-        for (c in porClase) {
-            add(
-                Logro(
-                    "Dominas: ${contenido.celula(c.clase).nombre}",
-                    "10 respuestas o más con 80 % de aciertos",
-                    c.total >= 10 && c.porcentaje >= 80,
-                    clase = c.clase,
-                )
-            )
-        }
+        add(Logro(TipoLogro.PRIMER_QUIZ, evaluados.isNotEmpty()))
+        add(Logro(TipoLogro.PERFECTO, resultados.any { it.modo == Modo.QUIZ && it.total == 5 && it.aciertos == 5 }))
+        add(Logro(TipoLogro.RACHA_7_DIAS, mejorRacha >= 7))
+        // Dominar una célula: 10 respuestas o más con 80 % de aciertos
+        for (c in porClase) add(Logro(TipoLogro.DOMINIO_CELULA, c.total >= 10 && c.porcentaje >= 80, clase = c.clase))
     }
 
     return Estadisticas(evaluados.size, porcentaje, quizzesHoy, racha, mejorRacha, porClase, logros)

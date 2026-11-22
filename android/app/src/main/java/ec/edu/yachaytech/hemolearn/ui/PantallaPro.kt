@@ -1,4 +1,4 @@
-// Tienda "Hazte Pro": qué incluye hoy, qué llega después, precio, formulario y código de canje.
+// Tienda "Hazte Pro": qué incluye, precio, formulario para solicitarlo y código de canje.
 package ec.edu.yachaytech.hemolearn.ui
 
 import androidx.compose.foundation.background
@@ -35,9 +35,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import ec.edu.yachaytech.hemolearn.Config
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.datos.CodigosCanje
 import ec.edu.yachaytech.hemolearn.datos.EstadoPlan
 import ec.edu.yachaytech.hemolearn.datos.Perfil
@@ -53,10 +55,10 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
     val corrutinas = rememberCoroutineScope()
     var codigo by remember { mutableStateOf("") }
     var comprobando by remember { mutableStateOf(false) }
-    var mensaje by remember { mutableStateOf<String?>(null) }       // resultado al activar un código
-    var avisoEnlace by remember { mutableStateOf(false) }           // el enlace del formulario no está configurado
+    var codigoValido by remember { mutableStateOf<Boolean?>(null) }    // null = todavía no se comprobó
+    var avisoEnlace by remember { mutableStateOf(false) }               // el enlace del formulario no está configurado
 
-    PantallaBase(titulo = "Hazte Pro", alVolver = alVolver) { margenes ->
+    PantallaBase(titulo = stringResource(R.string.pro_titulo), alVolver = alVolver) { margenes ->
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier
@@ -77,36 +79,34 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                     .padding(20.dp),
             ) {
                 Icon(Iconos.Estrella, contentDescription = null, tint = Color(0xFFFFD27A), modifier = Modifier.size(36.dp))
-                Text("HemoLearn Pro", style = MaterialTheme.typography.headlineMedium, color = Color.White)
+                Text(stringResource(R.string.pro_nombre), style = MaterialTheme.typography.headlineMedium, color = Color.White)
                 Text(Config.PRECIO_PRO, style = MaterialTheme.typography.displaySmall, color = Color.White)
-                Text(Config.DETALLE_PRECIO.replaceFirstChar { it.uppercase() } + " · se activa en este celular",
-                    style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
+                Text(stringResource(R.string.pro_pago_unico), style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.85f))
             }
 
             if (plan.tipo == TipoPlan.PRO) {
                 Tarjeta(Modifier.fillMaxWidth(), color = VerdeAciertoClaro, borde = VerdeAciertoClaro) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Icon(Iconos.Correcto, contentDescription = null, tint = VerdeAcierto)
-                        Text("Tu plan Pro está activo. ¡Gracias por apoyar HemoLearn AI!", color = VerdeAcierto,
-                            style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.pro_activo), color = VerdeAcierto, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             } else if (plan.tipo == TipoPlan.PRUEBA) {
-                Text("Estás en la prueba gratis: te quedan ${dias(plan.diasRestantes)}.", color = Morado,
-                    style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.pro_en_prueba, dias(plan.diasRestantes)), color = Morado, style = MaterialTheme.typography.titleMedium)
             }
 
-            // Todo lo que incluye el plan Pro (todas las funciones ya están disponibles)
+            // Lo que incluye el plan Pro (todo ya está disponible)
             Tarjeta(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Incluye", style = MaterialTheme.typography.titleMedium)
-                    Beneficio(Iconos.Repetir, "Quizzes ilimitados", "El plan gratis tiene ${Config.QUIZZES_GRATIS_POR_DIA} quizzes al día")
-                    Beneficio(Iconos.Cronometro, "Modo examen",
-                        "${Config.PREGUNTAS_EXAMEN} preguntas con cronómetro de ${Config.MINUTOS_EXAMEN} min y revisión al final")
-                    Beneficio(Iconos.Chat, "Pregúntale a la IA", "En flashcards y quiz: qué célula ve la IA y con cuánta confianza")
-                    Beneficio(Iconos.Laboratorio, "Modo Laboratorio de práctica", "Conteo diferencial de 100 células con alertas y reporte PDF")
-                    Beneficio(Iconos.Camara, "Subir foto propia (BETA)", "Clasifica tus propias imágenes; puede fallar con fotos de otros laboratorios")
-                    Beneficio(Iconos.Tarjetas, "Todo lo del plan gratis", "Flashcards, quiz, progreso, racha y logros")
+                    Text(stringResource(R.string.pro_incluye), style = MaterialTheme.typography.titleMedium)
+                    Beneficio(Iconos.Repetir, stringResource(R.string.beneficio_ilimitados),
+                        stringResource(R.string.beneficio_ilimitados_desc, Config.QUIZZES_GRATIS_POR_DIA))
+                    Beneficio(Iconos.Cronometro, stringResource(R.string.menu_examen),
+                        stringResource(R.string.beneficio_examen_desc, Config.PREGUNTAS_EXAMEN, Config.MINUTOS_EXAMEN))
+                    Beneficio(Iconos.Chat, stringResource(R.string.ia_preguntar), stringResource(R.string.beneficio_ia_desc))
+                    Beneficio(Iconos.Laboratorio, stringResource(R.string.beneficio_lab), stringResource(R.string.beneficio_lab_desc))
+                    Beneficio(Iconos.Camara, stringResource(R.string.beneficio_foto), stringResource(R.string.beneficio_foto_desc))
+                    Beneficio(Iconos.Tarjetas, stringResource(R.string.beneficio_todo_gratis), stringResource(R.string.beneficio_todo_gratis_desc))
                 }
             }
 
@@ -118,29 +118,25 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                     modifier = Modifier.fillMaxWidth().height(52.dp),
                 ) {
                     Icon(Iconos.AbrirEnlace, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Text("  Solicitar Plan Pro", style = MaterialTheme.typography.titleMedium)
+                    Text("  " + stringResource(R.string.pro_solicitar), style = MaterialTheme.typography.titleMedium)
                 }
                 if (avisoEnlace) {
-                    Text("El enlace del formulario aún no está configurado.", color = RojoError, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.pro_enlace_falta), color = RojoError, style = MaterialTheme.typography.bodySmall)
                 }
-                Text(
-                    "Completa el formulario con el correo de tu perfil y te enviaremos las instrucciones de pago " +
-                        "y tu código de activación.",
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text("Correo de tu perfil: ${perfil.correo}", style = MaterialTheme.typography.bodySmall, color = TextoSuave)
+                Text(stringResource(R.string.pro_formulario_nota), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.pro_tu_correo, perfil.correo), style = MaterialTheme.typography.bodySmall, color = TextoSuave)
 
                 // Paso 2: escribir el código de activación
                 Tarjeta(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(Iconos.Llave, contentDescription = null, tint = Morado)
-                            Text("¿Ya tienes tu código?", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.pro_tienes_codigo), style = MaterialTheme.typography.titleMedium)
                         }
                         OutlinedTextField(
                             value = codigo,
-                            onValueChange = { codigo = it.uppercase(); mensaje = null },
-                            label = { Text("Código de activación") },
+                            onValueChange = { codigo = it.uppercase(); codigoValido = null },
+                            label = { Text(stringResource(R.string.pro_codigo)) },
                             placeholder = { Text("HEMO-XXXX-XXXX") },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false),
@@ -154,12 +150,8 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                                 corrutinas.launch {
                                     // La comprobación tarda un poco (hash lento), así que se hace fuera del hilo principal
                                     val valido = withContext(Dispatchers.Default) { CodigosCanje.esValido(context, codigo) }
-                                    if (valido) {
-                                        progresoDao.guardarPerfil(perfil.copy(proActivo = true))
-                                        mensaje = "¡Listo! Tu plan Pro está activo."
-                                    } else {
-                                        mensaje = "Código no válido. Revisa que esté bien escrito (formato HEMO-XXXX-XXXX)."
-                                    }
+                                    if (valido) progresoDao.guardarPerfil(perfil.copy(proActivo = true))
+                                    codigoValido = valido
                                     comprobando = false
                                 }
                             },
@@ -167,10 +159,12 @@ fun PantallaPro(perfil: Perfil, plan: EstadoPlan, progresoDao: ProgresoDao, alVo
                             modifier = Modifier.fillMaxWidth().height(48.dp),
                         ) {
                             if (comprobando) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                            else Text("Activar Pro")
+                            else Text(stringResource(R.string.pro_activar))
                         }
-                        mensaje?.let {
-                            Text(it, color = if (it.startsWith("¡Listo")) VerdeAcierto else RojoError, style = MaterialTheme.typography.bodyMedium)
+                        when (codigoValido) {
+                            true -> Text(stringResource(R.string.pro_codigo_ok), color = VerdeAcierto)
+                            false -> Text(stringResource(R.string.pro_codigo_error), color = RojoError)
+                            null -> {}
                         }
                     }
                 }

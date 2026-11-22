@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import ec.edu.yachaytech.hemolearn.datos.BancoImagenes
 import ec.edu.yachaytech.hemolearn.datos.BaseDeDatos
 import ec.edu.yachaytech.hemolearn.datos.ContenidoEducativo
@@ -246,6 +247,7 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
             Pantalla.PERFIL -> perfil?.let {
                 PantallaPerfil(
                     perfil = it,
+                    contenido = contenido,
                     plan = plan,
                     estadisticas = estadisticas,
                     alGuardar = { cambiado -> corrutinas.launch { dao.guardarPerfil(cambiado) } },
@@ -273,19 +275,13 @@ fun AppHemoLearn(contenido: ContenidoEducativo, imagenes: List<ImagenCelula>, da
         AlertDialog(
             onDismissRequest = { mostrarLimite = false },
             icon = { Icon(Iconos.Candado, contentDescription = null) },
-            title = { Text("Ya hiciste tus ${Config.QUIZZES_GRATIS_POR_DIA} quizzes de hoy") },
-            text = {
-                Text(
-                    "En el plan gratis puedes hacer ${Config.QUIZZES_GRATIS_POR_DIA} quizzes al día. Mañana tendrás más. " +
-                        "Mientras tanto puedes estudiar con las flashcards o repasar tus errores en Mi progreso. " +
-                        "Con Pro, los quizzes son ilimitados."
-                )
-            },
+            title = { Text(stringResource(R.string.limite_titulo, Config.QUIZZES_GRATIS_POR_DIA)) },
+            text = { Text(stringResource(R.string.limite_texto, Config.QUIZZES_GRATIS_POR_DIA)) },
             confirmButton = {
-                TextButton(onClick = { mostrarLimite = false; pantalla = Pantalla.PRO }) { Text("Ver plan Pro") }
+                TextButton(onClick = { mostrarLimite = false; pantalla = Pantalla.PRO }) { Text(stringResource(R.string.limite_ver_pro)) }
             },
             dismissButton = {
-                TextButton(onClick = { mostrarLimite = false }) { Text("Entendido") }
+                TextButton(onClick = { mostrarLimite = false }) { Text(stringResource(R.string.entendido)) }
             },
         )
     }

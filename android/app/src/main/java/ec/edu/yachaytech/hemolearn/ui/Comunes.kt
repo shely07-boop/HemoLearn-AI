@@ -47,6 +47,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -59,8 +60,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ec.edu.yachaytech.hemolearn.R
-
-const val AVISO_EDUCATIVO = "Herramienta educativa, no de diagnóstico"
 
 /**
  * Estructura común de cada pantalla: barra superior con título y botón "volver", y el contenido.
@@ -82,7 +81,7 @@ fun PantallaBase(
                 title = { Text(titulo, style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     if (alVolver != null) {
-                        IconButton(onClick = alVolver) { Icon(Iconos.Volver, contentDescription = "Volver") }
+                        IconButton(onClick = alVolver) { Icon(Iconos.Volver, contentDescription = stringResource(R.string.volver)) }
                     }
                 },
                 actions = acciones,
@@ -104,7 +103,7 @@ fun PantallaBase(
 fun AvisoEducativo() {
     Surface(color = MaterialTheme.colorScheme.primaryContainer) {
         Text(
-            text = AVISO_EDUCATIVO,
+            text = stringResource(R.string.aviso_educativo),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onPrimaryContainer,
             textAlign = TextAlign.Center,
@@ -156,7 +155,7 @@ fun BarraProgreso(valor: Float, modifier: Modifier = Modifier, color: Color = Ma
     )
 }
 
-/** Etiqueta pequeña, por ejemplo "PRO" o "Próximamente". */
+/** Etiqueta pequeña, por ejemplo "PRO" o "BETA". */
 @Composable
 fun Etiqueta(texto: String, color: Color = Dorado) {
     Surface(color = color.copy(alpha = 0.15f), shape = RoundedCornerShape(50)) {
@@ -195,7 +194,7 @@ fun Avatar(nombre: String, tamano: Dp = 48.dp) {
 /** Logo de HemoLearn AI (gota con un leucocito). */
 @Composable
 fun Logo(modifier: Modifier = Modifier) {
-    Image(painterResource(R.drawable.logo_hemolearn), contentDescription = "Logo de HemoLearn AI", modifier = modifier)
+    Image(painterResource(R.drawable.logo_hemolearn), contentDescription = stringResource(R.string.desc_logo), modifier = modifier)
 }
 
 /** Ilustración sencilla: los 5 leucocitos, cada uno con su color (para pantallas vacías). */
@@ -236,7 +235,7 @@ fun ImagenDeCelula(ruta: String, modifier: Modifier = Modifier) {
     }
     Image(
         bitmap = imagen,
-        contentDescription = "Imagen de un leucocito en un frotis de sangre",
+        contentDescription = stringResource(R.string.desc_imagen_celula),
         contentScale = ContentScale.Crop,
         modifier = modifier.clip(RoundedCornerShape(16.dp)),
     )
@@ -274,7 +273,7 @@ fun compartirTexto(context: Context, texto: String) {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, texto)
     }
-    context.startActivity(Intent.createChooser(intento, "Compartir con…"))
+    context.startActivity(Intent.createChooser(intento, context.getString(R.string.compartir_con)))
 }
 
 /** Abre un enlace en el navegador. Devuelve false si no se pudo. La app no usa internet: lo hace el navegador. */

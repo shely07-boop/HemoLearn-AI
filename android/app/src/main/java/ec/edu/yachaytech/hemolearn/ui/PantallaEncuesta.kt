@@ -2,6 +2,7 @@
 // y se puede compartir como texto (CSV). No incluye nombre ni correo.
 package ec.edu.yachaytech.hemolearn.ui
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,8 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ec.edu.yachaytech.hemolearn.Config
+import ec.edu.yachaytech.hemolearn.R
 import ec.edu.yachaytech.hemolearn.datos.ProgresoDao
 import ec.edu.yachaytech.hemolearn.datos.RespuestaEncuesta
 import kotlinx.coroutines.launch
@@ -46,7 +50,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-private val PREGUNTA_PAGO = "¿Pagarías ${Config.PRECIO_PRO} por el plan Pro?"
+/** Respuestas posibles de la pregunta 3: se guarda el código y se muestra el texto en el idioma del celular. */
+private val OPCIONES_PAGO = listOf("si" to R.string.encuesta_si, "talvez" to R.string.encuesta_talvez, "no" to R.string.encuesta_no)
 
 @Composable
 fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
@@ -56,11 +61,11 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
 
     var utilidad by remember { mutableIntStateOf(0) }       // 0 = sin responder
     var facilidad by remember { mutableIntStateOf(0) }
-    var pagaria by remember { mutableStateOf("") }
+    var pagaria by remember { mutableStateOf("") }          // "si", "talvez" o "no"
     var mejoras by remember { mutableStateOf("") }
     var enviada by remember { mutableStateOf(false) }
 
-    PantallaBase(titulo = "Encuesta", alVolver = alVolver) { margenes ->
+    PantallaBase(titulo = stringResource(R.string.encuesta_titulo), alVolver = alVolver) { margenes ->
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier
@@ -76,49 +81,45 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxWidth().padding(top = 24.dp)) {
                     Icon(Iconos.Correcto, contentDescription = null, tint = VerdeAcierto, modifier = Modifier.size(64.dp))
-                    Text("¡Gracias por tu opinión!", style = MaterialTheme.typography.headlineSmall, color = Morado)
-                    Text("Tus respuestas quedaron guardadas en este celular. Si participas en la prueba piloto, " +
-                        "compártelas con la persona que la organiza.", color = TextoSuave)
+                    Text(stringResource(R.string.encuesta_gracias), style = MaterialTheme.typography.headlineSmall, color = Morado)
+                    Text(stringResource(R.string.encuesta_gracias_texto), color = TextoSuave)
                 }
-                BotonCompartir { compartirTexto(context, encuestasComoCsv(encuestas)) }
+                BotonCompartir { compartirTexto(context, encuestasComoCsv(context, encuestas)) }
                 OutlinedButton(onClick = alVolver, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
-                    Text("Volver al inicio")
+                    Text(stringResource(R.string.volver_inicio))
                 }
                 return@Column
             }
 
             Tarjeta(color = MoradoClaro, borde = MoradoClaro) {
-                Text(
-                    "Encuesta de la prueba piloto (4 preguntas). Es voluntaria y anónima: no incluye tu nombre ni tu correo. " +
-                        "Se guarda en tu celular y tú decides si la compartes.",
-                    color = MoradoOscuro,
-                    modifier = Modifier.padding(14.dp),
-                )
+                Text(stringResource(R.string.encuesta_intro), color = MoradoOscuro, modifier = Modifier.padding(14.dp))
             }
 
             if (encuestas.isNotEmpty()) {
-                Text("Ya respondiste ${encuestas.size} ${if (encuestas.size == 1) "vez" else "veces"}.", color = TextoSuave)
-                BotonCompartir { compartirTexto(context, encuestasComoCsv(encuestas)) }
+                Text(pluralStringResource(R.plurals.encuesta_ya_respondiste, encuestas.size, encuestas.size), color = TextoSuave)
+                BotonCompartir { compartirTexto(context, encuestasComoCsv(context, encuestas)) }
             }
 
-            PreguntaEscala("1. ¿Qué tan útil fue la app para estudiar los leucocitos?", "Nada útil", "Muy útil", utilidad) { utilidad = it }
-            PreguntaEscala("2. ¿Qué tan fácil fue usarla?", "Muy difícil", "Muy fácil", facilidad) { facilidad = it }
+            PreguntaEscala(stringResource(R.string.encuesta_p1), stringResource(R.string.encuesta_p1_min),
+                stringResource(R.string.encuesta_p1_max), utilidad) { utilidad = it }
+            PreguntaEscala(stringResource(R.string.encuesta_p2), stringResource(R.string.encuesta_p2_min),
+                stringResource(R.string.encuesta_p2_max), facilidad) { facilidad = it }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("3. $PREGUNTA_PAGO", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.encuesta_p3, Config.PRECIO_PRO), style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (opcion in listOf("Sí", "Tal vez", "No")) {
-                        FilterChip(selected = pagaria == opcion, onClick = { pagaria = opcion }, label = { Text(opcion) })
+                    for ((codigo, texto) in OPCIONES_PAGO) {
+                        FilterChip(selected = pagaria == codigo, onClick = { pagaria = codigo }, label = { Text(stringResource(texto)) })
                     }
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("4. ¿Qué mejorarías?", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.encuesta_p4), style = MaterialTheme.typography.titleMedium)
                 OutlinedTextField(
                     value = mejoras,
                     onValueChange = { mejoras = it },
-                    placeholder = { Text("Escribe aquí (opcional)") },
+                    placeholder = { Text(stringResource(R.string.encuesta_p4_ayuda)) },
                     minLines = 3,
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth(),
@@ -137,7 +138,7 @@ fun PantallaEncuesta(progresoDao: ProgresoDao, alVolver: () -> Unit) {
                 },
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth().height(50.dp),
-            ) { Text("Guardar respuestas") }
+            ) { Text(stringResource(R.string.encuesta_guardar)) }
         }
     }
 }
@@ -174,18 +175,17 @@ private fun PreguntaEscala(pregunta: String, textoMinimo: String, textoMaximo: S
 private fun BotonCompartir(alPulsar: () -> Unit) {
     Button(onClick = alPulsar, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(50.dp)) {
         Icon(Iconos.Compartir, contentDescription = null, modifier = Modifier.size(18.dp))
-        Text("  Compartir mis respuestas")
+        Text("  " + stringResource(R.string.encuesta_compartir))
     }
 }
 
 /** Convierte las encuestas guardadas en texto CSV (se puede pegar en Excel o Google Sheets). */
-private fun encuestasComoCsv(encuestas: List<RespuestaEncuesta>): String {
+private fun encuestasComoCsv(context: Context, encuestas: List<RespuestaEncuesta>): String {
     val formato = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
     val filas = encuestas.joinToString("\n") { e ->
-        val mejoras = e.mejoras.replace("\"", "\"\"").replace("\n", " ")
-        "${formato.format(Date(e.fecha))},${e.utilidad},${e.facilidad},${e.pagaria},\"$mejoras\""
+        val pago = OPCIONES_PAGO.firstOrNull { it.first == e.pagaria }?.let { context.getString(it.second) } ?: e.pagaria
+        val mejoras = e.mejoras.replace("\"", "\"\"").replace("\n", " ")   // las comillas se duplican en CSV
+        "${formato.format(Date(e.fecha))},${e.utilidad},${e.facilidad},$pago,\"$mejoras\""
     }
-    return "Encuesta HemoLearn AI (prueba piloto)\n" +
-        "fecha,utilidad_1a5,facilidad_1a5,pagaria_pro,mejoras\n" +
-        filas
+    return context.getString(R.string.encuesta_csv_titulo) + "\n" + context.getString(R.string.encuesta_csv_columnas) + "\n" + filas
 }
