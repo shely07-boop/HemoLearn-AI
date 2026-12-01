@@ -54,6 +54,15 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
 
 ## Cómo reproducirlo
 
+Pasos para otra computadora con Windows (los comandos son de PowerShell).
+
+0. **Clonar el repositorio:**
+   ```
+   git clone <URL-del-repositorio> HemoLearn
+   cd HemoLearn
+   ```
+   Todos los comandos siguientes se ejecutan desde esa carpeta.
+
 1. **Datos** (no están en git por tamaño). Estructura esperada:
    ```
    data/PBC_dataset_normal_DIB/<basophil, eosinophil, lymphocyte, monocyte, neutrophil, erythroblast, ig, platelet>/
@@ -61,7 +70,14 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
    data/Raabin/Test-B/<Lymphocyte, Neutrophil>/
    ```
    - PBC: Acevedo et al., Mendeley Data, DOI [10.17632/snkd93bnjr.1](https://doi.org/10.17632/snkd93bnjr.1)
-   - Raabin-WBC (double-labeled): subconjuntos TestA y Test-B
+     Descomprimir y dejar las carpetas de las 8 clases dentro de `data/PBC_dataset_normal_DIB/`.
+   - Raabin-WBC (recortes *double-labeled*): Mousavi Kouzehkanan et al., "A large dataset of white blood cells
+     containing cell locations and types, along with segmented nuclei and cytoplasm", *Scientific Reports* 12:1123
+     (2022). DOI [10.1038/s41598-021-04426-x](https://doi.org/10.1038/s41598-021-04426-x) (PMC8782871).
+     Descarga: <https://dl.raabindata.com/Index%20of%20WBC%20Data/Index%20of%20WBC%20Cropped_double_labeled/>
+     - Solo hacen falta `TestA.rar` y `TestB.zip` (`Train.rar` **no** se usa: Raabin nunca sirve para entrenar).
+     - `TestA.rar` → `data/Raabin/TestA/` y `TestB.zip` → `data/Raabin/Test-B/` (con guion), cada uno con sus
+       carpetas de clase como en la estructura de arriba.
 
    | Clase | PBC | Raabin TestA | Raabin Test-B |
    |---|---:|---:|---:|
@@ -72,7 +88,8 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
    | basophil | 1 218 | 89 | — |
    | **total** | **10 298** | **4 339** | **2 119** |
 
-2. **Entorno** (Python 3.11, GPU NVIDIA con CUDA 12.8):
+2. **Entorno** (Python 3.11; GPU NVIDIA con CUDA 12.8 **opcional**). Sin GPU el notebook también funciona en CPU,
+   pero el entrenamiento es mucho más lento (con una RTX 4050 tardó 17,7 min).
    ```
    py -3.11 -m venv .venv
    .venv\Scripts\activate
@@ -86,8 +103,12 @@ Secciones del notebook: 1. Contexto y estado del arte · 2. Configuración · 3.
    > pip install --force-reinstall --no-deps --no-build-isolation grad-cam==1.5.7
    > ```
    > Para comprobarlo: `python -c "from pytorch_grad_cam import GradCAM"`.
-3. Abrir `entrenamiento.ipynb` desde la carpeta del proyecto (las rutas son relativas) y ejecutar todo con
-   `MODO_RAPIDO = True`. Si termina sin errores, poner `MODO_RAPIDO = False` y ejecutar de nuevo.
+3. **Abrir el notebook** desde la carpeta del proyecto (las rutas son relativas), de una de estas formas:
+   - **VS Code:** abrir la carpeta del proyecto, abrir `entrenamiento.ipynb` y elegir como kernel el Python de
+     `.venv` (`.venv\Scripts\python.exe`). Necesita las extensiones *Python* y *Jupyter*.
+   - **Jupyter:** con el entorno activado, `jupyter notebook entrenamiento.ipynb` (se abre en el navegador).
+
+   Ejecutar todo con `MODO_RAPIDO = True`. Si termina sin errores, poner `MODO_RAPIDO = False` y ejecutar de nuevo.
    - Prueba rápida → `outputs/prueba_rapida/` (git la ignora; sus cifras no son válidas).
    - Entrenamiento completo → `outputs/` (incluye `model.onnx`, `labels.json` y `preprocessing.json` para la app).
 
@@ -172,14 +193,25 @@ Funcionan como una tarjeta de regalo: formato `HEMO-XXXX-XXXX`, sin O/0 ni I/1.
 - **Textos de la interfaz:** `res/values/strings.xml` (español) y `res/values-en/strings.xml` (inglés), con las mismas claves.
 - **Imágenes:** 40 por clase del conjunto de *test* de PBC (el modelo no las vio), ya en 224 × 224 como las ve el modelo.
 - Si cambias el contenido o quieres otras imágenes: `.venv\Scripts\python.exe scripts\generar_assets_app.py`.
+- **Requisitos para compilar:** Android Studio (trae el JDK en `jbr`) con el **Android SDK Platform 37** instalado
+  (Android Studio → *Settings* → *Languages & Frameworks* → *Android SDK*). Para instalar la app: un celular con
+  **Android 8.0 o superior** y procesador **arm64** (la app solo incluye `arm64-v8a`; casi todos los celulares
+  actuales lo son).
+- **`local.properties`** (ruta del SDK) no se sube a git. Android Studio lo crea solo al abrir la carpeta `android/`;
+  sin abrirlo, se crea así desde la raíz del proyecto (cambia la ruta si tu SDK está en otro lugar):
+  ```
+  Set-Content android\local.properties "sdk.dir=$($env:LOCALAPPDATA -replace '\\','\\')\\Android\\Sdk" -Encoding ascii
+  ```
+  El archivo debe quedar con una línea como `sdk.dir=C:\\Users\\<usuario>\\AppData\\Local\\Android\\Sdk`
+  (con barras invertidas dobles; también vale `sdk.dir=C:/Users/<usuario>/AppData/Local/Android/Sdk`).
 - **Compilar el APK de prueba** (sin abrir Android Studio), en PowerShell:
   ```
   cd android
   $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
   .\gradlew.bat assembleDebug
   ```
-  El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`. `local.properties` (ruta del SDK) no se sube a
-  git: Android Studio lo crea solo al abrir el proyecto.
+  El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`. Se copia al celular y se instala (hay que
+  permitir "instalar apps de origen desconocido").
 
 ## Próximos pasos
 
