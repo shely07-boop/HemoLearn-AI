@@ -58,7 +58,7 @@ Pasos para otra computadora con Windows (los comandos son de PowerShell).
 
 0. **Clonar el repositorio:**
    ```
-   git clone <URL-del-repositorio> HemoLearn
+   git clone https://github.com/shely07-boop/HemoLearn-AI.git HemoLearn
    cd HemoLearn
    ```
    Todos los comandos siguientes se ejecutan desde esa carpeta.
